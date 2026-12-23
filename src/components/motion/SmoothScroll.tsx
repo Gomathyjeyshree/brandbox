@@ -15,12 +15,27 @@ export function SmoothScroll() {
 
   useEffect(() => {
     if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    lenis = new Lenis({ duration: 1.1, smoothWheel: true });
+    lenis = new Lenis({ duration: 1.25, smoothWheel: true });
     lenis.on("scroll", ScrollTrigger.update);
     const raf = (t: number) => lenis?.raf(t * 1000);
     gsap.ticker.add(raf);
     gsap.ticker.lagSmoothing(0);
+    // Links to a section on this page glide there (Lenis already allows for the page's scroll padding).
+    const onClick = (e: MouseEvent) => {
+      if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+      const a = (e.target as Element).closest?.<HTMLAnchorElement>("a[href*='#']");
+      if (!a || a.target === "_blank" || a.origin !== location.origin || a.pathname !== location.pathname || a.search !== location.search || a.hash.length < 2 || a.hash === "#main") return;
+      const target = document.getElementById(decodeURIComponent(a.hash.slice(1)));
+      if (!target) return;
+      e.preventDefault();
+      history.pushState(null, "", a.hash);
+      if (!target.hasAttribute("tabindex")) target.setAttribute("tabindex", "-1");
+      target.focus({ preventScroll: true });
+      lenis?.scrollTo(target);
+    };
+    document.addEventListener("click", onClick, true);
     return () => {
+      document.removeEventListener("click", onClick, true);
       gsap.ticker.remove(raf);
       lenis?.destroy();
       lenis = null;
@@ -29,7 +44,12 @@ export function SmoothScroll() {
 
   useEffect(() => {
     lenis?.scrollTo(0, { immediate: true });
-    const id = setTimeout(() => ScrollTrigger.refresh(), 400);
+    const id = setTimeout(() => {
+      ScrollTrigger.refresh();
+      // Links such as /services#branding glide to their section once the page is laid out
+      const target = location.hash.length > 1 && document.getElementById(decodeURIComponent(location.hash.slice(1)));
+      if (target) lenis?.scrollTo(target);
+    }, 400);
     return () => clearTimeout(id);
   }, [pathname]);
 

@@ -27,6 +27,8 @@ export function SplitText({
 }) {
   const reduce = useReducedMotion();
   const words = text.split(/\s+/).filter(Boolean);
+  // *Accents* may span several words: a word is accented while a pair of asterisks is open.
+  const accents = words.map((w, i) => w.includes("*") || (words.slice(0, i).join(" ").match(/\*/g)?.length ?? 0) % 2 === 1);
   const trigger = onLoad ? { animate: "show" } : { whileInView: "show", viewport: { once: true, margin: "0px 0px -8% 0px" } };
 
   return createElement(
@@ -41,7 +43,7 @@ export function SplitText({
       variants={{ hidden: {}, show: { transition: { staggerChildren: 0.055, delayChildren: delay } } }}
     >
       {words.map((w, i) => {
-        const accent = /^\*.*\*[.,!?]?$/.test(w);
+        const accent = accents[i];
         const clean = w.replace(/\*/g, "");
         return (
           <span key={i} className="inline-block overflow-hidden pb-[0.1em] -mb-[0.1em] align-top">

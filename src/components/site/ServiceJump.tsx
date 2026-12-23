@@ -32,7 +32,7 @@ export function ServiceJump({ items }: { items: { slug: string; title: string; c
                 aria-current={on ? "true" : undefined}
                 className={cn(
                   "inline-flex min-h-11 items-center gap-2.5 rounded-full px-5 text-[17px] font-bold ring-1 transition-all duration-300",
-                  on ? "bg-navy text-white ring-navy shadow-soft" : "bg-white text-navy ring-line hover:ring-navy",
+                  on ? "bg-coral text-ink ring-coral shadow-soft" : "bg-card text-heading ring-line hover:ring-coral",
                 )}
               >
                 <span className="font-display text-[13px] opacity-70">{String(i + 1).padStart(2, "0")}</span>

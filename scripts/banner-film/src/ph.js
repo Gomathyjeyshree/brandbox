@@ -1,0 +1,4 @@
+import * as THREE from "three";
+import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
+const C = {}; /** CC0 Poly Haven model, standing on y=0 */
+export async function ph(n, o = {}) { const g = await (C[n] ??= new GLTFLoader().loadAsync(`/assets/ph/${n}/m.gltf`)); const m = g.scene.clone(true); let k = 0; m.children.slice().forEach((c) => { if (o.only != null && k++ !== o.only) c.removeFromParent(); }); m.traverse((x) => { if (x.isMesh) { x.castShadow = x.receiveShadow = true; if (x.material.transparent || x.material.alphaMode === "BLEND") { x.material.transparent = false; x.material.alphaTest = 0.4; } } }); m.updateMatrixWorld(true); const b = new THREE.Box3().setFromObject(m), c = b.getCenter(new THREE.Vector3()); const w = new THREE.Group(); m.position.sub(new THREE.Vector3(c.x, b.min.y, c.z)); w.add(m); w.userData.h = b.max.y - b.min.y; if (o.h) w.scale.setScalar(o.h / w.userData.h); return w; }

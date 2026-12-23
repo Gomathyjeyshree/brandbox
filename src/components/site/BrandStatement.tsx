@@ -3,7 +3,6 @@
 import { useEffect, useRef } from "react";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { Decor } from "@/components/site/Decor";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -29,10 +28,9 @@ export function BrandStatement({ eyebrow, text }: { eyebrow?: string; text: stri
 
   return (
     <section ref={ref} className="section-y tint-sun relative isolate overflow-hidden" aria-label={eyebrow || "Our brand"}>
-      <Decor corner="br" />
       <div className="wrap relative">
         {eyebrow && <p className="eyebrow">{eyebrow}</p>}
-        <p className="mt-6 max-w-[30ch] font-display text-[clamp(28px,3.9vw,58px)] font-semibold leading-[1.16] tracking-[-0.02em] text-navy">
+        <p className="mt-6 max-w-[30ch] font-display text-[clamp(28px,3.9vw,58px)] font-semibold leading-[1.16] tracking-[-0.02em] text-heading">
           {words.map((w, i) => (
             <span key={i}>
               <span className="sw">{w}</span>

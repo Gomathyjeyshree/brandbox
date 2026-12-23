@@ -20,13 +20,13 @@ export function LogoMark({ className, title }: { className?: string; title?: str
   );
 }
 
-/** Full horizontal BrandBox logo (mark + wordmark), straight and vector-sharp. `light` is for dark backgrounds. */
+/** Full horizontal BrandBox logo (mark + wordmark), straight and vector-sharp. `light` follows the page theme; without it the wordmark is navy, for white cards. */
 export function Logo({ className, light = false, title = "BrandBox" }: { className?: string; light?: boolean; title?: string }) {
   return (
     <svg viewBox="0 0 456 100" className={cn("h-10 w-auto", className)} role="img" aria-label={title}>
       <LogoMarkGroup />
       <text x="112" y="72" style={{ fontFamily: "var(--ff-body), Arial, Helvetica, sans-serif" }} fontWeight={800} fontSize="62" textLength="340" lengthAdjust="spacingAndGlyphs">
-        <tspan fill={light ? "#ffffff" : NAVY}>BRAND</tspan>
+        <tspan fill={light ? "var(--color-white)" : NAVY}>BRAND</tspan>
         <tspan fill={TEAL}>BOX</tspan>
       </text>
     </svg>

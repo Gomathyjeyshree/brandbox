@@ -3,92 +3,80 @@ import {
   ArrowUpRight,
   CalendarDays,
   Clock,
-  Handshake,
-  Images,
-  Info,
   Mail,
   MapPin,
   Megaphone,
   MessageCircle,
-  MessageSquareText,
-  Music,
   Palette,
   Phone,
-  Presentation,
+  Smartphone,
+  Store,
+  Van,
   Sparkles,
-  Wrench,
   type LucideIcon,
 } from "lucide-react";
 import { currentYear, getServices, getSettings } from "@/lib/data/public";
-import { telHref, waHref } from "@/lib/utils";
+import { cn, telHref, waHref } from "@/lib/utils";
 import { Logo } from "@/components/ui/Logo";
+import { BackToTop, FooterMark } from "@/components/site/FooterMark";
 
 const TONE = ["#fec951", "#3fbfae", "#f58342", "#ef4a40", "#33a6a2", "#5b9bd5"];
 
-const EXPLORE: [string, string, LucideIcon][] = [
-  ["/about", "About", Info],
-  ["/services", "Services", Sparkles],
-  ["/work", "Work", Images],
-  ["/events", "Events", CalendarDays],
-  ["/clients", "Clientele", Handshake],
-  ["/contact", "Contact", MessageSquareText],
-];
+const EXPLORE = [["/about", "About"], ["/services", "Services"], ["/work", "Work"], ["/events", "Events"], ["/clients", "Clientele"], ["/contact", "Contact"]];
 
 /** An icon for each service; anything new falls back to a sparkle. */
 const SERVICE_ICON: Record<string, LucideIcon> = {
-  "corporate-events": Presentation,
-  "live-entertainment": Music,
-  "brand-activation": Megaphone,
-  "production-setup": Wrench,
+  "event-planning": CalendarDays,
+  "btl-activation": Megaphone,
+  exhibitions: Store,
+  "vehicle-branding": Van,
+  "digital-marketing": Smartphone,
   branding: Palette,
 };
-
-function NavLink({ href, label, icon: Icon, i }: { href: string; label: string; icon: LucideIcon; i: number }) {
-  return (
-    <Link href={href} className="group flex items-center gap-3 transition-colors hover:text-white">
-      <span className="hex grid size-10 shrink-0 place-items-center bg-white/8 transition-[transform,background-color] duration-500 group-hover:rotate-[60deg]" style={{ color: TONE[i % TONE.length] }}>
-        <Icon className="size-[18px] transition-transform duration-500 group-hover:-rotate-[60deg]" aria-hidden />
-      </span>
-      <span className="transition-transform duration-300 group-hover:translate-x-1">{label}</span>
-    </Link>
-  );
-}
-
-function hexPoints(cx: number, cy: number, r: number) {
-  return Array.from({ length: 6 }, (_, k) => {
-    const a = (Math.PI / 3) * k - Math.PI / 2;
-    return `${(cx + r * Math.cos(a)).toFixed(1)},${(cy + r * Math.sin(a)).toFixed(1)}`;
-  }).join(" ");
-}
 
 export async function Footer() {
   const [s, services, year] = await Promise.all([getSettings(), getServices(), currentYear()]);
   if (!s) return null;
+  const reach = [
+    { icon: Phone, label: "Call us", text: s.phone, href: telHref(s.phone) },
+    { icon: MessageCircle, label: "WhatsApp", text: "Chat with the team", href: waHref(s.whatsapp), out: true },
+    ...(s.email ? [{ icon: Mail, label: "Email", text: s.email, href: `mailto:${s.email}` }] : []),
+  ];
   return (
-    <footer className="relative isolate overflow-hidden bg-[linear-gradient(160deg,#0a3d62_0%,#062f4b_45%,#041d30_100%)] text-white/90">
-      {/* Creative backdrop: logo-colour glows, a honeycomb of outline hexagons and a dot field */}
-      <div className="pointer-events-none absolute -left-32 -top-40 -z-10 size-[520px] rounded-full bg-teal/30 blur-[120px]" aria-hidden />
-      <div className="pointer-events-none absolute -bottom-48 right-[10%] -z-10 size-[480px] rounded-full bg-coral/25 blur-[120px]" aria-hidden />
-      <div className="pointer-events-none absolute right-[-6%] top-[18%] -z-10 size-[300px] rounded-full bg-sun/15 blur-[100px]" aria-hidden />
-      <svg viewBox="0 0 520 600" className="pointer-events-none absolute -right-24 top-0 -z-10 h-full opacity-[0.09]" aria-hidden>
-        {[
-          [130, 100], [260, 100], [390, 100], [195, 212], [325, 212], [455, 212], [130, 324], [260, 324], [390, 324], [195, 436], [325, 436], [455, 436], [260, 548], [390, 548],
-        ].map(([x, y], i) => (
-          <polygon key={i} points={hexPoints(x, y, 72)} fill="none" stroke="#fff" strokeWidth={1.3} />
-        ))}
-      </svg>
-      <div className="pointer-events-none absolute inset-0 -z-10 opacity-[0.12] [background-image:radial-gradient(rgba(255,255,255,.9)_1px,transparent_1.4px)] [background-size:24px_24px] [mask-image:linear-gradient(180deg,transparent,#000_40%,transparent)]" aria-hidden />
+    <footer className="relative isolate overflow-hidden bg-[linear-gradient(180deg,rgb(var(--g-062a26))_0%,rgb(var(--g-04191a))_45%,rgb(var(--g-020d0d))_100%)] light:bg-[linear-gradient(180deg,rgb(var(--g-e2f6ee))_0%,rgb(var(--g-f7fbf2))_45%,rgb(var(--g-dff6b9))_100%)] text-white/90">
+      <div className="pattern-hex pointer-events-none absolute inset-0 -z-10 opacity-60 [mask-image:radial-gradient(70%_60%_at_85%_35%,#000,transparent)]" aria-hidden />
+      <div className="pointer-events-none absolute inset-x-0 bottom-0 -z-10 h-[520px] bg-[radial-gradient(60%_100%_at_50%_100%,rgb(var(--g-a6ec3b)/.2),transparent)]" aria-hidden />
       <div className="logo-bar h-1.5" aria-hidden />
 
-      <div className="wrap grid gap-12 pb-14 pt-20 md:grid-cols-2 lg:grid-cols-[1.3fr_0.8fr_1.1fr_1.5fr]">
+      {/* The three ways to reach the team */}
+      <ul className="wrap grid gap-4 pt-16 md:grid-cols-2 md:pt-20 xl:grid-cols-[1fr_1fr_1.35fr]">
+        {reach.map((r, i) => (
+          <li key={r.label} className={i === 2 ? "md:col-span-2 xl:col-span-1" : ""}>
+            <a href={r.href} {...("out" in r ? { target: "_blank", rel: "noopener noreferrer" } : {})} className={cn("cube-cut group flex min-h-[128px] items-center gap-4 px-6 py-5 transition-colors duration-500 [--cut:36px]", i === 0 ? "bg-coral text-on-accent hover:bg-snow hover:text-ink" : "bg-[rgb(var(--g-0d3833))] text-white light:bg-[rgb(var(--g-c3ebdf))] hover:bg-coral hover:text-on-accent")}>
+              <span className={cn("hex grid h-[68px] w-[59px] shrink-0 place-items-center transition-transform duration-700 group-hover:rotate-[60deg]", i === 0 ? "bg-ink text-coral" : "bg-coral text-on-accent group-hover:bg-ink group-hover:text-coral")}><r.icon className="size-6 transition-transform duration-700 group-hover:-rotate-[60deg]" aria-hidden /></span>
+              <span className="min-w-0 flex-1">
+                <span className="block text-[15px] font-semibold opacity-80">{r.label}</span>
+                <span className={cn("block font-display font-extrabold leading-tight [overflow-wrap:anywhere]", r.text.includes("@") ? "text-[clamp(16px,1.3vw,21px)]" : "text-[clamp(18px,1.5vw,22px)]")}>{r.text.includes("@") ? <>{r.text.split("@")[0]}@<wbr />{r.text.split("@")[1]}</> : r.text}</span>
+              </span>
+              <ArrowUpRight className="size-6 shrink-0 transition-transform duration-500 group-hover:rotate-45" aria-hidden />
+            </a>
+          </li>
+        ))}
+      </ul>
+
+      <div className="wrap grid gap-14 pb-16 pt-16 md:grid-cols-2 lg:grid-cols-[1.15fr_.75fr_1.3fr] lg:gap-12">
         <div>
-          <Logo light title={s.companyName} className="h-12 w-auto" />
+          <Logo light title={s.companyName} className="h-14 w-auto" />
           <p className="mt-6 max-w-sm text-[18px] leading-relaxed">{s.footerText}</p>
+          <ul className="mt-7 grid gap-4 text-[17px]">
+            {s.hours && <li className="flex items-start gap-3"><Clock className="mt-1 size-5 shrink-0 text-coral" aria-hidden />{s.hours}</li>}
+            <li className="flex items-start gap-3"><MapPin className="mt-1 size-5 shrink-0 text-coral" aria-hidden /><address className="max-w-[32ch] not-italic">{s.address}</address></li>
+          </ul>
           {s.socialLinks.length > 0 && (
-            <ul className="mt-6 flex flex-wrap gap-2">
+            <ul className="mt-7 flex flex-wrap gap-2">
               {s.socialLinks.map((l) => (
                 <li key={l.id}>
-                  <a href={l.url} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center gap-1.5 rounded-full bg-white/10 px-5 text-[17px] font-semibold text-white transition-colors hover:bg-sun hover:text-ink">
+                  <a href={l.url} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center gap-1.5 rounded-full px-5 text-[16px] font-semibold text-white ring-1 ring-coral/70 transition-colors hover:bg-coral hover:text-on-accent">
                     {l.platform} <ArrowUpRight className="size-3.5" aria-hidden />
                   </a>
                 </li>
@@ -96,53 +84,49 @@ export async function Footer() {
             </ul>
           )}
         </div>
-        <div>
-          <h2 className="mb-6 text-base font-extrabold uppercase tracking-[0.14em] text-sun">Explore</h2>
-          <ul className="grid gap-3 text-[18px]">
-            {EXPLORE.map(([h, l, Icon], i) => (
-              <li key={h}><NavLink href={h} label={l} icon={Icon} i={i} /></li>
-            ))}
-          </ul>
-        </div>
-        <div>
-          <h2 className="mb-6 text-base font-extrabold uppercase tracking-[0.14em] text-sun">Services</h2>
-          <ul className="grid gap-3 text-[18px]">
-            {services.map((sv, i) => (
-              <li key={sv.id}><NavLink href={`/services#${sv.slug}`} label={sv.title} icon={SERVICE_ICON[sv.slug] ?? Sparkles} i={i + 1} /></li>
-            ))}
-          </ul>
-        </div>
-        <div>
-          <h2 className="mb-6 text-base font-extrabold uppercase tracking-[0.14em] text-sun">Contact</h2>
-          <ul className="grid gap-3.5 text-[18px]">
-            {[
-              { icon: Phone, body: <a href={telHref(s.phone)} className="font-semibold text-white hover:text-sun">{s.phone}</a> },
-              { icon: MessageCircle, body: <a href={waHref(s.whatsapp)} target="_blank" rel="noopener noreferrer" className="hover:text-white">Chat on WhatsApp</a> },
-              ...(s.email ? [{ icon: Mail, body: <a href={`mailto:${s.email}`} className="hover:text-white [overflow-wrap:anywhere]">{s.email}</a> }] : []),
-              ...(s.hours ? [{ icon: Clock, body: <span>{s.hours}</span> }] : []),
-              { icon: MapPin, body: <address className="not-italic">{s.address}</address> },
-            ].map((c, i) => (
-              <li key={i} className="flex items-start gap-3">
-                <span className="hex grid size-10 shrink-0 place-items-center bg-white/8" style={{ color: TONE[(i + 2) % TONE.length] }}><c.icon className="size-[18px]" aria-hidden /></span>
-                <span className="pt-1.5">{c.body}</span>
+
+        <nav aria-label="Footer">
+          <h2 className="text-[17px] font-bold text-coral">Explore</h2>
+          <ul className="mt-4">
+            {EXPLORE.map(([h, l], i) => (
+              <li key={h}>
+                <Link href={h} className="group flex min-h-[46px] items-center font-display text-[clamp(23px,1.9vw,28px)] font-extrabold leading-none text-white transition-colors hover:text-coral">
+                  <span className="hex h-4 w-0 shrink-0 transition-all duration-500 group-hover:mr-3 group-hover:w-3.5 group-focus-visible:mr-3 group-focus-visible:w-3.5" style={{ background: TONE[i % TONE.length] }} aria-hidden />
+                  {l}
+                </Link>
               </li>
             ))}
+          </ul>
+        </nav>
+
+        {/* Services as cells of the logo's honeycomb, three to a row */}
+        <div className="pb-8 md:col-span-2 lg:col-span-1">
+          <h2 className="text-[17px] font-bold text-coral">Services</h2>
+          {/* A grid of half cells: every second row starts half a cell in, and rows tuck into each other */}
+          <ul className="mt-5 grid w-max grid-cols-[repeat(7,calc(var(--h)*0.5+3px))] gap-y-1 [--h:min(24vw,122px)] lg:[--h:clamp(92px,8.5vw,122px)]">
+            {services.map((sv, i) => {
+              const Icon = SERVICE_ICON[sv.slug] ?? Sparkles;
+              const row = Math.floor(i / 3);
+              return (
+                <li key={sv.id} className="h-[calc(var(--h)*0.866+2px)]" style={{ gridColumn: `${(i % 3) * 2 + 1 + (row % 2)} / span 2` }}>
+                  <Link href={`/services#${sv.slug}`} className="hex group grid h-[calc(var(--h)*1.1547)] w-[var(--h)] place-items-center bg-white/20 transition-[background-color,scale] duration-500 hover:scale-105 hover:bg-coral focus-visible:bg-coral">
+                    <span className="hex grid h-[calc(var(--h)*1.1547-4px)] w-[calc(var(--h)-3.5px)] content-center justify-items-center gap-2 bg-[rgb(var(--g-082622))] light:bg-snow px-2 text-center transition-colors duration-500 group-hover:bg-coral group-hover:text-on-accent">
+                      <Icon className="size-7 transition-colors duration-500 light:[filter:saturate(1.4)_brightness(.72)] group-hover:!text-on-accent" style={{ color: TONE[i % TONE.length] }} strokeWidth={1.8} aria-hidden />
+                      <span className="text-[14px] font-bold leading-tight text-white transition-colors duration-500 group-hover:text-on-accent sm:text-[15px]">{sv.title}</span>
+                    </span>
+                  </Link>
+                </li>
+              );
+            })}
           </ul>
         </div>
       </div>
 
-      <div className="border-t border-white/10">
-        <div className="wrap flex flex-wrap items-center justify-between gap-4 py-7 text-[17px] text-white/85">
-          <span>© {year} {s.companyName}. {s.tagline}</span>
-          <span className="flex items-center gap-2">
-            {["Events", "Branding", "Activations", "Production"].map((t, i) => (
-              <span key={t} className="flex items-center gap-2">
-                {i > 0 && <span className="hex inline-block size-1.5" style={{ background: TONE[i % TONE.length] }} aria-hidden />}
-                {t}
-              </span>
-            ))}
-          </span>
-        </div>
+      <FooterMark />
+
+      <div className="wrap flex items-center justify-between gap-6 pb-8 pt-6 text-[16px] text-white/85">
+        <span>© {year} {s.companyName}. {s.tagline}</span>
+        <BackToTop />
       </div>
     </footer>
   );

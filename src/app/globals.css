@@ -1,6 +1,21 @@
 @import "tailwindcss";
 
+/* Styles for the light theme only: light:bg-… (see components/site/theme.ts) */
+@custom-variant light (html[data-theme="light"] &);
+
 @theme {
+  /* White in both themes. On the public site "white" is the foreground colour and flips with the theme. */
+  --color-snow: #ffffff;
+  /* Text on the accent colour (accents.css) */
+  --color-on-accent: rgb(var(--on-accent));
+  /* Accents as text or outlines, which need a deeper shade on light backgrounds */
+  --text-color-coral: #f76046;
+  --text-color-sun: #f7c243;
+  --text-color-teal: #00a093;
+  --ring-color-coral: #f76046;
+  --border-color-coral: #f76046;
+  --text-color-red-400: oklch(70.4% 0.191 22.216);
+  --text-color-red-300: oklch(80.8% 0.114 19.571);
   /* BrandBox logo palette */
   --color-navy: #09466f;
   --color-navy-deep: #062f4b;
@@ -18,6 +33,7 @@
   --color-line: #dde6e8;
   --color-card: #ffffff;
   --color-card-2: #eef5f5;
+  --color-heading: #09466f;
   /* Legacy names still used by the admin panel */
   --color-lime: #f76046;
   --color-fresh: #f58342;
@@ -143,13 +159,121 @@ p {
   }
 }
 
-/* Public site */
+/* Public site, two themes. The colour names are re-pointed here, inside .site only, so the admin panel keeps its own look.
+   "coral" is the primary accent (lime). "white" is the foreground colour: white on dark, deep green on light.
+   .keep-dark holds the dark colours in either theme, for anything that sits on a photo; so does anything with an ink background. */
+html:has(.site) {
+  background: rgb(var(--g-020d0d));
+}
+.site,
+.site .keep-dark,
+.site [class*="bg-ink"] {
+  --color-white: #ffffff;
+  --color-navy: rgb(var(--g-0b2f2b));
+  --color-navy-deep: rgb(var(--g-020d0d));
+  --color-teal: rgb(var(--g-35c9b5));
+  --color-coral: rgb(var(--g-a6ec3b));
+  --color-sun: rgb(var(--g-b4f04e));
+  --color-paper: rgb(var(--g-041312));
+  --color-ink: rgb(var(--g-06201b));
+  --color-heading: #ffffff;
+  --color-mute: rgb(var(--g-b3c6c1));
+  --color-line: rgb(255 255 255 / 0.13);
+  --color-card: rgb(var(--g-0a2220));
+  --color-card-2: rgb(var(--g-10302d));
+  --text-color-coral: rgb(var(--accent-text));
+  --text-color-sun: rgb(var(--g-b4f04e));
+  --text-color-teal: rgb(var(--g-35c9b5));
+  --ring-color-coral: rgb(var(--g-a6ec3b));
+  --border-color-coral: rgb(var(--g-a6ec3b));
+  --text-color-red-400: oklch(70.4% 0.191 22.216);
+  --text-color-red-300: oklch(80.8% 0.114 19.571);
+  --eyebrow: rgb(var(--accent-text));
+  --glow: rgb(var(--g-a6ec3b)); /* drawn lines */
+  --glow-hot: rgb(var(--g-c8ff6b));
+  --ghost: rgb(255 255 255 / 0.12); /* see-through buttons and pills */
+}
 .site {
+  color-scheme: dark;
+  --sc: var(--g-020d0d); /* scrim over hero photos, as r g b */
+  --vig: rgb(var(--g-000606) / 0.6);
+  --notch: rgb(var(--g-051a18));
+  --sheen: 0.1;
+  --tint: rgb(var(--g-051a18));
+  --tint-a: rgb(var(--g-a6ec3b) / 0.11);
+  --tint-b: rgb(var(--g-35c9b5) / 0.11);
+  background: var(--color-paper);
+  color: rgb(var(--g-e9f2ef));
   font-size: 18px;
   line-height: 1.7;
   letter-spacing: -0.005em;
   font-feature-settings: "cv11", "ss01";
   text-rendering: optimizeLegibility;
+}
+@layer base {
+  .site .keep-dark {
+    color-scheme: dark;
+    color: #fff;
+  }
+}
+html[data-theme="light"]:has(.site) {
+  background: rgb(var(--g-f7fbf2));
+}
+html[data-theme="light"] .site {
+  color-scheme: light;
+  --color-white: rgb(var(--g-0b2a24));
+  --color-navy: rgb(var(--g-d5f0c4));
+  --color-navy-deep: rgb(var(--g-f7fbf2));
+  --color-teal: rgb(var(--g-17ab98));
+  --color-paper: rgb(var(--g-f7fbf2));
+  --color-heading: rgb(var(--g-0b2a24));
+  --color-mute: rgb(var(--g-46605a));
+  --color-line: rgb(var(--g-0b2a24) / 0.14);
+  --color-card: #ffffff;
+  --color-card-2: rgb(var(--g-e8f5df));
+  --text-color-coral: rgb(var(--g-35760a));
+  --text-color-sun: rgb(var(--g-35760a));
+  --text-color-teal: rgb(var(--g-0a7466));
+  --ring-color-coral: rgb(var(--g-7fc71c));
+  --border-color-coral: rgb(var(--g-7fc71c));
+  --text-color-red-400: #c2201a;
+  --text-color-red-300: #b01c16;
+  --eyebrow: rgb(var(--g-35760a));
+  --glow: rgb(var(--g-7fc71c));
+  --glow-hot: rgb(var(--g-69ad0c));
+  --ghost: rgb(255 255 255 / 0.72);
+  --sc: var(--g-f7fbf2);
+  --vig: transparent;
+  --notch: rgb(var(--g-f3faec));
+  --sheen: 0.7;
+  --tint: rgb(var(--g-f3faec));
+  --tint-a: rgb(var(--g-a6ec3b) / 0.38);
+  --tint-b: rgb(63 191 174 / 0.26);
+  color: rgb(var(--g-17362f));
+  --sweep-1: rgb(var(--g-c9f774));
+  --sweep-2: rgb(var(--g-8fe0b4));
+  --sweep-3: rgb(var(--g-d3f2e8));
+  --sweep-4: rgb(var(--g-f7fbf2));
+}
+/* Light theme: each card and row carries a wash of its own logo colour */
+html[data-theme="light"] .site .tone-card {
+  background: linear-gradient(170deg, #fff 30%, color-mix(in srgb, var(--tone) 32%, #fff));
+}
+html[data-theme="light"] .site .tone-wash {
+  background: radial-gradient(48% 49% at var(--at) 50%, color-mix(in srgb, var(--tone) 42%, transparent), transparent);
+}
+/* Theme switch: the new theme opens as a circle from the button */
+@keyframes theme-open {
+  from { clip-path: circle(0 at var(--tx) var(--ty)); }
+  to { clip-path: circle(var(--tr) at var(--tx) var(--ty)); }
+}
+.theme-switch::view-transition-old(root),
+.theme-switch::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+.theme-switch::view-transition-new(root) {
+  animation: theme-open 0.8s cubic-bezier(0.65, 0, 0.35, 1);
 }
 /* The six logo colours as a thin bar (section dividers, card tops). */
 @utility logo-bar {
@@ -165,7 +289,7 @@ p {
   box-shadow: 0 1px 2px rgb(11 34 56 / 0.06), 0 18px 40px -24px rgb(11 34 56 / 0.28);
 }
 @utility shadow-glow {
-  box-shadow: 0 14px 34px -14px rgb(247 96 70 / 0.65);
+  box-shadow: 0 14px 34px -14px rgb(var(--g-a6ec3b) / 0.5);
 }
 
 /* Page transition (template.tsx) */
@@ -229,28 +353,89 @@ p {
   from { transform: scaleX(0); }
   to { transform: scaleX(1); }
 }
+@keyframes roll {
+  to { transform: translateY(-50%); }
+}
+@keyframes pass-drop {
+  from { transform: translateY(-105%) rotate(-14deg); }
+}
+/* Corners cut like the logo cube: top right and bottom left */
+@utility cube-cut {
+  --cut: 46px;
+  clip-path: polygon(0 0, calc(100% - var(--cut)) 0, 100% calc(var(--cut) * 0.577), 100% 100%, var(--cut) 100%, 0 calc(100% - var(--cut) * 0.577));
+}
+@keyframes word-up {
+  from { transform: translateY(115%) rotate(4deg); }
+}
 @keyframes rise {
   from { opacity: 0; transform: translateY(22px); }
 }
 
-/* Section colour fields (logo colours, soft) so pages are not a run of plain white. */
+/* Section colour fields (dark greens) so pages are not one flat colour. */
 @utility tint-mint {
-  background-color: #eef8f6;
-  background-image: radial-gradient(900px 420px at 100% 0%, rgb(63 191 174 / 0.24), transparent 60%), radial-gradient(700px 380px at 0% 100%, rgb(0 160 147 / 0.12), transparent 60%);
+  background-color: var(--tint);
+  background-image: radial-gradient(900px 420px at 100% 0%, var(--tint-a), transparent 60%), radial-gradient(700px 380px at 0% 100%, var(--tint-b), transparent 60%);
 }
 @utility tint-sun {
-  background-color: #fff8ea;
-  background-image: radial-gradient(900px 420px at 0% 0%, rgb(254 201 81 / 0.32), transparent 60%), radial-gradient(700px 380px at 100% 100%, rgb(247 96 70 / 0.12), transparent 60%);
+  background-color: var(--tint);
+  background-image: radial-gradient(900px 420px at 0% 0%, var(--tint-a), transparent 60%), radial-gradient(700px 380px at 100% 100%, var(--tint-b), transparent 60%);
 }
 @utility tint-sky {
-  background-color: #eef4fa;
-  background-image: radial-gradient(900px 420px at 100% 100%, rgb(36 93 139 / 0.16), transparent 60%), radial-gradient(700px 380px at 0% 0%, rgb(63 191 174 / 0.16), transparent 60%);
+  background-color: var(--tint);
+  background-image: radial-gradient(900px 420px at 100% 100%, var(--tint-b), transparent 60%), radial-gradient(700px 380px at 0% 0%, var(--tint-b), transparent 60%);
 }
 @utility tint-coral {
-  background-color: #fff3ef;
-  background-image: radial-gradient(900px 420px at 100% 0%, rgb(247 96 70 / 0.16), transparent 60%), radial-gradient(700px 380px at 0% 100%, rgb(254 201 81 / 0.2), transparent 60%);
+  background-color: var(--tint);
+  background-image: radial-gradient(900px 420px at 100% 0%, var(--tint-a), transparent 60%), radial-gradient(700px 380px at 0% 100%, var(--tint-b), transparent 60%);
 }
 /* Honeycomb outline, used as a faded overlay */
 @utility pattern-hex {
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='98' viewBox='0 0 56 98'%3E%3Cpath d='M28 66L0 50V16L28 0l28 16v34L28 66zm0 32V66' fill='none' stroke='%2309466f' stroke-opacity='.09' stroke-width='1.2'/%3E%3C/svg%3E");
+  background-image: var(--honeycomb);
 }
+
+/* Home, About, Work and Events: one background behind every section, so there are no colour seams (see PageFlow.tsx) */
+.flow {
+  background: linear-gradient(180deg, rgb(var(--g-051a18)) 0%, rgb(var(--g-031110)) 16%, rgb(var(--g-06211e)) 34%, rgb(var(--g-031110)) 52%, rgb(var(--g-06211e)) 70%, rgb(var(--g-041514)) 86%, rgb(var(--g-062a26)) 100%);
+}
+html[data-theme="light"] .flow {
+  background: linear-gradient(180deg, rgb(var(--g-f3faec)) 0%, #ffffff 9%, rgb(var(--g-e3f6f0)) 24%, rgb(var(--g-fbfdf4)) 38%, #fdf3d6 52%, rgb(var(--g-fbfdf4)) 64%, rgb(var(--g-e9f9cf)) 78%, #ffffff 90%, rgb(var(--g-e2f6ee)) 100%);
+}
+html[data-theme="light"] .site .pattern-hex {
+  background-image: var(--honeycomb-on-light);
+}
+.flow section {
+  background: none;
+}
+.flow .section-y {
+  padding-block: clamp(64px, 7vw, 100px);
+}
+.flow [data-glow] {
+  mask-image: linear-gradient(transparent, #000 30%, #000 65%, transparent);
+}
+.flow [data-node] path {
+  transform-box: fill-box;
+  transform-origin: center;
+  transition: fill 0.5s, stroke 0.5s, transform 0.7s var(--ease-out-expo);
+}
+.flow [data-node] path:first-child {
+  fill: var(--color-paper);
+  stroke: color-mix(in srgb, var(--color-white) 20%, transparent);
+  stroke-width: 1.5;
+  transform: scale(0.7);
+}
+.flow [data-node] path:last-child {
+  fill: color-mix(in srgb, var(--color-white) 20%, transparent);
+}
+.flow [data-node][data-on] path:first-child {
+  stroke: var(--color-coral);
+  transform: rotate(60deg);
+}
+.flow [data-node][data-on] path:last-child {
+  fill: var(--color-coral);
+}
+
+/* WhatsApp button: a soft ring now and then */
+@keyframes wa-ping { 0%, 60% { scale: 1; opacity: .55 } 100% { scale: 1.55; opacity: 0 } }
+.wa-ping { animation: wa-ping 3.6s ease-out infinite }
+@media (prefers-reduced-motion: reduce) { .wa-ping { animation: none; opacity: 0 } }
+

@@ -11,7 +11,7 @@ export function SectionHead({ eyebrow, title, text, action, light, className }: 
     <div className={cn("flex flex-wrap items-end justify-between gap-x-10 gap-y-6", className)}>
       <div className="max-w-3xl">
         {eyebrow && <p className={cn("eyebrow", light && "!text-sun")}>{eyebrow}</p>}
-        <SplitText text={title} className={cn("mt-4 text-[clamp(32px,4vw,58px)] font-extrabold leading-[1.1]", light ? "text-white" : "text-navy")} accentClass="text-coral" />
+        <SplitText text={title} className={cn("mt-4 text-[clamp(32px,4vw,58px)] font-extrabold leading-[1.1]", light ? "text-white" : "text-heading")} accentClass="text-coral" />
         {text && (
           <Reveal delay={0.1}>
             <p className={cn("mt-5 max-w-[52ch] text-[clamp(18px,1.4vw,20px)] leading-relaxed", light ? "text-white/90" : "text-mute")}>{text}</p>

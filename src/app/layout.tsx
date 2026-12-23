@@ -1,6 +1,8 @@
 import type { Metadata, Viewport } from "next";
 import { Inter, Plus_Jakarta_Sans } from "next/font/google";
+import { THEME_SCRIPT } from "@/components/site/theme";
 import "./globals.css";
+import "./accents.css";
 
 // Plus Jakarta Sans for headlines (crisp, professional), Inter for reading text (built for screen legibility).
 const display = Plus_Jakarta_Sans({ subsets: ["latin"], variable: "--ff-display", display: "swap", weight: ["500", "600", "700", "800"] });
@@ -17,7 +19,10 @@ export const viewport: Viewport = { themeColor: "#fcfaf4", width: "device-width"
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={`${body.variable} ${display.variable}`}>
+    <html lang="en" className={`${body.variable} ${display.variable}`} suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: THEME_SCRIPT }} />
+      </head>
       <body>{children}</body>
     </html>
   );

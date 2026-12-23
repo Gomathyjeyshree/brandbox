@@ -12,10 +12,10 @@ export const EVENT_TYPES = ["Corporate event", "Live event", "Brand activation",
 const BUDGETS = ["Not decided yet", "Under ₹1 lakh", "₹1–5 lakh", "₹5–15 lakh", "₹15 lakh+"];
 
 export const fieldClass =
-  "min-h-13 w-full rounded-2xl border-[1.5px] border-line bg-paper px-4 py-3 text-base text-ink outline-none transition-colors placeholder:text-mute/60 focus:border-teal focus:bg-white aria-[invalid=true]:border-red-500";
+  "min-h-13 w-full rounded-2xl border-[1.5px] border-line bg-paper px-4 py-3 text-base text-white outline-none transition-colors placeholder:text-mute/60 focus:border-teal focus:bg-card aria-[invalid=true]:border-red-500";
 
 function Label({ children, className }: { children: React.ReactNode; className?: string }) {
-  return <label className={cn("grid content-start gap-2 text-[17px] font-bold text-navy", className)}>{children}</label>;
+  return <label className={cn("grid content-start gap-2 text-[17px] font-bold text-heading", className)}>{children}</label>;
 }
 
 export function ContactForm() {
@@ -27,13 +27,13 @@ export function ContactForm() {
     if (state?.ok) form.current?.reset();
   }, [state]);
 
-  const err = (k: string) => (e[k] ? <span id={`${k}-err`} className="text-[17px] font-semibold text-red-600">{e[k]}</span> : null);
+  const err = (k: string) => (e[k] ? <span id={`${k}-err`} className="text-[17px] font-semibold text-red-400">{e[k]}</span> : null);
   const inv = (k: string) => ({ "aria-invalid": !!e[k], "aria-describedby": e[k] ? `${k}-err` : undefined });
 
   return (
-    <form ref={form} onSubmit={(ev) => { ev.preventDefault(); const fd = new FormData(ev.currentTarget); startTransition(() => action(fd)); }} noValidate className="grid gap-5 rounded-[28px] bg-white p-6 shadow-soft ring-1 ring-line md:p-10">
+    <form ref={form} onSubmit={(ev) => { ev.preventDefault(); const fd = new FormData(ev.currentTarget); startTransition(() => action(fd)); }} noValidate className="grid gap-5 rounded-[28px] bg-card p-6 shadow-soft ring-1 ring-line md:p-10">
       <div>
-        <h2 className="text-2xl font-extrabold text-navy">Tell us about your event</h2>
+        <h2 className="text-2xl font-extrabold text-heading">Tell us about your event</h2>
         <p className="mt-1 text-[17px] text-mute">We reply within one working day.</p>
       </div>
       <div className="grid gap-5 sm:grid-cols-2">
@@ -72,7 +72,7 @@ export function ContactForm() {
             initial={{ opacity: 0, y: -8 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0 }}
-            className={cn("flex items-start gap-2 rounded-2xl px-4 py-3 text-[17px] font-semibold", state.ok ? "bg-teal/10 text-teal" : "bg-red-50 text-red-700")}
+            className={cn("flex items-start gap-2 rounded-2xl px-4 py-3 text-[17px] font-semibold", state.ok ? "bg-teal/10 text-teal" : "bg-red-500/15 text-red-300")}
           >
             {state.ok && <CheckCircle2 className="mt-0.5 size-5 shrink-0" aria-hidden />}
             {state.message}

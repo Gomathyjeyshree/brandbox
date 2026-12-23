@@ -26,7 +26,7 @@ export function PageHead({ crumb, eyebrow, title, lead, image, tone = "navy", ch
             {HEXES.map((h, i) => (
               <span key={i} aria-hidden className="hex absolute z-10 animate-[float_7s_ease-in-out_infinite]" style={{ background: h.c, width: h.s, height: h.s * 1.12, left: h.x, top: h.y, animationDelay: h.d }} />
             ))}
-            <div className="relative aspect-[16/10] rotate-[1.5deg] overflow-hidden rounded-[24px] shadow-[0_30px_60px_-28px_rgba(0,0,0,.55)] ring-4 ring-white/90">
+            <div className="relative aspect-[16/10] rotate-[1.5deg] overflow-hidden rounded-[24px] shadow-[0_30px_60px_-28px_rgba(0,0,0,.55)] ring-1 ring-white/15">
               <Image src={image} alt="" fill sizes="440px" className="object-cover" priority />
             </div>
           </Rise>

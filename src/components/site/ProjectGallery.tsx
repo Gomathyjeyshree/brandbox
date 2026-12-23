@@ -50,7 +50,7 @@ export function ProjectGallery({ items, title }: { items: Item[]; title: string 
               {it.kind === "VIDEO" ? (
                 <div className="relative aspect-video">
                   <video src={it.url} muted playsInline preload="metadata" className="absolute inset-0 size-full object-cover" />
-                  <span className="hex absolute left-1/2 top-1/2 grid size-20 -translate-x-1/2 -translate-y-1/2 place-items-center bg-coral text-white transition-transform group-hover:scale-110">
+                  <span className="hex absolute left-1/2 top-1/2 grid size-20 -translate-x-1/2 -translate-y-1/2 place-items-center bg-coral text-on-accent transition-transform group-hover:scale-110">
                     <Play className="ml-1 size-7" aria-hidden />
                   </span>
                 </div>
@@ -70,7 +70,7 @@ export function ProjectGallery({ items, title }: { items: Item[]; title: string 
             role="dialog"
             aria-modal="true"
             aria-label={`${title}: media ${open! + 1} of ${items.length}`}
-            className="fixed inset-0 z-[160] grid place-items-center bg-navy-deep/95 p-4 backdrop-blur md:p-16"
+            className="keep-dark fixed inset-0 z-[160] grid place-items-center bg-navy-deep/95 p-4 backdrop-blur md:p-16"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
@@ -94,15 +94,15 @@ export function ProjectGallery({ items, title }: { items: Item[]; title: string 
                 {cur.alt || title} <span className="text-white/85">· {open! + 1} / {items.length}</span>
               </figcaption>
             </motion.figure>
-            <button ref={closeBtn} type="button" onClick={close} className="absolute right-4 top-4 grid size-12 place-items-center rounded-full bg-white text-navy hover:bg-sun" aria-label="Close">
+            <button ref={closeBtn} type="button" onClick={close} className="absolute right-4 top-4 grid size-12 place-items-center rounded-full bg-snow text-ink hover:bg-sun" aria-label="Close">
               <X className="size-5" aria-hidden />
             </button>
             {items.length > 1 && (
               <>
-                <button type="button" onClick={() => step(-1)} className="absolute left-3 top-1/2 grid size-12 -translate-y-1/2 place-items-center rounded-full bg-white/15 text-white hover:bg-coral hover:text-white" aria-label="Previous">
+                <button type="button" onClick={() => step(-1)} className="absolute left-3 top-1/2 grid size-12 -translate-y-1/2 place-items-center rounded-full bg-white/15 text-white hover:bg-coral hover:text-on-accent" aria-label="Previous">
                   <ChevronLeft className="size-6" aria-hidden />
                 </button>
-                <button type="button" onClick={() => step(1)} className="absolute right-3 top-1/2 grid size-12 -translate-y-1/2 place-items-center rounded-full bg-white/15 text-white hover:bg-coral hover:text-white" aria-label="Next">
+                <button type="button" onClick={() => step(1)} className="absolute right-3 top-1/2 grid size-12 -translate-y-1/2 place-items-center rounded-full bg-white/15 text-white hover:bg-coral hover:text-on-accent" aria-label="Next">
                   <ChevronRight className="size-6" aria-hidden />
                 </button>
               </>

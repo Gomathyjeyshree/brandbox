@@ -33,7 +33,7 @@ export function ClientWall({ clients }: { clients: C[] }) {
         <motion.li
           key={c.id}
           variants={{ hidden: { opacity: 0, scale: 0.85, y: 30 }, show: { opacity: 1, scale: 1, y: 0, transition: { duration: 0.7, ease: [0.16, 1, 0.3, 1] } } }}
-          className="group grid aspect-[4/3] place-items-center rounded-[20px] bg-white p-6 shadow-soft ring-1 ring-line transition-all duration-500 hover:-translate-y-2 hover:ring-navy/30"
+          className="group grid aspect-[4/3] place-items-center rounded-[20px] bg-snow p-6 shadow-soft ring-1 ring-line transition-all duration-500 hover:-translate-y-2 hover:ring-coral"
         >
           <div className="w-full grayscale-[60%] transition-[filter] duration-500 group-hover:grayscale-0">
             <Logo c={c} />
@@ -53,7 +53,7 @@ export function LogoMarquee({ clients }: { clients: C[] }) {
     <div className="marquee-paused relative overflow-hidden py-2 [mask-image:linear-gradient(90deg,transparent,#000_10%,#000_90%,transparent)]" aria-label="Our clients">
       <ul className="marquee flex w-max items-center gap-6" style={{ ["--marquee-speed" as string]: `${clients.length * 5}s` }}>
         {row.map((c, i) => (
-          <li key={`${c.id}-${i}`} aria-hidden={i >= clients.length} className="grid h-24 w-44 shrink-0 place-items-center rounded-2xl bg-white px-6 shadow-soft ring-1 ring-line">
+          <li key={`${c.id}-${i}`} aria-hidden={i >= clients.length} className="grid h-24 w-44 shrink-0 place-items-center rounded-2xl bg-snow px-6 shadow-soft ring-1 ring-line">
             <div className="relative h-14 w-full">
               <Media src={c.logoUrl} alt={i < clients.length ? c.name : ""} fill sizes="176px" className="object-contain" />
             </div>

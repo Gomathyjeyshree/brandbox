@@ -1,7 +1,12 @@
 import { Header } from "@/components/site/Header";
 import { Footer } from "@/components/site/Footer";
+import { AccentSwitch } from "@/components/site/AccentSwitch";
+import { WhatsAppButton } from "@/components/site/WhatsAppButton";
 import { SmoothScroll } from "@/components/motion/SmoothScroll";
+import type { Viewport } from "next";
 import { getSettings } from "@/lib/data/public";
+
+export const viewport: Viewport = { themeColor: "#020d0d" };
 
 export default async function SiteLayout({ children }: { children: React.ReactNode }) {
   const settings = await getSettings();
@@ -14,6 +19,8 @@ export default async function SiteLayout({ children }: { children: React.ReactNo
       <Header phone={settings?.phone ?? ""} />
       <main id="main">{children}</main>
       <Footer />
+      <AccentSwitch />
+      {settings?.whatsapp && <WhatsAppButton number={settings.whatsapp} />}
     </div>
   );
 }

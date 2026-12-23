@@ -1,88 +1,101 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import Image from "next/image";
+import { Gem, HeartHandshake, Layers, Lightbulb, Sparkles, Users } from "lucide-react";
 import { SectionHead } from "@/components/site/SectionHead";
+import { GlowBackdrop, HexRail, useAutoStep } from "@/components/site/HexRail";
 import { cn } from "@/lib/utils";
-import { Decor } from "@/components/site/Decor";
 
-const SEG = ["#fec951", "#3fbfae", "#33a6a2", "#245d8b", "#ef4a40", "#f58342"]; // the logo's six segments, clockwise
-const R = 47, r = 29;
+const SEG = ["#fec951", "#3fbfae", "#33a6a2", "#2f7fc0", "#ef4a40", "#f58342"]; // the logo's six segments, clockwise
+const ICONS = [Sparkles, Layers, Lightbulb, HeartHandshake, Users, Gem];
+const PHOTOS = ["/showcase/events-hall.jpg", "/showcase/branding-billboard.jpg", "/showcase/btl-booth.jpg", "/showcase/btl-kiosk.jpg", "/showcase/crew-camera.jpg", "/showcase/branding-lobby.jpg"];
+const STEP = 4500;
+const R = 47, r = 41.5;
+
 const pt = (rad: number, i: number) => {
   const a = (Math.PI / 3) * i - Math.PI / 2;
   return [50 + rad * Math.cos(a), 50 + rad * Math.sin(a)] as const;
 };
 const f = (n: number) => n.toFixed(2);
+/** Centre of side i, pushed out to the given distance. */
+const side = (i: number, d: number) => {
+  const a = ((60 * i - 60) * Math.PI) / 180;
+  return [50 + d * Math.cos(a), 50 + d * Math.sin(a)] as const;
+};
 
 /**
- * "What the box stands for": up to six values, each one a segment of the BrandBox hexagon.
- * The active value's segment slides out and its name sits in the white core; it cycles until hovered.
+ * Up to six values around the BrandBox hexagon: the logo itself becomes the frame of a photo stage.
+ * Picking a value lights its side of the logo and swaps the photo inside; it cycles until hovered or focused.
  */
 export function AboutValues({ eyebrow, heading, items }: { eyebrow?: string; heading: string; items: { title: string; text?: string }[] }) {
   const list = items.slice(0, 6);
-  const [active, setActive] = useState(0);
-  const [paused, setPaused] = useState(false);
-
-  useEffect(() => {
-    if (paused || list.length < 2 || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    const t = setTimeout(() => setActive((a) => (a + 1) % list.length), 3200);
-    return () => clearTimeout(t);
-  }, [active, paused, list.length]);
+  const { active, setActive, paused, hold } = useAutoStep(list.length, STEP);
 
   if (!list.length) return null;
 
   return (
-    <section className="section-y tint-mint relative isolate overflow-hidden">
-      <Decor corner="tl" />
-      <div className="wrap grid items-center gap-12 lg:grid-cols-[minmax(0,6fr)_minmax(0,5fr)] lg:gap-16" onMouseEnter={() => setPaused(true)} onMouseLeave={() => setPaused(false)}>
-        <div>
-          <SectionHead eyebrow={eyebrow} title={heading} />
-          <ol className="mt-10 grid gap-2 sm:grid-cols-2">
-            {list.map((it, i) => (
-              <li key={i}>
-                <button
-                  type="button"
-                  onClick={() => setActive(i)}
-                  onMouseEnter={() => setActive(i)}
-                  onFocus={() => { setActive(i); setPaused(true); }}
-                  aria-pressed={i === active}
-                  className={cn("flex w-full items-center gap-3.5 rounded-[18px] px-4 py-3.5 text-left transition-all duration-300", i === active ? "bg-white shadow-soft ring-1 ring-line" : "hover:bg-white/60")}
-                >
-                  <span className="hex size-6 shrink-0 transition-transform duration-500" style={{ background: SEG[i], transform: i === active ? "rotate(60deg) scale(1.15)" : undefined }} aria-hidden />
-                  <span className={cn("text-[17px] font-bold leading-snug transition-colors", i === active ? "text-navy" : "text-navy/60")}>{it.title}</span>
-                </button>
-              </li>
-            ))}
-          </ol>
-        </div>
+    <section className="section-y relative isolate overflow-hidden bg-navy-deep">
+      <GlowBackdrop />
+      <div className="wrap">
+        <SectionHead eyebrow={eyebrow} title={heading} />
+        <div className="mt-12 grid items-center gap-12 lg:grid-cols-[minmax(0,5fr)_minmax(0,6fr)] lg:gap-16" {...hold}>
+          <HexRail items={list} icons={ICONS} active={active} onPick={setActive} ms={STEP} paused={paused} compact />
 
-        <div className="relative mx-auto aspect-square w-full max-w-[460px]">
-          <svg viewBox="-8 -8 116 116" className="absolute inset-0 size-full" aria-hidden>
-            <circle cx="50" cy="50" r="56" fill="none" stroke="#dde6e8" strokeWidth="0.5" strokeDasharray="1.5 2.5" className="origin-center [animation:spin-slow_40s_linear_infinite] [transform-box:fill-box]" />
-            {SEG.map((c, i) => {
-              const [a, b, cc, d] = [pt(R, i), pt(R, i + 1), pt(r, i + 1), pt(r, i)];
-              const mid = ((60 * i - 60) * Math.PI) / 180;
-              const on = i === active && i < list.length;
+          <div className="relative order-first mx-auto aspect-square w-full max-w-[600px] lg:order-last">
+            {/* One glow per colour, cross-faded: cheaper to scroll than a blur */}
+            {SEG.map((c, i) => <div key={c} aria-hidden className={cn("absolute -inset-[6%] transition-opacity duration-1000", i === active ? "opacity-45" : "opacity-0")} style={{ background: `radial-gradient(closest-side, ${c} 35%, transparent)` }} />)}
+            <svg viewBox="0 0 100 100" className="absolute inset-0 size-full will-change-transform [animation:spin-slow_60s_linear_infinite]" aria-hidden>
+              <circle cx="50" cy="50" r="49.5" fill="none" stroke="var(--glow)" strokeOpacity=".45" strokeWidth=".25" strokeDasharray="1 2" />
+            </svg>
+            <svg viewBox="0 0 100 100" className="absolute inset-0 size-full overflow-visible" aria-hidden>
+              {SEG.map((c, i) => {
+                const [a, b, cc, d] = [pt(R, i), pt(R, i + 1), pt(r, i + 1), pt(r, i)];
+                const on = i === active;
+                return (
+                  <path
+                    key={i}
+                    d={`M${f(a[0])} ${f(a[1])}L${f(b[0])} ${f(b[1])}L${f(cc[0])} ${f(cc[1])}L${f(d[0])} ${f(d[1])}Z`}
+                    fill={c}
+                    stroke={c}
+                    strokeWidth={on ? 1.1 : 0}
+                    strokeLinejoin="round"
+                    style={{ opacity: on ? 1 : 0.4, transition: "opacity .6s, stroke-width .6s" }}
+                  />
+                );
+              })}
+            </svg>
+
+            {/* Photo inside the logo */}
+            <div className="keep-dark hex absolute left-1/2 top-1/2 h-[80%] w-[69.3%] -translate-x-1/2 -translate-y-1/2 bg-navy-deep">
+              {list.map((_, i) => (
+                <Image key={i} src={PHOTOS[i]} alt="" fill sizes="(min-width:1024px) 420px, 70vw" className={cn("object-cover transition-[opacity,scale] duration-1000 ease-out", i === active ? "scale-100 opacity-100" : "scale-110 opacity-0")} />
+              ))}
+              <div className="absolute inset-0 bg-gradient-to-t from-navy-deep via-navy-deep/85 via-35% to-transparent to-60%" />
+              <div key={active} className="absolute inset-x-[16%] bottom-[15%] animate-[page-in_.6s_ease-out] text-center">
+                <span className="font-display text-[clamp(20px,2.2vw,30px)] font-extrabold leading-none text-coral">{String(active + 1).padStart(2, "0")}</span>
+                <span className="mt-1.5 block font-display text-[clamp(15px,1.6vw,22px)] font-bold leading-tight text-white">{list[active].title}</span>
+              </div>
+            </div>
+
+            {/* A badge on each side of the logo (the list has the same controls for keyboard and screen readers) */}
+            {list.map((_, i) => {
+              const Icon = ICONS[i];
+              const [x, y] = side(i, 38.3);
+              const on = i === active;
               return (
-                <path
+                <button
                   key={i}
-                  d={`M${f(a[0])} ${f(a[1])}L${f(b[0])} ${f(b[1])}L${f(cc[0])} ${f(cc[1])}L${f(d[0])} ${f(d[1])}Z`}
-                  fill={c}
-                  stroke={c}
-                  strokeWidth={0.6}
-                  strokeLinejoin="round"
-                  onClick={() => i < list.length && setActive(i)}
-                  className={cn(i < list.length && "cursor-pointer")}
-                  style={{ transform: on ? `translate(${f(Math.cos(mid) * 5)}px, ${f(Math.sin(mid) * 5)}px)` : "none", opacity: on ? 1 : 0.38, transition: "transform .6s cubic-bezier(.16,1,.3,1), opacity .5s" }}
-                />
+                  type="button"
+                  tabIndex={-1}
+                  aria-hidden
+                  onClick={() => setActive(i)}
+                  className={cn("hex absolute grid h-14 w-[50px] -translate-x-1/2 -translate-y-1/2 place-items-center transition duration-500 hover:scale-110 sm:h-[68px] sm:w-[60px]", on ? "scale-110 text-on-accent" : "bg-[rgb(var(--g-0d2b28))] text-white light:bg-snow")}
+                  style={{ left: `${f(x)}%`, top: `${f(y)}%`, background: on ? "rgb(var(--g-a6ec3b))" : undefined }}
+                >
+                  <Icon className="size-6 sm:size-7" strokeWidth={1.8} />
+                </button>
               );
             })}
-            <path d={Array.from({ length: 6 }, (_, i) => `${i ? "L" : "M"}${f(pt(r, i)[0])} ${f(pt(r, i)[1])}`).join("") + "Z"} fill="#fff" />
-          </svg>
-          <div className="absolute inset-[31%] grid place-items-center text-center" aria-live="polite">
-            <div key={active} className="animate-[page-in_.5s_ease-out]">
-              <span className="block text-[13.5px] font-extrabold uppercase tracking-[0.2em]" style={{ color: SEG[active] === "#fec951" ? "#c99a12" : SEG[active] }}>0{active + 1}</span>
-              <span className="mt-1 block font-display text-[clamp(15px,1.7vw,21px)] font-bold leading-tight text-navy">{list[active].title}</span>
-            </div>
           </div>
         </div>
       </div>

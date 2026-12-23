@@ -82,7 +82,7 @@ async function main() {
 
   if ((await db.service.count()) === 0) {
     for (const [i, s] of SERVICES.entries())
-      await db.service.create({ data: { slug: s.slug, title: s.title, category: s.category, shortDescription: s.short, description: s.short, points: s.points, imageUrl: s.img, videoUrl: s.video, order: i } });
+      await db.service.create({ data: { slug: s.slug, title: s.title, category: s.category, shortDescription: s.short, description: s.description, points: s.points, imageUrl: s.img, videoUrl: s.video, order: i } });
   }
 
   if ((await db.event.count()) === 0) {

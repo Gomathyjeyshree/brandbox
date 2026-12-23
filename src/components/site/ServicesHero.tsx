@@ -34,7 +34,7 @@ export function ServicesHero({ services }: { services: S[] }) {
 
         <div className="grid auto-rows-[120px] grid-cols-6 gap-3 sm:auto-rows-[150px] md:gap-4">
           {services.slice(0, 6).map((s, i) => (
-            <Rise key={s.id} delay={0.15 + i * 0.08} y={30} className={`${SPAN[i]} h-full`}>
+            <Rise key={s.id} delay={0.15 + i * 0.08} y={30} className={`${services.length === 4 ? "col-span-3 row-span-2" : SPAN[i]} h-full`}>
               <a href={`#${s.slug}`} className="group relative block h-full overflow-hidden rounded-[22px] shadow-soft">
                 <Image src={s.imageUrl} alt="" fill sizes={i === 0 ? "(min-width:1024px) 30vw, 100vw" : "(min-width:1024px) 30vw, 50vw"} priority={i < 2} className="object-cover transition-transform duration-700 group-hover:scale-110" />
                 <span className="absolute inset-0 bg-gradient-to-t from-navy-deep/85 via-navy-deep/15 to-transparent" />
@@ -42,7 +42,7 @@ export function ServicesHero({ services }: { services: S[] }) {
                 <span className="hex absolute left-3 top-3.5 grid size-8 place-items-center text-[12.5px] font-extrabold text-ink" style={{ background: TONE[i % TONE.length] }}>0{i + 1}</span>
                 <span className="absolute inset-x-3 bottom-3 flex items-end justify-between gap-2 text-white md:inset-x-4 md:bottom-4">
                   <span className={`font-display font-bold leading-tight ${i === 0 ? "text-[clamp(20px,2vw,28px)]" : "text-[clamp(14px,1.2vw,17px)]"}`}>{s.title}</span>
-                  <span className="grid size-8 shrink-0 place-items-center rounded-full bg-white/15 backdrop-blur transition-colors group-hover:bg-coral"><ArrowDownRight className="size-4" aria-hidden /></span>
+                  <span className="grid size-8 shrink-0 place-items-center rounded-full bg-white/15 backdrop-blur transition-colors group-hover:bg-coral group-hover:text-ink"><ArrowDownRight className="size-4" aria-hidden /></span>
                 </span>
               </a>
             </Rise>

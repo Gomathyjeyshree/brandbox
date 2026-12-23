@@ -49,20 +49,20 @@ async function Project({ params }: { params: Promise<{ slug: string }> }) {
           <Link href={`/work?category=${categorySlug(p.category)}`} className="inline-flex items-center gap-2 text-[17px] font-semibold text-mute hover:text-teal">
             <ArrowLeft className="size-4" aria-hidden /> Back to {categoryLabel(p.category)}
           </Link>
-          <SplitText as="h1" onLoad delay={0.45} text={p.title} className="mt-6 max-w-[18ch] text-[clamp(38px,5.4vw,80px)] font-extrabold leading-[1.08] text-navy" />
+          <SplitText as="h1" onLoad delay={0.45} text={p.title} className="mt-6 max-w-[18ch] text-[clamp(38px,5.4vw,80px)] font-extrabold leading-[1.08] text-heading" />
           <div className="mt-10 grid gap-10 border-t border-line pt-8 md:grid-cols-[1fr_1.4fr]">
             <Reveal delay={0.6}>
               <dl className="grid grid-cols-2 gap-6">
                 {meta.map(([k, v]) => (
                   <div key={k}>
                     <dt className="text-[17px] text-mute">{k}</dt>
-                    <dd className="mt-1 text-lg font-extrabold text-navy">{v}</dd>
+                    <dd className="mt-1 text-lg font-extrabold text-heading">{v}</dd>
                   </div>
                 ))}
               </dl>
             </Reveal>
             <Reveal delay={0.7}>
-              <p className="text-[clamp(17px,1.4vw,20px)] leading-relaxed text-ink/90">{p.description}</p>
+              <p className="text-[clamp(17px,1.4vw,20px)] leading-relaxed text-white/90">{p.description}</p>
             </Reveal>
           </div>
         </div>
@@ -73,10 +73,10 @@ async function Project({ params }: { params: Promise<{ slug: string }> }) {
       </section>
 
       {related.length > 0 && (
-        <section className="border-t border-line bg-white section-y">
+        <section className="border-t border-line bg-card section-y">
           <div className="wrap">
             <div className="mb-10 flex flex-wrap items-end justify-between gap-6">
-              <h2 className="text-[clamp(30px,3.4vw,48px)] font-extrabold leading-tight text-navy">More {categoryLabel(p.category).toLowerCase()}</h2>
+              <h2 className="text-[clamp(30px,3.4vw,48px)] font-extrabold leading-tight text-heading">More {categoryLabel(p.category).toLowerCase()}</h2>
               <ButtonLink href={`/work?category=${categorySlug(p.category)}`} variant="outline">See all</ButtonLink>
             </div>
             <ul className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">

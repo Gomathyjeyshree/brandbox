@@ -41,7 +41,7 @@ export function ParallaxImage({
 
   return (
     <div ref={box} className={cn("relative overflow-hidden", className)}>
-      <div ref={inner} className="absolute inset-0 scale-110">
+      <div ref={inner} className="absolute inset-0 scale-110 will-change-transform">
         <Media src={src} alt={alt} fill sizes={sizes} priority={priority} className="object-cover" />
       </div>
     </div>

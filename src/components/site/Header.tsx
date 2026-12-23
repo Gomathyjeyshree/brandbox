@@ -7,6 +7,7 @@ import { AnimatePresence, motion } from "motion/react";
 import { Phone } from "lucide-react";
 import { Magnetic } from "@/components/motion/Magnetic";
 import { Logo } from "@/components/ui/Logo";
+import { ThemeToggle } from "@/components/site/ThemeToggle";
 import { cn, telHref } from "@/lib/utils";
 import { btnClass } from "@/components/ui/Button";
 
@@ -62,22 +63,22 @@ export function Header({ phone }: { phone: string }) {
         )}
       >
         <div className="wrap flex h-20 items-center justify-between gap-4">
-          <Link href="/" className={cn("relative z-10 shrink-0 rounded-full transition-[background-color,padding,box-shadow] duration-500", overHero && "bg-white px-4 py-2 shadow-soft")} aria-label="BrandBox home">
-            <Logo className={cn("w-auto transition-[height] duration-500", overHero ? "h-8 md:h-9" : "h-10 md:h-11")} />
+          <Link href="/" className={cn("relative z-10 shrink-0 rounded-full transition-[background-color,padding,box-shadow] duration-500", overHero && "py-2")} aria-label="BrandBox home">
+            <Logo light className={cn("w-auto transition-[height] duration-500", overHero ? "h-8 md:h-9" : "h-10 md:h-11")} />
           </Link>
 
           <nav aria-label="Main" className="hidden lg:block">
-            <ul className="flex items-center gap-0.5 rounded-full bg-white p-1.5 shadow-soft ring-1 ring-line">
+            <ul className="flex items-center gap-0.5 rounded-full bg-card p-1.5 shadow-soft ring-1 ring-line">
               {NAV.map((n) => (
                 <li key={n.href}>
                   <Link
                     href={n.href}
                     className={cn(
-                      "relative inline-flex min-h-10 items-center rounded-full px-4 text-[17px] font-semibold transition-colors",
-                      active(n.href) ? "text-white" : "text-ink/90 hover:text-navy",
+                      "relative inline-flex min-h-10 items-center rounded-full px-2.5 text-[15px] xl:px-4 xl:text-[17px] font-semibold transition-colors",
+                      active(n.href) ? "text-on-accent" : "text-white/85 hover:text-coral",
                     )}
                   >
-                    {active(n.href) && <motion.span layoutId="nav-pill" className="absolute inset-0 rounded-full bg-navy" transition={{ type: "spring", stiffness: 380, damping: 32 }} />}
+                    {active(n.href) && <motion.span layoutId="nav-pill" className="absolute inset-0 rounded-full bg-coral" transition={{ type: "spring", stiffness: 380, damping: 32 }} />}
                     <span className="relative">{n.label}</span>
                   </Link>
                 </li>
@@ -85,9 +86,10 @@ export function Header({ phone }: { phone: string }) {
             </ul>
           </nav>
 
-          <div className="flex items-center gap-3">
+          <div className="flex items-center gap-2.5 sm:gap-3">
+            <ThemeToggle />
             <Magnetic className="hidden sm:inline-flex">
-              <Link href="/contact" className={btnClass(overHero ? "white" : "coral", cn("min-h-11 px-5 text-[16px]", overHero && "shadow-soft"))}>
+              <Link href="/contact" className={btnClass("coral", cn("min-h-11 whitespace-nowrap px-5 text-[16px] lg:px-4 lg:text-[15px] xl:px-5 xl:text-[16px]", overHero && "shadow-soft"))}>
                 Start a project
               </Link>
             </Magnetic>
@@ -97,11 +99,11 @@ export function Header({ phone }: { phone: string }) {
               aria-expanded={open}
               aria-controls="mobile-nav"
               aria-label={open ? "Close menu" : "Open menu"}
-              className={cn("relative z-10 grid size-12 place-items-center rounded-full lg:hidden", open ? "bg-coral" : "bg-white shadow-soft ring-1 ring-line")}
+              className={cn("relative z-10 grid size-12 place-items-center rounded-full lg:hidden", open ? "bg-coral" : "bg-card shadow-soft ring-1 ring-line")}
             >
               <span className="relative block h-3 w-5">
-                <span className={cn("absolute left-0 h-0.5 w-5 transition-all duration-300", open ? "top-1.5 rotate-45 bg-white" : "top-0 bg-navy")} />
-                <span className={cn("absolute left-0 h-0.5 w-5 transition-all duration-300", open ? "top-1.5 -rotate-45 bg-white" : "top-3 bg-navy")} />
+                <span className={cn("absolute left-0 h-0.5 w-5 transition-all duration-300", open ? "top-1.5 rotate-45 bg-ink" : "top-0 bg-white")} />
+                <span className={cn("absolute left-0 h-0.5 w-5 transition-all duration-300", open ? "top-1.5 -rotate-45 bg-ink" : "top-3 bg-white")} />
               </span>
             </button>
           </div>
@@ -112,7 +114,7 @@ export function Header({ phone }: { phone: string }) {
         {open && (
           <motion.div
             id="mobile-nav"
-            className="fixed inset-0 z-[90] flex flex-col bg-paper px-6 pb-10 pt-28 text-ink lg:hidden"
+            className="fixed inset-0 z-[90] flex flex-col bg-paper px-6 pb-10 pt-28 text-white lg:hidden"
             initial={{ clipPath: "circle(0% at calc(100% - 48px) 40px)" }}
             animate={{ clipPath: "circle(150% at calc(100% - 48px) 40px)" }}
             exit={{ clipPath: "circle(0% at calc(100% - 48px) 40px)" }}
@@ -123,14 +125,14 @@ export function Header({ phone }: { phone: string }) {
               <ul className="grid gap-1">
                 {NAV.map((n, i) => (
                   <motion.li key={n.href} initial={{ opacity: 0, y: 30 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.25 + i * 0.06, duration: 0.5 }}>
-                    <Link href={n.href} className={cn("block py-2 font-display text-4xl font-extrabold tracking-tight", active(n.href) ? "text-coral" : "text-navy")}>
+                    <Link href={n.href} className={cn("block py-2 font-display text-4xl font-extrabold tracking-tight", active(n.href) ? "text-coral" : "text-heading")}>
                       {n.label}
                     </Link>
                   </motion.li>
                 ))}
               </ul>
             </nav>
-            <motion.a href={telHref(phone)} initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.7 }} className="inline-flex items-center gap-3 text-lg font-semibold text-navy">
+            <motion.a href={telHref(phone)} initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.7 }} className="inline-flex items-center gap-3 text-lg font-semibold text-heading">
               <Phone className="size-5 text-teal" aria-hidden /> {phone}
             </motion.a>
           </motion.div>

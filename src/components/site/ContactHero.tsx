@@ -12,7 +12,7 @@ export function ContactHero({ phone, whatsapp, email, hours, address, mapsUrl }:
   const actions = [
     { icon: Phone, label: "Call us", value: phone, href: telHref(phone), tone: "bg-sun text-ink" },
     { icon: MessageCircle, label: "WhatsApp", value: "Chat with the team", href: waHref(whatsapp, "Hi Brandbox, I'd like to plan an event."), tone: "bg-aqua text-white" },
-    ...(email ? [{ icon: Mail, label: "Email", value: email, href: `mailto:${email}`, tone: "bg-coral text-white" }] : []),
+    ...(email ? [{ icon: Mail, label: "Email", value: email, href: `mailto:${email}`, tone: "bg-coral text-on-accent" }] : []),
   ];
 
   return (
@@ -26,26 +26,26 @@ export function ContactHero({ phone, whatsapp, email, hours, address, mapsUrl }:
           <Stagger className="mt-9 grid gap-3 sm:grid-cols-3">
             {actions.map((a) => (
               <StaggerItem key={a.label}>
-                <a href={a.href} {...(a.href.startsWith("http") ? { target: "_blank", rel: "noopener noreferrer" } : {})} className="group flex h-full flex-col gap-4 rounded-[22px] bg-white p-5 shadow-soft ring-1 ring-line transition duration-300 hover:-translate-y-1 hover:ring-navy">
+                <a href={a.href} {...(a.href.startsWith("http") ? { target: "_blank", rel: "noopener noreferrer" } : {})} className="group flex h-full flex-col gap-4 rounded-[22px] bg-card p-5 shadow-soft ring-1 ring-line transition duration-300 hover:-translate-y-1 hover:ring-coral">
                   <span className={`hex grid size-12 place-items-center transition-transform duration-500 group-hover:rotate-[60deg] ${a.tone}`}><a.icon className="size-5" aria-hidden /></span>
                   <span className="min-w-0">
                     <span className="block text-[14px] font-extrabold uppercase tracking-[0.12em] text-mute">{a.label}</span>
-                    <span className="mt-1 block text-[17px] font-bold leading-snug text-navy [overflow-wrap:anywhere]">{a.value}</span>
+                    <span className={`mt-1 block font-bold leading-snug text-heading [overflow-wrap:anywhere] ${a.value.includes("@") ? "text-[15px] tracking-tight" : "text-[17px]"}`}>{a.value.includes("@") ? <>{a.value.split("@")[0]}@<wbr />{a.value.split("@")[1].replace(/\.[^.]+$/, "")}<wbr />{a.value.match(/\.[^.]+$/)?.[0]}</> : a.value}</span>
                   </span>
                 </a>
               </StaggerItem>
             ))}
           </Stagger>
           <Rise delay={0.7} y={10}>
-            <a href="#brief" className="mt-7 inline-flex items-center gap-2 text-[17px] font-bold text-white underline decoration-2 underline-offset-[6px] hover:text-navy-deep">
+            <a href="#brief" className="mt-7 inline-flex items-center gap-2 text-[17px] font-bold text-white underline decoration-2 underline-offset-[6px] hover:text-coral">
               Or send us your brief <ArrowDown className="size-4" aria-hidden />
             </a>
           </Rise>
         </div>
 
         <Rise delay={0.2} y={30} className="relative">
-          <div className="relative aspect-[4/5] overflow-hidden rounded-[30px] shadow-[0_40px_80px_-40px_rgba(9,70,111,.6)] ring-4 ring-white lg:aspect-auto lg:h-[560px]">
-            <Image src="/ai/about-team.jpg" alt="" fill priority sizes="(min-width:1024px) 40vw, 100vw" className="object-cover" />
+          <div className="keep-dark relative aspect-[4/5] overflow-hidden rounded-[30px] shadow-[0_40px_80px_-40px_rgba(0,0,0,.6)] ring-1 ring-white/15 lg:aspect-auto lg:h-[560px]">
+            <Image src="/showcase/btl-kiosk.jpg" alt="" fill priority sizes="(min-width:1024px) 40vw, 100vw" className="object-cover" />
             <div className="absolute inset-0 bg-gradient-to-t from-navy-deep/85 via-navy-deep/10 to-transparent" />
             <div className="logo-bar absolute inset-x-0 top-0 h-1.5" aria-hidden />
             <div className="absolute inset-x-4 bottom-4 grid gap-2.5 md:inset-x-5 md:bottom-5">

@@ -11,7 +11,7 @@ export default async function ClientsPage() {
   const [clients, home, settings] = await Promise.all([getClients(), getHome(), getSettings()]);
   return (
     <>
-      <PageHead tone="coral" image="/ai/svc-corporate.jpg" crumb="Clientele" eyebrow="Clientele" title="Brands that trust *the box.*" lead="From jewellery and banking to real estate, tiles and security, these are some of the brands we have worked with." />
+      <PageHead tone="coral" image="/showcase/branding-lobby.jpg" crumb="Clientele" eyebrow="Clientele" title="Brands that trust *the box.*" lead="From jewellery and banking to real estate, tiles and security, these are some of the brands we have worked with." />
       <section className="section-y tint-sun relative isolate overflow-hidden">
         <Decor corner="br" />
         <div className="wrap">

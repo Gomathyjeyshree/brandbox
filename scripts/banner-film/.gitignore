@@ -1,0 +1,5 @@
+assets/
+out/
+cdpfilm/
+node_modules/
+package*.json

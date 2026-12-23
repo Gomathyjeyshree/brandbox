@@ -7,12 +7,12 @@ type Variant = "coral" | "navy" | "outline" | "white" | "ghost";
 
 /** Each variant: its resting look, then the colour that sweeps in from the left on hover. */
 const styles: Record<Variant, string> = {
-  coral: "bg-coral text-white shadow-glow before:bg-navy-deep hover:shadow-[0_16px_34px_-14px_rgba(6,47,75,.6)]",
-  navy: "bg-navy text-white before:bg-coral hover:shadow-glow",
-  outline: "bg-transparent text-navy ring-2 ring-inset ring-navy/25 before:bg-navy hover:text-white hover:ring-navy",
+  coral: "bg-coral text-on-accent hover:text-ink focus-visible:text-ink shadow-glow before:bg-snow",
+  navy: "bg-navy text-white before:bg-coral hover:text-on-accent hover:shadow-glow",
+  outline: "bg-transparent text-white ring-2 ring-inset ring-coral before:bg-coral hover:text-on-accent",
   // On navy / photo backgrounds
-  white: "bg-white text-navy before:bg-sun hover:text-ink",
-  ghost: "bg-white/10 text-white ring-1 ring-inset ring-white/45 backdrop-blur before:bg-white hover:text-navy hover:ring-white",
+  white: "bg-snow text-ink before:bg-sun hover:text-ink",
+  ghost: "bg-[var(--ghost,rgb(255_255_255/.1))] text-white ring-1 ring-inset ring-white/45 backdrop-blur before:bg-snow hover:text-ink hover:ring-white",
 };
 
 export function btnClass(variant: Variant = "coral", className?: string) {
@@ -23,7 +23,7 @@ export function btnClass(variant: Variant = "coral", className?: string) {
     // Colour fill sweeping in from the left
     "before:absolute before:inset-0 before:-z-10 before:origin-left before:scale-x-0 before:rounded-full before:transition-transform before:duration-500 before:ease-[cubic-bezier(.16,1,.3,1)] hover:before:scale-x-100",
     // A light glint crossing the button
-    "after:pointer-events-none after:absolute after:-z-10 after:inset-y-0 after:-left-1/3 after:w-1/4 after:-skew-x-12 after:bg-white/35 after:opacity-0 after:transition-[transform,opacity] after:duration-700 hover:after:translate-x-[520%] hover:after:opacity-100",
+    "after:pointer-events-none after:absolute after:-z-10 after:inset-y-0 after:-left-1/3 after:w-1/4 after:-skew-x-12 after:bg-snow/35 after:opacity-0 after:transition-[transform,opacity] after:duration-700 hover:after:translate-x-[520%] hover:after:opacity-100",
     "focus-visible:before:scale-x-100",
     styles[variant],
     className,
@@ -44,7 +44,7 @@ export function ButtonLink({ href, children, variant = "coral", className, arrow
   const external = /^(https?:|tel:|mailto:)/.test(href);
   const inner = (
     <>
-      <span className="relative">{children}</span>
+      <span className="relative inline-flex items-center gap-2">{children}</span>
       {arrow && <BtnArrow />}
     </>
   );

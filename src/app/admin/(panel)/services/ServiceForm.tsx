@@ -21,7 +21,7 @@ export function ServiceForm({ service: s }: { service: Service | null }) {
         <TextArea label="What's included" name="points" defaultValue={s?.points.join("\n")} state={state} rows={5} hint="One item per line, shown as a checklist." />
         <Select label="Linked project category" name="category" defaultValue={s?.category ?? "EVENTS"} options={CATEGORIES.map((c) => ({ value: c.value, label: c.label }))} state={state} hint="“View projects” opens Our Work filtered to this category." />
         <MediaInput label="Image" name="imageUrl" publicIdName="imagePublicId" defaultValue={s?.imageUrl} defaultPublicId={s?.imagePublicId} state={state} />
-        <MediaInput label="Story video (home page scroll animation)" name="videoUrl" publicIdName="videoPublicId" defaultValue={s?.videoUrl} defaultPublicId={s?.videoPublicId} accept="video" optional state={state} hint="A short MP4 (2–6 s). It plays frame by frame as visitors scroll. Leave empty to use the image with a slow zoom." />
+        <MediaInput label="Service video (plays silently on the home and Services pages)" name="videoUrl" publicIdName="videoPublicId" defaultValue={s?.videoUrl} defaultPublicId={s?.videoPublicId} accept="video" optional state={state} hint="A short landscape MP4 (4–10 s), looped without sound. Leave empty to show only the image." />
         <Checkbox label="Published" name="published" defaultChecked={s?.published ?? true} hint="Hidden services are not shown on the website." />
       </Panel>
       <div className="flex justify-end">

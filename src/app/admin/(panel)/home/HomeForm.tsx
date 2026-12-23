@@ -19,7 +19,7 @@ export function HomeForm({ home, projects }: { home: HomeContent | null; project
   return (
     <form onSubmit={onSubmit} className="grid gap-6">
       <FormMessage state={state} />
-      <Panel title="Hero" description="The full-screen opening section. Wrap words in *asterisks* to highlight them.">
+      <Panel title="Hero" description="The full-screen opening section. Wrap words in *asterisks* to highlight them. The banner plays the built-in 3D film, so the background and poster below are saved but not shown.">
         <TextInput label="Small label above the heading" name="heroEyebrow" defaultValue={h?.heroEyebrow} state={state} hint="e.g. Ideas, built live" />
         <TextInput label="Heading" name="heroHeading" defaultValue={h?.heroHeading} state={state} required />
         <TextArea label="Description" name="heroDescription" defaultValue={h?.heroDescription} state={state} rows={3} required />

@@ -30,14 +30,14 @@ export default async function ContactPage() {
               <ContactForm />
             </Reveal>
             <Reveal delay={0.1} className="lg:sticky lg:top-28">
-              <div id="map" className="overflow-hidden rounded-[28px] bg-white shadow-soft ring-1 ring-line">
+              <div id="map" className="overflow-hidden rounded-[28px] bg-card shadow-soft ring-1 ring-line">
                 <div className="logo-bar h-1.5" aria-hidden />
                 <iframe title={`Map: ${s.address}`} src={mapsEmbed(s.address, s.mapsEmbedUrl)} className="h-[340px] w-full border-0" loading="lazy" referrerPolicy="no-referrer-when-downgrade" />
                 <div className="flex items-start gap-3 p-5">
                   <span className="hex grid size-10 shrink-0 place-items-center bg-navy text-white"><MapPin className="size-4" aria-hidden /></span>
                   <div className="min-w-0">
                     <p className="text-[14px] font-extrabold uppercase tracking-[0.12em] text-mute">Office</p>
-                    <p className="mt-0.5 text-[17px] font-bold leading-snug text-navy">{s.address}</p>
+                    <p className="mt-0.5 text-[17px] font-bold leading-snug text-heading">{s.address}</p>
                     {s.mapsUrl && (
                       <a href={s.mapsUrl} target="_blank" rel="noopener noreferrer" className="mt-2 inline-block text-[17px] font-bold text-coral underline decoration-2 underline-offset-4">
                         Get directions
