@@ -1,0 +1,258 @@
+// BrandBox Ads and Events: content + enquiries schema.
+// Every public page reads from these tables; the admin CMS writes to them.
+
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+enum Role {
+  ADMIN   // everything, including user management
+  EDITOR  // content and enquiries
+}
+
+enum ProjectCategory {
+  EVENTS
+  EXHIBITIONS
+  BTL
+  BRANDING
+}
+
+enum MediaKind {
+  IMAGE
+  VIDEO
+}
+
+enum EnquiryStatus {
+  NEW
+  CONTACTED
+  COMPLETED
+}
+
+model AdminUser {
+  id           String    @id @default(cuid())
+  email        String    @unique
+  name         String
+  passwordHash String
+  role         Role      @default(EDITOR)
+  lastLoginAt  DateTime?
+  createdAt    DateTime  @default(now())
+  updatedAt    DateTime  @updatedAt
+
+  enquiryChanges EnquiryHistory[]
+}
+
+/// Single row (id = 1): contact details and global settings.
+model SiteSettings {
+  id            Int      @id @default(1)
+  companyName   String
+  tagline       String
+  contactPerson String
+  phone         String
+  whatsapp      String
+  email         String?
+  address       String
+  mapsUrl       String?
+  mapsEmbedUrl  String?
+  footerText    String
+  hours         String   @default("")
+  updatedAt     DateTime @updatedAt
+
+  socialLinks SocialLink[]
+}
+
+model SocialLink {
+  id         String       @id @default(cuid())
+  platform   String
+  url        String
+  order      Int          @default(0)
+  published  Boolean      @default(true)
+  settingsId Int          @default(1)
+  settings   SiteSettings @relation(fields: [settingsId], references: [id], onDelete: Cascade)
+  createdAt  DateTime     @default(now())
+  updatedAt  DateTime     @updatedAt
+
+  @@index([settingsId, order])
+}
+
+/// Single row (id = 1). stats / whyItems are small ordered lists stored as JSON.
+model HomeContent {
+  id                Int      @id @default(1)
+  heroEyebrow       String   @default("")
+  heroTags          String[] @default([])
+  heroHeading       String
+  heroDescription   String
+  heroMediaUrl      String
+  heroMediaType     MediaKind @default(VIDEO)
+  heroPosterUrl     String?
+  primaryCtaText    String
+  primaryCtaHref    String
+  secondaryCtaText  String
+  secondaryCtaHref  String
+  aboutHeading      String
+  aboutText         String
+  stats             Json     // [{ value: string, label: string }]
+  featuredHeading   String
+  storyIntro       String   @default("Every brand is a box of stories. We open it.")
+  whyHeading        String
+  whyItems          Json     // [{ title: string, text: string }]
+  brandingEyebrow   String   @default("")
+  brandingHeading   String   @default("")
+  brandingText      String   @default("")
+  brandingItems     Json     @default("[]") // [{ title: string, text: string, image: string }]
+  ctaHeading        String
+  ctaText           String
+  ctaButtonText     String
+  updatedAt         DateTime @updatedAt
+}
+
+/// Single row (id = 1).
+model AboutContent {
+  id            Int      @id @default(1)
+  heading       String
+  intro         String
+  body          String
+  imageUrl      String
+  secondImageUrl String?
+  highlights    Json     // [{ title: string, text: string }]
+  processHeading String
+  processSteps  Json     // [{ title: string, text: string }]
+  mission       String   @default("")
+  vision        String   @default("")
+  whyHeading    String   @default("")
+  updatedAt     DateTime @updatedAt
+}
+
+model Service {
+  id               String          @id @default(cuid())
+  slug             String          @unique
+  title            String
+  shortDescription String
+  description      String
+  imageUrl         String
+  imagePublicId    String?
+  /// Short clip scrubbed by scroll in the home page story (encode with a keyframe every frame for smooth scrubbing).
+  videoUrl         String?
+  videoPublicId    String?
+  category         ProjectCategory
+  /// What the service covers, shown as a checklist.
+  points           String[]        @default([])
+  order            Int             @default(0)
+  published        Boolean         @default(true)
+  createdAt        DateTime        @default(now())
+  updatedAt        DateTime        @updatedAt
+
+  @@index([published, order])
+}
+
+model Project {
+  id          String          @id @default(cuid())
+  slug        String          @unique
+  title       String
+  category    ProjectCategory
+  client      String?
+  description String
+  location    String?
+  date        DateTime?
+  featured    Boolean         @default(false)
+  published   Boolean         @default(true)
+  order       Int             @default(0)
+  createdAt   DateTime        @default(now())
+  updatedAt   DateTime        @updatedAt
+
+  images ProjectImage[]
+
+  @@index([published, category, order])
+  @@index([published, featured])
+}
+
+model ProjectImage {
+  id        String    @id @default(cuid())
+  projectId String
+  project   Project   @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  url       String
+  publicId  String?
+  kind      MediaKind @default(IMAGE)
+  alt       String    @default("")
+  width     Int?
+  height    Int?
+  bytes     Int?
+  order     Int       @default(0)
+  createdAt DateTime  @default(now())
+
+  @@index([projectId, order])
+}
+
+model Client {
+  id           String   @id @default(cuid())
+  name         String
+  logoUrl      String
+  logoPublicId String?
+  website      String?
+  order        Int      @default(0)
+  published    Boolean  @default(true)
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  @@index([published, order])
+}
+
+model Enquiry {
+  id        String        @id @default(cuid())
+  name      String
+  phone     String
+  email     String?
+  service   String?
+  eventDate String?
+  guests    String?
+  budget    String?
+  message   String
+  status    EnquiryStatus @default(NEW)
+  ip        String?
+  createdAt DateTime      @default(now())
+  updatedAt DateTime      @updatedAt
+
+  history EnquiryHistory[]
+
+  @@index([status, createdAt])
+  @@index([createdAt])
+}
+
+/// Audit trail of status changes and notes on an enquiry.
+model EnquiryHistory {
+  id         String         @id @default(cuid())
+  enquiryId  String
+  enquiry    Enquiry        @relation(fields: [enquiryId], references: [id], onDelete: Cascade)
+  fromStatus EnquiryStatus?
+  toStatus   EnquiryStatus?
+  note       String?
+  actorId    String?
+  actor      AdminUser?     @relation(fields: [actorId], references: [id], onDelete: SetNull)
+  createdAt  DateTime       @default(now())
+
+  @@index([enquiryId, createdAt])
+}
+
+/// An upcoming event shown on the public events calendar; visitors can book a place.
+model Event {
+  id          String   @id @default(cuid())
+  slug        String   @unique
+  title       String
+  category    String
+  startsAt    DateTime
+  timeLabel   String?
+  venue       String
+  description String   @default("")
+  imageUrl    String?
+  imagePublicId String?
+  featured    Boolean  @default(false)
+  published   Boolean  @default(true)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  @@index([published, startsAt])
+}

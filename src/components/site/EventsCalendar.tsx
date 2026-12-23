@@ -1,0 +1,183 @@
+"use client";
+
+import { startTransition, useActionState, useMemo, useState, useSyncExternalStore } from "react";
+import { AnimatePresence, motion } from "motion/react";
+import { CalendarDays, CheckCircle2, ChevronLeft, ChevronRight, Clock, Loader2, MapPin, Ticket } from "lucide-react";
+import { bookEvent } from "@/lib/actions/public";
+import type { ActionState } from "@/lib/validation";
+import { fieldClass } from "./ContactForm";
+import { cn } from "@/lib/utils";
+import { btnClass } from "@/components/ui/Button";
+
+type Ev = { id: string; title: string; category: string; date: string; timeLabel: string | null; venue: string; description: string; imageUrl: string | null; featured: boolean };
+
+const MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
+const noop = () => () => {};
+const todayIso = () => new Date().toISOString().slice(0, 10);
+const fmtLong = (d: string) => new Date(d + "T00:00:00Z").toLocaleDateString("en-IN", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
+const ym = (d: string) => d.slice(0, 7);
+const CAT_TINT: Record<string, string> = { corporate: "bg-navy text-white", "brand activation": "bg-coral text-white", "live & entertainment": "bg-sun text-ink" };
+const tint = (c: string) => CAT_TINT[c.toLowerCase()] ?? "bg-teal text-white";
+
+export function EventsCalendar({ events }: { events: Ev[] }) {
+  // "Today" is null on the server and during hydration, then the client's date: both renders match.
+  const today = useSyncExternalStore(noop, todayIso, () => null);
+  const upcoming = useMemo(() => (today ? events.filter((e) => e.date >= today) : events), [events, today]);
+  const past = useMemo(() => (today ? events.filter((e) => e.date < today).reverse() : []), [events, today]);
+
+  const months = useMemo(() => [...new Set(events.map((e) => ym(e.date)))].sort(), [events]);
+  const initialMonth = ym((upcoming.find((e) => e.featured) ?? upcoming[0] ?? events[events.length - 1]).date);
+  const [chosenMonth, setMonth] = useState<string | null>(null);
+  const month = chosenMonth ?? initialMonth;
+  const [selectedId, setSelectedId] = useState<string | null>(null);
+  const selected = events.find((e) => e.id === selectedId) ?? upcoming.find((e) => e.featured) ?? upcoming[0] ?? null;
+
+  const [y, m] = month.split("-").map(Number);
+  const first = new Date(Date.UTC(y, m - 1, 1)).getUTCDay();
+  const days = new Date(Date.UTC(y, m, 0)).getUTCDate();
+  const byDay = new Map<number, Ev[]>();
+  for (const e of events) if (ym(e.date) === month) byDay.set(Number(e.date.slice(8)), [...(byDay.get(Number(e.date.slice(8))) ?? []), e]);
+  const idx = months.indexOf(month);
+  const go = (d: number) => {
+    const all = months.length ? months : [month];
+    const i = Math.min(all.length - 1, Math.max(0, (idx < 0 ? 0 : idx) + d));
+    setMonth(all[i]);
+  };
+
+  return (
+    <div className="grid gap-12">
+      <div className="grid items-start gap-6 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">
+        {/* Calendar */}
+        <div className="rounded-[28px] bg-white p-5 shadow-soft ring-1 ring-line md:p-7">
+          <div className="flex items-center justify-between">
+            <h2 className="text-2xl font-extrabold text-navy">{MONTHS[m - 1]} {y}</h2>
+            <div className="flex gap-2">
+              <button type="button" onClick={() => go(-1)} disabled={idx <= 0} aria-label="Previous month with events" className="grid size-10 place-items-center rounded-full ring-1 ring-line transition hover:ring-navy disabled:opacity-30"><ChevronLeft className="size-5" /></button>
+              <button type="button" onClick={() => go(1)} disabled={idx === months.length - 1} aria-label="Next month with events" className="grid size-10 place-items-center rounded-full ring-1 ring-line transition hover:ring-navy disabled:opacity-30"><ChevronRight className="size-5" /></button>
+            </div>
+          </div>
+          <div className="mt-6 grid grid-cols-7 gap-1.5 text-center">
+            {["S", "M", "T", "W", "T", "F", "S"].map((d, i) => <span key={i} className="pb-2 text-[13px] font-extrabold text-mute">{d}</span>)}
+            {Array.from({ length: first }, (_, i) => <span key={`b${i}`} />)}
+            {Array.from({ length: days }, (_, i) => {
+              const d = i + 1;
+              const evs = byDay.get(d);
+              const on = evs?.some((e) => e.id === selected?.id);
+              return evs ? (
+                <button key={d} type="button" onClick={() => setSelectedId(evs[0].id)} aria-label={`${d} ${MONTHS[m - 1]}: ${evs.map((e) => e.title).join(", ")}`} aria-pressed={on}
+                  className={cn("relative grid aspect-square place-items-center rounded-xl text-[15px] font-extrabold transition", on ? "bg-coral text-white shadow-glow" : "bg-sun/30 text-navy hover:bg-sun")}>
+                  {d}
+                  <span className={cn("absolute bottom-1.5 size-1 rounded-full", on ? "bg-white" : "bg-coral")} />
+                </button>
+              ) : (
+                <span key={d} className="grid aspect-square place-items-center rounded-xl text-[15px] text-mute/70">{d}</span>
+              );
+            })}
+          </div>
+          <p className="mt-5 flex items-center gap-2 text-[15px] text-mute"><span className="size-3 rounded bg-sun/60" /> Highlighted dates have a scheduled event</p>
+        </div>
+
+        {/* Selected event */}
+        <AnimatePresence mode="wait">
+          {selected && (
+            <motion.article key={selected.id} initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -10 }} transition={{ duration: 0.35 }} className="overflow-hidden rounded-[28px] bg-navy text-white shadow-soft">
+              <div className="logo-bar h-1.5" aria-hidden />
+              {selected.imageUrl && (
+                // eslint-disable-next-line @next/next/no-img-element
+                <img src={selected.imageUrl} alt="" className="aspect-[21/9] w-full object-cover" />
+              )}
+              <div className="p-6 md:p-9">
+                <span className={cn("inline-flex rounded-full px-3 py-1 text-[13px] font-extrabold", tint(selected.category))}>{selected.category}</span>
+                <h2 className="mt-4 text-[clamp(28px,3vw,42px)] font-extrabold leading-tight">{selected.title}</h2>
+                <ul className="mt-5 grid gap-2 text-[17px] text-white/90 sm:grid-cols-2">
+                  <li className="flex items-center gap-2"><CalendarDays className="size-4 text-sun" aria-hidden />{fmtLong(selected.date)}</li>
+                  {selected.timeLabel && <li className="flex items-center gap-2"><Clock className="size-4 text-sun" aria-hidden />{selected.timeLabel}</li>}
+                  <li className="flex items-center gap-2 sm:col-span-2"><MapPin className="size-4 text-sun" aria-hidden />{selected.venue}</li>
+                </ul>
+                {selected.description && <p className="mt-5 max-w-2xl leading-relaxed text-white/90">{selected.description}</p>}
+                {today && selected.date < today ? (
+                  <p className="mt-7 inline-flex rounded-full bg-white/10 px-4 py-2 text-[15px] font-bold">This event has taken place</p>
+                ) : (
+                  <BookForm key={selected.id} ev={selected} />
+                )}
+              </div>
+            </motion.article>
+          )}
+        </AnimatePresence>
+      </div>
+
+      {/* Lists */}
+      <div className="grid gap-12 lg:grid-cols-2">
+        <EventList title="All upcoming events" items={upcoming} onPick={(e) => { setSelectedId(e.id); setMonth(ym(e.date)); window.scrollTo({ top: 0, behavior: "smooth" }); }} />
+        {past.length > 0 && <EventList title="Recently completed" items={past} muted onPick={(e) => { setSelectedId(e.id); setMonth(ym(e.date)); window.scrollTo({ top: 0, behavior: "smooth" }); }} />}
+      </div>
+    </div>
+  );
+}
+
+function EventList({ title, items, muted, onPick }: { title: string; items: Ev[]; muted?: boolean; onPick: (e: Ev) => void }) {
+  return (
+    <section>
+      <h2 className="text-2xl font-extrabold text-navy">{title}</h2>
+      {items.length === 0 ? (
+        <p className="mt-5 text-mute">Nothing scheduled right now. New dates are added regularly.</p>
+      ) : (
+        <ul className="mt-5 grid gap-3">
+          {items.map((e) => {
+            const d = new Date(e.date + "T00:00:00Z");
+            return (
+              <li key={e.id}>
+                <button type="button" onClick={() => onPick(e)} className={cn("group flex w-full items-center gap-4 rounded-[20px] bg-white p-4 text-left shadow-soft ring-1 ring-line transition hover:ring-navy", muted && "opacity-70")}>
+                  <span className="grid w-16 shrink-0 place-items-center rounded-2xl bg-paper py-2 text-center leading-none ring-1 ring-line">
+                    <span className="text-2xl font-extrabold text-navy">{d.getUTCDate()}</span>
+                    <span className="mt-1 text-[12.5px] font-extrabold uppercase tracking-wider text-coral">{MONTHS[d.getUTCMonth()].slice(0, 3)}</span>
+                  </span>
+                  <span className="min-w-0 flex-1">
+                    <span className="block text-[13px] font-extrabold uppercase tracking-[0.1em] text-teal">{e.category}</span>
+                    <span className="mt-0.5 block text-[18px] font-extrabold text-navy group-hover:text-coral">{e.title}</span>
+                    <span className="mt-0.5 block truncate text-[15px] text-mute">{e.venue}</span>
+                  </span>
+                  <ChevronRight className="size-5 shrink-0 text-mute transition group-hover:translate-x-1 group-hover:text-coral" aria-hidden />
+                </button>
+              </li>
+            );
+          })}
+        </ul>
+      )}
+    </section>
+  );
+}
+
+function BookForm({ ev }: { ev: Ev }) {
+  const [open, setOpen] = useState(false);
+  const [state, action, pending] = useActionState<ActionState, FormData>(bookEvent, undefined);
+  const e = state?.errors ?? {};
+  if (state?.ok)
+    return (
+      <p role="status" className="mt-7 flex items-start gap-2 rounded-2xl bg-white/10 px-4 py-3 font-semibold">
+        <CheckCircle2 className="mt-0.5 size-5 shrink-0 text-sun" aria-hidden />
+        {state.message}
+      </p>
+    );
+  if (!open)
+    return (
+      <button type="button" onClick={() => setOpen(true)} className={btnClass("coral", "mt-7")}>
+        <Ticket className="size-4" aria-hidden /> Book this event
+      </button>
+    );
+  return (
+    <form onSubmit={(ev2) => { ev2.preventDefault(); const fd = new FormData(ev2.currentTarget); startTransition(() => action(fd)); }} noValidate className="mt-7 grid gap-3 rounded-2xl bg-white p-4 text-ink sm:grid-cols-2 md:p-5">
+      <input type="hidden" name="eventId" value={ev.id} />
+      <input type="text" name="website" tabIndex={-1} autoComplete="off" className="hidden" aria-hidden />
+      <label className="grid gap-1.5 text-[15px] font-bold text-navy">Name *<input name="name" required autoComplete="name" className={fieldClass} aria-invalid={!!e.name} />{e.name && <span className="text-[15px] text-red-600">{e.name}</span>}</label>
+      <label className="grid gap-1.5 text-[15px] font-bold text-navy">Phone *<input name="phone" type="tel" required autoComplete="tel" className={fieldClass} aria-invalid={!!e.phone} />{e.phone && <span className="text-[15px] text-red-600">{e.phone}</span>}</label>
+      <label className="grid gap-1.5 text-[15px] font-bold text-navy">Email<input name="email" type="email" autoComplete="email" className={fieldClass} aria-invalid={!!e.email} />{e.email && <span className="text-[15px] text-red-600">{e.email}</span>}</label>
+      <label className="grid gap-1.5 text-[15px] font-bold text-navy">Guests<input name="guests" inputMode="numeric" placeholder="e.g. 2" className={fieldClass} /></label>
+      {state?.message && !state.ok && <p className="text-[15px] font-semibold text-red-600 sm:col-span-2">{state.message}</p>}
+      <button type="submit" disabled={pending} className={btnClass("coral", "disabled:opacity-60 sm:col-span-2 sm:justify-self-start")}>
+        {pending ? <Loader2 className="size-4 animate-spin" aria-hidden /> : <Ticket className="size-4" aria-hidden />}
+        {pending ? "Sending…" : `Request a place at ${ev.title}`}
+      </button>
+    </form>
+  );
+}

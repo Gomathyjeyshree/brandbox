@@ -1,0 +1,256 @@
+@import "tailwindcss";
+
+@theme {
+  /* BrandBox logo palette */
+  --color-navy: #09466f;
+  --color-navy-deep: #062f4b;
+  --color-teal: #00a093;
+  --color-aqua: #3fbfae;
+  --color-coral: #f76046;
+  --color-orange: #f58342;
+  --color-sun: #f7c243;
+  --color-red: #ef4a40;
+  /* Neutrals */
+  --color-paper: #fcfaf4;
+  --color-ink: #0b2238;
+  --color-charcoal: #0b2238;
+  --color-mute: #33485c;
+  --color-line: #dde6e8;
+  --color-card: #ffffff;
+  --color-card-2: #eef5f5;
+  /* Legacy names still used by the admin panel */
+  --color-lime: #f76046;
+  --color-fresh: #f58342;
+  --color-blue: #09466f;
+  --font-sans: var(--ff-body), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--ff-display), var(--ff-body), ui-sans-serif, system-ui, sans-serif;
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+:root {
+  color-scheme: light;
+}
+
+html {
+  scroll-padding-top: 88px;
+}
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+
+body {
+  background: var(--color-paper);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  overflow-x: clip;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  font-family: var(--font-display);
+  letter-spacing: -0.02em;
+  line-height: 1.12;
+  text-wrap: balance;
+}
+p {
+  text-wrap: pretty;
+}
+
+::selection {
+  background: var(--color-sun);
+  color: var(--color-ink);
+}
+
+:focus-visible {
+  outline: 3px solid var(--color-teal);
+  outline-offset: 3px;
+}
+
+@utility wrap {
+  width: 100%;
+  max-width: 1240px;
+  margin-inline: auto;
+  padding-inline: clamp(18px, 4vw, 40px);
+}
+
+@utility hex {
+  clip-path: polygon(50% 0, 100% 25%, 100% 75%, 50% 100%, 0 75%, 0 25%);
+}
+
+@utility eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 14px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--eyebrow, var(--color-teal));
+  &::before {
+    content: "";
+    width: 11px;
+    height: 13px;
+    background: conic-gradient(from 0deg, #fec951 0 60deg, #3fbfae 0 120deg, #33a6a2 0 180deg, #245d8b 0 240deg, #ef4a40 0 300deg, #f58342 0);
+    clip-path: polygon(50% 0, 100% 25%, 100% 75%, 50% 100%, 0 75%, 0 25%);
+  }
+}
+
+@utility text-outline {
+  color: transparent;
+  -webkit-text-stroke: 1.5px currentColor;
+}
+
+/* Marquee */
+@keyframes marquee {
+  to {
+    transform: translateX(-50%);
+  }
+}
+.marquee {
+  animation: marquee var(--marquee-speed, 40s) linear infinite;
+}
+.marquee-paused:hover .marquee {
+  animation-play-state: paused;
+}
+
+@keyframes draw {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+@keyframes bob {
+  50% {
+    transform: translateY(8px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Public site */
+.site {
+  font-size: 18px;
+  line-height: 1.7;
+  letter-spacing: -0.005em;
+  font-feature-settings: "cv11", "ss01";
+  text-rendering: optimizeLegibility;
+}
+/* The six logo colours as a thin bar (section dividers, card tops). */
+@utility logo-bar {
+  background: linear-gradient(90deg, #fec951 0 16.66%, #3fbfae 0 33.33%, #33a6a2 0 50%, #245d8b 0 66.66%, #ef4a40 0 83.33%, #f58342 0);
+}
+@utility text-gradient {
+  background: linear-gradient(100deg, var(--color-teal) 0%, var(--color-navy) 55%, var(--color-coral) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+@utility shadow-soft {
+  box-shadow: 0 1px 2px rgb(11 34 56 / 0.06), 0 18px 40px -24px rgb(11 34 56 / 0.28);
+}
+@utility shadow-glow {
+  box-shadow: 0 14px 34px -14px rgb(247 96 70 / 0.65);
+}
+
+/* Page transition (template.tsx) */
+@keyframes panel-out {
+  to { transform: scaleY(0); }
+}
+/* Opacity only, and fill "backwards": a transform (or a fill that outlives the animation)
+   would make this wrapper the containing block for GSAP's position:fixed pins. */
+@keyframes page-in {
+  from { opacity: 0; }
+}
+.page-panel {
+  animation: panel-out 0.7s cubic-bezier(0.76, 0, 0.24, 1) both;
+}
+.page-in {
+  animation: page-in 0.6s 0.2s ease-out backwards;
+}
+@media (prefers-reduced-motion: reduce) {
+  .page-panels { display: none; }
+  .page-in { animation: none; }
+}
+
+@keyframes sheen {
+  0% { transform: translateX(0); }
+  60%, 100% { transform: translateX(420%); }
+}
+
+@keyframes spin-slow {
+  to { transform: rotate(360deg); }
+}
+
+@keyframes float {
+  50% { transform: translateY(-10px) rotate(8deg); }
+}
+
+/* Cinematic hero */
+@keyframes sway {
+  from { transform: rotate(var(--from, -12deg)); }
+  to { transform: rotate(var(--to, 12deg)); }
+}
+@keyframes dust {
+  0% { transform: translate3d(0, 0, 0); opacity: 0; }
+  20% { opacity: 0.9; }
+  100% { transform: translate3d(2vw, -45vh, 0); opacity: 0; }
+}
+@keyframes grain {
+  0%, 100% { transform: translate(0, 0); }
+  25% { transform: translate(-4%, 3%); }
+  50% { transform: translate(3%, -4%); }
+  75% { transform: translate(-2%, -2%); }
+}
+
+/* One vertical rhythm for every section on every page. */
+@utility section-y {
+  padding-block: clamp(72px, 8vw, 112px);
+}
+@utility section-b {
+  padding-bottom: clamp(72px, 8vw, 112px);
+}
+@keyframes grow-x {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+@keyframes rise {
+  from { opacity: 0; transform: translateY(22px); }
+}
+
+/* Section colour fields (logo colours, soft) so pages are not a run of plain white. */
+@utility tint-mint {
+  background-color: #eef8f6;
+  background-image: radial-gradient(900px 420px at 100% 0%, rgb(63 191 174 / 0.24), transparent 60%), radial-gradient(700px 380px at 0% 100%, rgb(0 160 147 / 0.12), transparent 60%);
+}
+@utility tint-sun {
+  background-color: #fff8ea;
+  background-image: radial-gradient(900px 420px at 0% 0%, rgb(254 201 81 / 0.32), transparent 60%), radial-gradient(700px 380px at 100% 100%, rgb(247 96 70 / 0.12), transparent 60%);
+}
+@utility tint-sky {
+  background-color: #eef4fa;
+  background-image: radial-gradient(900px 420px at 100% 100%, rgb(36 93 139 / 0.16), transparent 60%), radial-gradient(700px 380px at 0% 0%, rgb(63 191 174 / 0.16), transparent 60%);
+}
+@utility tint-coral {
+  background-color: #fff3ef;
+  background-image: radial-gradient(900px 420px at 100% 0%, rgb(247 96 70 / 0.16), transparent 60%), radial-gradient(700px 380px at 0% 100%, rgb(254 201 81 / 0.2), transparent 60%);
+}
+/* Honeycomb outline, used as a faded overlay */
+@utility pattern-hex {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='98' viewBox='0 0 56 98'%3E%3Cpath d='M28 66L0 50V16L28 0l28 16v34L28 66zm0 32V66' fill='none' stroke='%2309466f' stroke-opacity='.09' stroke-width='1.2'/%3E%3C/svg%3E");
+}
