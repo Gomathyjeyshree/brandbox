@@ -1,6 +1,6 @@
 "use client";
 
-import { startTransition, useActionState, useEffect, useRef } from "react";
+import { startTransition, useActionState, useEffect, useId, useRef } from "react";
 import { AnimatePresence, motion } from "motion/react";
 import { CheckCircle2, Loader2, Send } from "lucide-react";
 import { submitEnquiry } from "@/lib/actions/public";
@@ -8,7 +8,7 @@ import type { ActionState } from "@/lib/validation";
 import { cn } from "@/lib/utils";
 import { btnClass } from "@/components/ui/Button";
 
-export const EVENT_TYPES = ["Corporate event", "Live event", "Brand activation", "Production & setup", "Branding"];
+export const EVENT_TYPES = ["Corporate event", "Live event", "Brand activation", "Production & setup", "Branding", "Exhibition stall", "Vehicle branding", "Digital marketing"];
 const BUDGETS = ["Not decided yet", "Under ₹1 lakh", "₹1–5 lakh", "₹5–15 lakh", "₹15 lakh+"];
 
 export const fieldClass =
@@ -18,22 +18,26 @@ function Label({ children, className }: { children: React.ReactNode; className?:
   return <label className={cn("grid content-start gap-2 text-[17px] font-bold text-heading", className)}>{children}</label>;
 }
 
-export function ContactForm() {
+export function ContactForm({ title = "Tell us about your event", onSent }: { title?: string; onSent?: () => void }) {
+  const uid = useId(); // the form can be on the page and in the popup at the same time
   const [state, action, pending] = useActionState<ActionState, FormData>(submitEnquiry, undefined);
   const form = useRef<HTMLFormElement>(null);
   const e = state?.errors ?? {};
 
   useEffect(() => {
-    if (state?.ok) form.current?.reset();
+    if (!state?.ok) return;
+    form.current?.reset();
+    onSent?.();
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- once per result, not per render of the parent
   }, [state]);
 
-  const err = (k: string) => (e[k] ? <span id={`${k}-err`} className="text-[17px] font-semibold text-red-400">{e[k]}</span> : null);
-  const inv = (k: string) => ({ "aria-invalid": !!e[k], "aria-describedby": e[k] ? `${k}-err` : undefined });
+  const err = (k: string) => (e[k] ? <span id={`${uid}${k}-err`} className="text-[17px] font-semibold text-red-400">{e[k]}</span> : null);
+  const inv = (k: string) => ({ "aria-invalid": !!e[k], "aria-describedby": e[k] ? `${uid}${k}-err` : undefined });
 
   return (
     <form ref={form} onSubmit={(ev) => { ev.preventDefault(); const fd = new FormData(ev.currentTarget); startTransition(() => action(fd)); }} noValidate className="grid gap-5 rounded-[28px] bg-card p-6 shadow-soft ring-1 ring-line md:p-10">
-      <div>
-        <h2 className="text-2xl font-extrabold text-heading">Tell us about your event</h2>
+      <div className={cn(onSent && "pr-12")}>
+        <h2 className="text-2xl font-extrabold text-heading">{title}</h2>
         <p className="mt-1 text-[17px] text-mute">We reply within one working day.</p>
       </div>
       <div className="grid gap-5 sm:grid-cols-2">
@@ -41,7 +45,7 @@ export function ContactForm() {
         <Label>Phone *<input name="phone" type="tel" required autoComplete="tel" className={fieldClass} {...inv("phone")} />{err("phone")}</Label>
         <Label>Email<input name="email" type="email" autoComplete="email" className={fieldClass} {...inv("email")} />{err("email")}</Label>
         <Label>
-          Event type
+          What do you need?
           <select name="service" className={fieldClass} defaultValue="">
             <option value="">Choose one</option>
             {EVENT_TYPES.map((s) => <option key={s}>{s}</option>)}

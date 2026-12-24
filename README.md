@@ -65,6 +65,7 @@ All public text, images, statistics and links come from the database and are edi
 | Clients | Logos, names, websites, order and visibility |
 | Contact & social | Company name, contact person, phone, WhatsApp, email, address, Google Maps links, footer text, social links |
 | Enquiries | Contact-form submissions: search, status filter (New, Contacted, Completed), notes and history, delete |
+| SEO | Title, description, keywords and share image for every page, website address, indexing switch, Google/Bing verification (sitemap.xml and robots.txt are generated) |
 | Account / Users | Profile, password, and (Admins only) other admin accounts with Admin or Editor roles |
 
 Statistics are only what the portfolio supports (services offered, clients and projects shown). Add new figures only when they are verified.

@@ -1,6 +1,6 @@
-import type { Metadata } from "next";
 import { Suspense } from "react";
 import { getProjects, getSettings } from "@/lib/data/public";
+import { pageMetadata } from "@/lib/seo-metadata";
 import { CATEGORIES, CATEGORY_COLOR } from "@/lib/utils";
 import { CtaBand } from "@/components/site/CtaBand";
 import { PortfolioGrid } from "@/components/site/PortfolioGrid";
@@ -9,7 +9,7 @@ import { PageFlow } from "@/components/site/PageFlow";
 import { CategoryPanels } from "@/components/site/CategoryPanels";
 import { WorkHero } from "@/components/site/WorkHero";
 
-export const metadata: Metadata = { title: "Our Work", description: "Corporate experiences, live productions and audience-first activations by Brandbox." };
+export const generateMetadata = () => pageMetadata("work");
 
 export default async function WorkPage() {
   const [projects, settings] = await Promise.all([getProjects(), getSettings()]);

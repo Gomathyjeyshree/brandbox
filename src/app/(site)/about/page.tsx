@@ -1,5 +1,5 @@
-import type { Metadata } from "next";
 import { getAbout, getHome, getSettings } from "@/lib/data/public";
+import { pageMetadata } from "@/lib/seo-metadata";
 import { asList, type Stat, type TitleText } from "@/lib/utils";
 import { AboutHero } from "@/components/site/AboutHero";
 import { AboutValues } from "@/components/site/AboutValues";
@@ -12,7 +12,7 @@ import { CtaBand } from "@/components/site/CtaBand";
 import { PageFlow } from "@/components/site/PageFlow";
 import { AboutPurpose } from "@/components/site/AboutPurpose";
 
-export const metadata: Metadata = { title: "About Brandbox | Creative Event Partners", description: "Brandbox Ads & Events launched in 2022 with a simple belief: when our clients grow, we grow." };
+export const generateMetadata = () => pageMetadata("about");
 
 export default async function AboutPage() {
   const [about, home, settings] = await Promise.all([getAbout(), getHome(), getSettings()]);

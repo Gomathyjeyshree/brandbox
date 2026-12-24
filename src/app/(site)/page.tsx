@@ -1,4 +1,5 @@
 import { getClients, getFeaturedProjects, getHome, getServices, getSettings } from "@/lib/data/public";
+import { pageMetadata } from "@/lib/seo-metadata";
 import { asList, type Stat, type TitleText } from "@/lib/utils";
 import { PageFlow } from "@/components/site/PageFlow";
 import { FilmHero } from "@/components/site/FilmHero";
@@ -13,6 +14,8 @@ import { ProcessSteps } from "@/components/site/ProcessTimeline";
 import { Counter } from "@/components/motion/Counter";
 import { Reveal, Stagger, StaggerItem } from "@/components/motion/Reveal";
 import { ButtonLink } from "@/components/ui/Button";
+
+export const generateMetadata = () => pageMetadata("home");
 
 export default async function HomePage() {
   const [home, settings, featured, services, clients] = await Promise.all([getHome(), getSettings(), getFeaturedProjects(), getServices(), getClients()]);

@@ -89,7 +89,7 @@ export function Header({ phone }: { phone: string }) {
           <div className="flex items-center gap-2.5 sm:gap-3">
             <ThemeToggle />
             <Magnetic className="hidden sm:inline-flex">
-              <Link href="/contact" className={btnClass("coral", cn("min-h-11 whitespace-nowrap px-5 text-[16px] lg:px-4 lg:text-[15px] xl:px-5 xl:text-[16px]", overHero && "shadow-soft"))}>
+              <Link href="/contact" data-enquire className={btnClass("coral", cn("min-h-11 whitespace-nowrap px-5 text-[16px] lg:px-4 lg:text-[15px] xl:px-5 xl:text-[16px]", overHero && "shadow-soft"))}>
                 Start a project
               </Link>
             </Magnetic>
@@ -132,6 +132,7 @@ export function Header({ phone }: { phone: string }) {
                 ))}
               </ul>
             </nav>
+            <Link href="/contact" data-enquire className={btnClass("coral", "mb-6 self-start sm:hidden")}>Start a project</Link>
             <motion.a href={telHref(phone)} initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.7 }} className="inline-flex items-center gap-3 text-lg font-semibold text-heading">
               <Phone className="size-5 text-teal" aria-hidden /> {phone}
             </motion.a>

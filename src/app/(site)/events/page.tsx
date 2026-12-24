@@ -1,11 +1,11 @@
-import type { Metadata } from "next";
 import { getEvents, getSettings } from "@/lib/data/public";
+import { pageMetadata } from "@/lib/seo-metadata";
 import { EventsHero } from "@/components/site/EventsHero";
 import { PageFlow } from "@/components/site/PageFlow";
 import { EventsCalendar } from "@/components/site/EventsCalendar";
 import { CtaBand } from "@/components/site/CtaBand";
 
-export const metadata: Metadata = { title: "Upcoming Events Calendar", description: "What's coming up at Brandbox: browse upcoming events and reserve your place in a minute." };
+export const generateMetadata = () => pageMetadata("events");
 
 export default async function EventsPage() {
   const [events, settings] = await Promise.all([getEvents(), getSettings()]);

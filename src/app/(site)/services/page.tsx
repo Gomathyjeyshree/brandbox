@@ -1,6 +1,6 @@
-import type { Metadata } from "next";
 import Image from "next/image";
 import { getClients, getFeaturedProjects, getServices } from "@/lib/data/public";
+import { pageMetadata } from "@/lib/seo-metadata";
 import { ServicesStory } from "@/components/site/ServicesStory";
 import { WorkStrip } from "@/components/site/WorkStrip";
 import { LogoMarquee } from "@/components/site/ClientWall";
@@ -8,7 +8,7 @@ import { Reveal } from "@/components/motion/Reveal";
 import { Magnetic } from "@/components/motion/Magnetic";
 import { ButtonLink } from "@/components/ui/Button";
 
-export const metadata: Metadata = { title: "Event & Branding Services", description: "Event planning, branding, BTL activation and exhibition stalls. Creative ideas, production discipline." };
+export const generateMetadata = () => pageMetadata("services");
 
 export default async function ServicesPage() {
   const [services, projects, clients] = await Promise.all([getServices(), getFeaturedProjects(), getClients()]);

@@ -1,6 +1,7 @@
 import "server-only";
 import { cacheLife, cacheTag } from "next/cache";
 import { db } from "@/lib/db";
+import { resolveSeo } from "@/lib/seo";
 import type { ProjectCategory } from "@/generated/prisma/enums";
 
 /** Cache tags. Admin mutations call updateTag() with these. */
@@ -12,6 +13,7 @@ export const TAG = {
   projects: "projects",
   clients: "clients",
   events: "events",
+  seo: "seo",
 } as const;
 
 export async function getSettings() {
@@ -22,6 +24,13 @@ export async function getSettings() {
     where: { id: 1 },
     include: { socialLinks: { where: { published: true }, orderBy: { order: "asc" } } },
   });
+}
+
+export async function getSeo() {
+  "use cache";
+  cacheLife("hours");
+  cacheTag(TAG.seo);
+  return resolveSeo(await db.seoSettings.findUnique({ where: { id: 1 } }), process.env.NEXT_PUBLIC_SITE_URL);
 }
 
 export async function getHome() {

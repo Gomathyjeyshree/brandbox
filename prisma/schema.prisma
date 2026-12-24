@@ -65,6 +65,20 @@ model SiteSettings {
   socialLinks SocialLink[]
 }
 
+/// Single row (id = 1): search engine and link-sharing settings. Defaults live in src/lib/seo.ts.
+model SeoSettings {
+  id                 Int      @id @default(1)
+  siteUrl            String?
+  siteName           String   @default("")
+  shareImageUrl      String?
+  shareImagePublicId String?
+  indexing           Boolean  @default(true)
+  googleVerification String   @default("")
+  bingVerification   String   @default("")
+  pages              Json     @default("{}") // { [page]: { title, description, keywords, image, noindex } }
+  updatedAt          DateTime @updatedAt
+}
+
 model SocialLink {
   id         String       @id @default(cuid())
   platform   String
@@ -161,6 +175,10 @@ model Project {
   featured    Boolean         @default(false)
   published   Boolean         @default(true)
   order       Int             @default(0)
+  /// Search and share text; empty values are built from the project's details (src/lib/seo.ts).
+  metaTitle       String?
+  metaDescription String?
+  metaKeywords    String?
   createdAt   DateTime        @default(now())
   updatedAt   DateTime        @updatedAt
 

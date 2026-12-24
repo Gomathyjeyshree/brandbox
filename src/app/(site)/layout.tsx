@@ -2,23 +2,50 @@ import { Header } from "@/components/site/Header";
 import { Footer } from "@/components/site/Footer";
 import { AccentSwitch } from "@/components/site/AccentSwitch";
 import { WhatsAppButton } from "@/components/site/WhatsAppButton";
+import { ProjectDialog } from "@/components/site/ProjectDialog";
 import { SmoothScroll } from "@/components/motion/SmoothScroll";
 import type { Viewport } from "next";
-import { getSettings } from "@/lib/data/public";
+import { JsonLd } from "@/components/site/JsonLd";
+import { getSeo, getServices, getSettings } from "@/lib/data/public";
 
 export const viewport: Viewport = { themeColor: "#020d0d" };
 
 export default async function SiteLayout({ children }: { children: React.ReactNode }) {
-  const settings = await getSettings();
+  const [settings, seo, services] = await Promise.all([getSettings(), getSeo(), getServices()]);
   return (
     <div className="site min-h-svh">
       <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[300] focus:rounded-full focus:bg-coral focus:px-5 focus:py-3 focus:text-white">
         Skip to content
       </a>
+      {settings && (
+        <JsonLd
+          data={{
+            "@graph": [
+              { "@type": "WebSite", "@id": `${seo.siteUrl}/#website`, url: seo.siteUrl, name: seo.siteName, publisher: { "@id": `${seo.siteUrl}/#business` } },
+              {
+                "@type": "ProfessionalService",
+                "@id": `${seo.siteUrl}/#business`,
+                name: settings.companyName,
+                description: seo.pages.home.description,
+                url: seo.siteUrl,
+                logo: `${seo.siteUrl}/brand/brandbox-logo.png`,
+                image: new URL(seo.shareImage, seo.siteUrl).href,
+                telephone: settings.phone,
+                email: settings.email ?? undefined,
+                address: settings.address,
+                hasMap: settings.mapsUrl ?? undefined,
+                sameAs: settings.socialLinks.map((l) => l.url),
+                hasOfferCatalog: { "@type": "OfferCatalog", name: "Services", itemListElement: services.map((s) => ({ "@type": "Offer", itemOffered: { "@type": "Service", name: s.title, description: s.shortDescription, url: `${seo.siteUrl}/services#${s.slug}` } })) },
+              },
+            ],
+          }}
+        />
+      )}
       <SmoothScroll />
       <Header phone={settings?.phone ?? ""} />
       <main id="main">{children}</main>
       <Footer />
+      <ProjectDialog />
       <AccentSwitch />
       {settings?.whatsapp && <WhatsAppButton number={settings.whatsapp} />}
     </div>

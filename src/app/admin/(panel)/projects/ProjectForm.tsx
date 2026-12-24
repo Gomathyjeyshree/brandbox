@@ -5,6 +5,7 @@ import type { Project, ProjectImage } from "@/generated/prisma/client";
 import { saveProject } from "@/lib/actions/projects";
 import { CATEGORIES } from "@/lib/utils";
 import { useAdminForm, Checkbox, FormMessage, Panel, Select, SubmitButton, TextArea, TextInput } from "@/components/admin/fields";
+import { ProjectSeo } from "./ProjectSeo";
 import { GalleryManager } from "@/components/admin/GalleryManager";
 
 export function ProjectForm({ project: p }: { project: (Project & { images: ProjectImage[] }) | null }) {
@@ -36,6 +37,7 @@ export function ProjectForm({ project: p }: { project: (Project & { images: Proj
           onBusy={setUploading}
         />
       </Panel>
+      <ProjectSeo project={p} state={state} />
       <div className="sticky bottom-4 z-10 flex items-center justify-end gap-3">
         {uploading && <span className="rounded-full bg-white px-3 py-1.5 text-sm text-mute shadow">Waiting for uploads to finish…</span>}
         <SubmitButton pending={pending} disabled={uploading} className="shadow-lg">{p ? "Save project" : "Create project"}</SubmitButton>

@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { SEO_PAGES } from "@/lib/seo";
 
 const text = (max: number, min = 1) => z.string().trim().min(min, "Required").max(max, `Max ${max} characters`);
 const optText = (max: number) =>
@@ -156,6 +157,38 @@ export const settingsSchema = z.object({
   socialLinks: json(z.array(z.object({ platform: text(40), url: z.url({ protocol: /^https$/ }) })).max(12)),
 });
 
+/** Accepts a bare verification code or the whole <meta ... content="code"> tag. */
+const verification = z
+  .string()
+  .trim()
+  .max(500)
+  .default("")
+  .transform((v) => v.match(/content=["']([^"']+)["']/i)?.[1] ?? v)
+  .refine((v) => /^[\w\-=.]{0,200}$/.test(v), "Paste the code or the full meta tag");
+const seoPage = z.object({
+  title: optText(120).transform((v) => v ?? ""),
+  description: optText(320).transform((v) => v ?? ""),
+  keywords: optText(500).transform((v) => v ?? ""),
+  image: optMediaUrl.transform((v) => v ?? ""),
+  noindex: bool,
+});
+export const seoSchema = z.object({
+  siteUrl: z
+    .string()
+    .trim()
+    .max(200)
+    .optional()
+    .transform((v) => (v ? v.replace(/\/+$/, "") : null))
+    .refine((v) => v === null || /^https?:\/\/[a-z0-9.-]+(:\d+)?$/i.test(v), "Enter only the domain, like https://www.yourdomain.com"),
+  siteName: optText(80).transform((v) => v ?? ""),
+  shareImageUrl: optMediaUrl,
+  shareImagePublicId: optText(300),
+  indexing: bool,
+  googleVerification: verification,
+  bingVerification: verification,
+  pages: json(z.object(Object.fromEntries(SEO_PAGES.map((p) => [p.key, seoPage])))),
+});
+
 export const serviceSchema = z.object({
   title: text(120),
   slug,
@@ -229,6 +262,9 @@ export const projectSchema = z.object({
     .refine((d) => d === null || !isNaN(d.getTime()), "Invalid date"),
   featured: bool,
   published: bool,
+  metaTitle: optText(120),
+  metaDescription: optText(320),
+  metaKeywords: optText(500),
   images: json(z.array(galleryItem).max(60)),
 });
 

@@ -1,6 +1,6 @@
-import type { Metadata } from "next";
 import { MapPin } from "lucide-react";
 import { getHome, getSettings } from "@/lib/data/public";
+import { pageMetadata } from "@/lib/seo-metadata";
 import { asList, mapsEmbed, type TitleText } from "@/lib/utils";
 import { ContactHero } from "@/components/site/ContactHero";
 import { ContactForm } from "@/components/site/ContactForm";
@@ -9,7 +9,7 @@ import { ProcessSteps } from "@/components/site/ProcessTimeline";
 import { Reveal } from "@/components/motion/Reveal";
 import { Decor } from "@/components/site/Decor";
 
-export const metadata: Metadata = { title: "Contact Brandbox | Plan Your Event", description: "Bring us the ambition. We'll bring the plan." };
+export const generateMetadata = () => pageMetadata("contact");
 
 export default async function ContactPage() {
   const [s, home] = await Promise.all([getSettings(), getHome()]);

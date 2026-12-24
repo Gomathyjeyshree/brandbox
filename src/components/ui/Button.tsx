@@ -40,6 +40,7 @@ export function BtnArrow() {
   );
 }
 
+/** Buttons to /contact open the enquiry popup (see ProjectDialog). */
 export function ButtonLink({ href, children, variant = "coral", className, arrow = true, ...rest }: { href: string; children: ReactNode; variant?: Variant; className?: string; arrow?: boolean } & Omit<ComponentProps<typeof Link>, "href">) {
   const external = /^(https?:|tel:|mailto:)/.test(href);
   const inner = (
@@ -53,7 +54,7 @@ export function ButtonLink({ href, children, variant = "coral", className, arrow
       {inner}
     </a>
   ) : (
-    <Link href={href} className={btnClass(variant, className)} {...rest}>
+    <Link href={href} data-enquire={href === "/contact" || undefined} className={btnClass(variant, className)} {...rest}>
       {inner}
     </Link>
   );

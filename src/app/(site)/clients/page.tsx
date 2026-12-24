@@ -1,11 +1,11 @@
-import type { Metadata } from "next";
 import { getClients, getHome, getSettings } from "@/lib/data/public";
+import { pageMetadata } from "@/lib/seo-metadata";
 import { PageHead } from "@/components/site/PageHead";
 import { ClientWall, LogoMarquee } from "@/components/site/ClientWall";
 import { CtaBand } from "@/components/site/CtaBand";
 import { Decor } from "@/components/site/Decor";
 
-export const metadata: Metadata = { title: "Clientele", description: "Brands BrandBox has worked with." };
+export const generateMetadata = () => pageMetadata("clients");
 
 export default async function ClientsPage() {
   const [clients, home, settings] = await Promise.all([getClients(), getHome(), getSettings()]);

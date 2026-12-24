@@ -180,7 +180,7 @@ export function ServicesStory({ services }: { services: StoryService[] }) {
                       </li>
                     ))}
                   </ul>
-                  <div data-rise className="mt-8"><Link href={link?.href ?? `/work?category=${categorySlug(s.category)}`} className={btnClass("outline")}>{link?.text ?? `Explore ${s.title}`} <ArrowRight className="size-4" aria-hidden /></Link></div>
+                  <div data-rise className="mt-8"><Link href={link?.href ?? `/work?category=${categorySlug(s.category)}`} data-enquire={link?.href === "/contact" || undefined} className={btnClass("outline")}>{link?.text ?? `Explore ${s.title}`} <ArrowRight className="size-4" aria-hidden /></Link></div>
                 </div>
               </div>
 

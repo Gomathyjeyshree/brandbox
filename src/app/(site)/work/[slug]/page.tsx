@@ -3,11 +3,14 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
 import { ArrowLeft } from "lucide-react";
-import { getProject, getProjectSlugs, getRelatedProjects } from "@/lib/data/public";
+import { getProject, getProjectSlugs, getRelatedProjects, getSeo } from "@/lib/data/public";
+import { projectSeo } from "@/lib/seo";
+import { buildMetadata } from "@/lib/seo-metadata";
 import { categoryLabel, categorySlug } from "@/lib/utils";
 import { SplitText } from "@/components/motion/SplitText";
 import { Reveal } from "@/components/motion/Reveal";
 import { ProjectGallery } from "@/components/site/ProjectGallery";
+import { JsonLd } from "@/components/site/JsonLd";
 import { ProjectCard } from "@/components/site/ProjectCard";
 import { ButtonLink } from "@/components/ui/Button";
 
@@ -18,8 +21,10 @@ export async function generateStaticParams() {
 
 export async function generateMetadata({ params }: PageProps<"/work/[slug]">): Promise<Metadata> {
   const p = await getProject((await params).slug);
-  if (!p) return { title: "Project not found" };
-  return { title: p.title, description: p.description.slice(0, 160), openGraph: { images: p.images[0] && !p.images[0].url.startsWith("/media") ? [p.images[0].url] : undefined } };
+  if (!p) return { title: "Project not found", robots: { index: false } };
+  const seo = await getSeo();
+  const cover = p.images.find((i) => i.kind === "IMAGE")?.url;
+  return buildMetadata(seo, { path: `/work/${p.slug}`, type: "article", image: cover, ...projectSeo(p, categoryLabel(p.category), seo.siteName) });
 }
 
 export default function ProjectPage({ params }: PageProps<"/work/[slug]">) {
@@ -34,7 +39,7 @@ async function Project({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
   const p = await getProject(slug);
   if (!p) notFound();
-  const related = await getRelatedProjects(p.category, p.slug);
+  const [related, seo] = await Promise.all([getRelatedProjects(p.category, p.slug), getSeo()]);
   const meta = [
     ["Category", categoryLabel(p.category)],
     ["Client", p.client],
@@ -44,6 +49,12 @@ async function Project({ params }: { params: Promise<{ slug: string }> }) {
 
   return (
     <>
+      <JsonLd
+        data={{
+          "@type": "BreadcrumbList",
+          itemListElement: [["Home", ""], ["Our work", "/work"], [p.title, `/work/${p.slug}`]].map(([name, path], i) => ({ "@type": "ListItem", position: i + 1, name, item: seo.siteUrl + path })),
+        }}
+      />
       <section className="pb-12 pt-36 md:pt-44">
         <div className="wrap">
           <Link href={`/work?category=${categorySlug(p.category)}`} className="inline-flex items-center gap-2 text-[17px] font-semibold text-mute hover:text-teal">

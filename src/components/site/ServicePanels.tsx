@@ -70,7 +70,7 @@ export function ServicePanels({ services, intro }: { services: Service[]; intro:
                 <Icon className="size-16 text-coral drop-shadow-[0_2px_10px_rgba(0,0,0,.6)] light:drop-shadow-none" strokeWidth={1.5} aria-hidden />
                 <h3 className="mt-4 text-[clamp(25px,2vw,31px)] font-extrabold">{s.title}</h3>
                 <p className="mb-7 mt-3 text-[17px] leading-relaxed text-white/85">{s.shortDescription}</p>
-                <Link href={link?.href ?? `/work?category=${categorySlug(s.category)}`} aria-label={link ? `${link.text}: ${s.title}` : `Explore ${s.title} projects`} className={btnClass("outline", "mt-auto self-start")}>
+                <Link href={link?.href ?? `/work?category=${categorySlug(s.category)}`} data-enquire={link?.href === "/contact" || undefined} aria-label={link ? `${link.text}: ${s.title}` : `Explore ${s.title} projects`} className={btnClass("outline", "mt-auto self-start")}>
                   {link?.text ?? "Explore Projects"} <ArrowRight className="size-4" aria-hidden />
                 </Link>
               </Reveal>
@@ -87,7 +87,7 @@ export function ServicePanels({ services, intro }: { services: Service[]; intro:
             </li>
           ))}
         </ul>
-        <Link href="/contact" className={btnClass("outline")}>Let’s Create Together <ArrowRight className="size-4" aria-hidden /></Link>
+        <Link href="/contact" data-enquire className={btnClass("outline")}>Let’s Create Together <ArrowRight className="size-4" aria-hidden /></Link>
       </div>
     </section>
   );
