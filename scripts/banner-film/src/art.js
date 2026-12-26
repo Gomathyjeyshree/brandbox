@@ -1,4 +1,4 @@
-// Brand artwork drawn on canvases: logo, LED wall, van wrap, stall graphics, walker board.
+// Brand artwork drawn on canvases: logo, LED wall, stall graphics, arch panels, walker board.
 import * as THREE from "three";
 export const SEG = ["#fec951", "#3fbfae", "#33a6a2", "#245d8b", "#ef4a40", "#f58342"];
 export const INK = "#0b1f22", LIME = "#a6ec3b", TEAL = "#009592";
@@ -26,23 +26,13 @@ export function tick(g, x, y, r) { g.fillStyle = LIME; g.beginPath(); g.arc(x, y
 export const board = () => canvas(1024, 1640, (g, w, h) => {
   const b = g.createLinearGradient(0, 0, w, h); b.addColorStop(0, "#0c262a"); b.addColorStop(1, "#081518"); g.fillStyle = b; g.fillRect(0, 0, w, h);
   poly(g, "#0e8f88", [0, h * 0.95], [w, h * 0.72], [w, h], [0, h]); poly(g, LIME, [w * 0.05, h], [w, h * 0.79], [w, h]);
-  mark(g, w / 2, 250, 165); word(g, w / 2, 500, 128, "#fff", "#19b8b2", "center");
-  txt(g, "Your brand,", 110, 740, 116, "#fff", 700); txt(g, "everywhere", 110, 872, 116, "#fff", 700); txt(g, "it matters.", 110, 1004, 116, LIME, 800);
-  ["Events", "Exhibitions", "Activations"].forEach((s, i) => { tick(g, 142, 1106 + i * 96, 32); txt(g, s, 205, 1126 + i * 96, 62, "#fff", 600); });
+  txt(g, "Meet", 100, 330, 200, "#fff", 700); txt(g, "your next", 100, 530, 180, "#fff", 700); txt(g, "favourite", 100, 725, 200, LIME, 800); txt(g, "brand.", 100, 930, 200, LIME, 800);
+  txt(g, "Try it. Love it.", 104, 1080, 84, "#e8f5f2", 600);
 });
-export const wrap = (flip) => canvas(2048, 1024, (g, w, h) => { // side of the van box; front of the van is on the right unless flipped
-  g.fillStyle = "#0c2327"; g.fillRect(0, 0, w, h); const X = (x) => (flip ? w - x : x);
-  poly(g, "#0c5d5f", [X(0), 0], [X(760), 0], [X(300), h], [X(0), h]); poly(g, "#0e8f88", [X(0), 0], [X(470), 0], [X(60), h], [X(0), h]); poly(g, LIME, [X(0), h * 0.5], [X(0), h], [X(560), h], [X(200), h * 0.8]);
-  poly(g, "#19b8b2", [X(470), 0], [X(540), 0], [X(130), h], [X(60), h]);
-  poly(g, LIME, [X(w), 0], [X(w - 60), 0], [X(w), 170]);
-  mark(g, X(370), h * 0.45, 330);
-  const x = flip ? 110 : 830; word(g, x, 180, 128); txt(g, "Your brand,", x, 420, 134, "#fff", 700); txt(g, "everywhere", x, 568, 134, "#fff", 700); txt(g, "it matters.", x, 716, 134, LIME, 800);
-  txt(g, "Events  ·  Exhibitions  ·  Branding  ·  BTL", x, 880, 50, "#d9f3ee", 600);
-});
-export const wrapFront = () => canvas(1024, 300, (g, w, h) => { g.fillStyle = "#f4f8f6"; g.fillRect(0, 0, w, h); lock(g, w / 2, h / 2, 104, "#0a406b", TEAL); });
-export const wrapBack = () => canvas(1024, 1024, (g, w, h) => { g.fillStyle = "#0c2327"; g.fillRect(0, 0, w, h); poly(g, LIME, [0, h * 0.8], [w, h * 0.62], [w, h], [0, h]); mark(g, w / 2, 330, 210); word(g, w / 2, 640, 120, "#fff", "#19b8b2", "center"); });
-/** LED wall: content depends on t (seconds) and mode 0 test / 1 logo build / 2 show */
-export function led(g, w, h, s, mode) {
+/** a printed panel in the campaign look, for the arch */
+export const panel = (w0, h0, draw) => canvas(w0, h0, (g, w, h) => { const b = g.createLinearGradient(0, 0, w, h); b.addColorStop(0, "#0c2a2d"); b.addColorStop(1, "#0a1d20"); g.fillStyle = b; g.fillRect(0, 0, w, h); draw(g, w, h); });
+/** LED wall: content depends on s (seconds) and mode 0 test / 2 show; say = the two lines on it */
+export function led(g, w, h, s, mode, say = ["Your brand.", "Live."]) {
   g.save(); g.setTransform(1, 0, 0, 1, 0, 0); g.globalAlpha = 1;
   if (mode === 0) { ["#f4f4f4", "#fec951", "#19b8b2", LIME, "#ef4a40", "#245d8b"].forEach((c, i) => { g.fillStyle = c; g.fillRect((i * w) / 6, 0, w / 6 + 1, h); }); g.fillStyle = "rgba(0,0,0,.35)"; g.fillRect(((s * 0.6) % 1) * w, 0, w * 0.05, h); g.restore(); return; }
   const b = g.createRadialGradient(w / 2, h * 0.5, 10, w / 2, h * 0.5, w * 0.7); b.addColorStop(0, "#0e6a62"); b.addColorStop(0.5, "#083a3b"); b.addColorStop(1, "#031214"); g.fillStyle = b; g.fillRect(0, 0, w, h);
@@ -52,8 +42,9 @@ export function led(g, w, h, s, mode) {
   }
   g.globalAlpha = 1;
   for (let i = 0; i < 40; i++) { const x = ((i * 137.5) % 100) / 100, y = (((i * 61.8) % 100) / 100 + s * 0.05 * (1 + (i % 3))) % 1; g.globalAlpha = 0.5; g.fillStyle = i % 2 ? LIME : "#7ff0e0"; g.beginPath(); g.arc(x * w, (1 - y) * h, 2 + (i % 4), 0, 7); g.fill(); }
-  g.globalAlpha = 1; const u = Math.min(1, Math.max(0, s * 0.5)); // logo builds itself
-  mark(g, w / 2, h * 0.36, h * (0.2 + 0.006 * Math.sin(s * 4)), { rot: (1 - Math.pow(u, 0.5)) * -2, seg: (i) => Math.min(1, Math.max(0, u * 7 - i)), core: u > 0.9 });
-  g.globalAlpha = Math.min(1, Math.max(0, u * 3 - 2)); word(g, w / 2, h * 0.7, h * 0.15, "#fff", "#2ed6cf", "center"); txt(g, "Moments brands live in", w / 2, h * 0.845, h * 0.062, "#e4ffd0", 600, "center");
+  g.globalAlpha = 1; const u = clamp01(s * 0.55), e = (a) => 1 - Math.pow(1 - clamp01((u - a) / 0.45), 3); // the lines slide up, one after another
+  [[say[0], 0.44, "#fff", 0], [say[1], 0.66, LIME, 0.25]].forEach(([line, y, col, a]) => { const p = e(a); g.globalAlpha = p; txt(g, line, w / 2, h * (y + 0.12 * (1 - p)), h * 0.215, col, 800, "center"); });
+  g.globalAlpha = 0.9 * e(0.5); lock(g, w / 2, h * 0.86, h * 0.045, "#fff", "#2ed6cf");
   g.restore();
 }
+const clamp01 = (x) => Math.min(1, Math.max(0, x));

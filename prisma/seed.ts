@@ -6,7 +6,7 @@ import "dotenv/config";
 import bcrypt from "bcryptjs";
 import { PrismaPg } from "@prisma/adapter-pg";
 import { PrismaClient, type ProjectCategory } from "../src/generated/prisma/client";
-import { ABOUT, EVENTS, HOME, SERVICES, SETTINGS } from "./content";
+import { ABOUT, HOME, SERVICES, SETTINGS } from "./content";
 
 const db = new PrismaClient({ adapter: new PrismaPg({ connectionString: process.env.DATABASE_URL! }) });
 const P = (f: string) => `/portfolio/${f}.jpg`;
@@ -27,7 +27,7 @@ const projects: Seed[] = [
   { slug: "beadco-sovitec-stall", title: "BeadCo by Sovitec stall", cat: "EXHIBITIONS", client: "Sovitec", imgs: ["beadco-stall"], desc: "Compact stall with a raised 3D logo fascia, backlit product posters and a curved reception counter." },
   { slug: "mall-activations", title: "Mall activations", cat: "BTL", featured: true, imgs: ["btl-mall-kiosk", "btl-car-display", "btl-insta-pickup", "btl-qr-stand"], desc: "In-mall activations: a property enquiry kiosk, a car display with a promoter, a ride experience zone and a QR engagement stand." },
   { slug: "retail-promotions", title: "Retail and street promotions", cat: "BTL", imgs: ["btl-value-month", "btl-whiskas", "btl-street-promoters", "btl-newspaper", "btl-car-sampling"], desc: "One-on-one promotions with uniformed promoters: in-store desks, product sampling, newspaper inserts and street-level outreach." },
-  { slug: "south-india-home-fest", title: "South India Home Fest campaign", cat: "BTL", client: "Provident", imgs: ["home-fest-vans", "home-fest-walking-boards"], desc: "Branded van campaign and walking-board promoters announcing the South India Home Fest." },
+  { slug: "south-india-home-fest", title: "South India Home Fest campaign", cat: "BTL", client: "Provident", imgs: ["home-fest-walking-boards"], desc: "Walking-board promoters taking the South India Home Fest to people on the street." },
   { slug: "kajaria-eternity-showroom", title: "Kajaria Eternity showroom", cat: "BRANDING", client: "Kajaria", featured: true, imgs: ["kajaria-eternity-facade"], desc: "Full showroom facade signage for Uni Terra, The Ultima, Kajaria Eternity and Kerovit in English and Tamil, with flags and welcome standees." },
   { slug: "uni-terra-kajaria-interiors", title: "Uni Terra and Kajaria interiors", cat: "BRANDING", client: "Kajaria", imgs: ["uni-terra-wall", "kajaria-feature-wall"], desc: "In-shop branding: a backlit Uni Terra logo wall and a Kajaria feature wall with a patterned lit panel." },
   { slug: "kajaria-dealer-branding", title: "Kajaria dealer branding", cat: "BRANDING", client: "Kajaria", imgs: ["kajaria-dealer-signage", "kajaria-prima-reception"], desc: "Glow-sign boards for an authorised Kajaria dealer and a 3D logo wall for a Kajaria Prima reception." },
@@ -61,9 +61,6 @@ async function main() {
     create: {
       id: 1,
       contactPerson: "Dinesh Kumar",
-      address: "#27, 49L, T.N.B.H, Thiruvalluvar Apartments, Ayapakkam, Chennai – 600 077",
-      mapsUrl: "https://www.google.com/maps/search/?api=1&query=Thiruvalluvar+Apartments+Ayapakkam+Chennai+600077",
-      mapsEmbedUrl: null,
       ...SETTINGS,
     },
   });
@@ -83,11 +80,6 @@ async function main() {
   if ((await db.service.count()) === 0) {
     for (const [i, s] of SERVICES.entries())
       await db.service.create({ data: { slug: s.slug, title: s.title, category: s.category, shortDescription: s.short, description: s.description, points: s.points, imageUrl: s.img, videoUrl: s.video, order: i } });
-  }
-
-  if ((await db.event.count()) === 0) {
-    for (const e of EVENTS)
-      await db.event.create({ data: { slug: e.slug, title: e.title, category: e.category, startsAt: new Date(e.date + "T00:00:00Z"), timeLabel: e.timeLabel ?? null, venue: e.venue, description: e.description ?? "", imageUrl: e.imageUrl ?? null, featured: !!e.featured } });
   }
 
   if ((await db.project.count()) === 0) {

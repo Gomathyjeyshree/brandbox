@@ -5,9 +5,9 @@ import { AboutHero } from "@/components/site/AboutHero";
 import { AboutValues } from "@/components/site/AboutValues";
 import { SectionHead } from "@/components/site/SectionHead";
 import { ParallaxImage } from "@/components/motion/ParallaxImage";
+import { LogoMark } from "@/components/ui/Logo";
 import { Reveal } from "@/components/motion/Reveal";
 import { PathSteps } from "@/components/site/PathSteps";
-import { ScrollWords } from "@/components/motion/ScrollWords";
 import { CtaBand } from "@/components/site/CtaBand";
 import { PageFlow } from "@/components/site/PageFlow";
 import { AboutPurpose } from "@/components/site/AboutPurpose";
@@ -29,13 +29,16 @@ export default async function AboutPage() {
       {/* Story */}
       <section id="story" className="section-y relative isolate scroll-mt-24 overflow-hidden">
         <div className="wrap grid items-center gap-12 lg:grid-cols-2 lg:gap-16">
-          <div className="grid grid-cols-5 gap-4">
-            <ParallaxImage src={about.imageUrl} alt="The Brandbox team at work" priority className="col-span-3 aspect-[3/4] rounded-[26px] ring-1 ring-coral/50" sizes="(max-width: 1024px) 60vw, 30vw" />
-            {about.secondImageUrl && <ParallaxImage src={about.secondImageUrl} alt="An audience at a Brandbox event" from="right" className="col-span-2 mt-16 aspect-[3/5] rounded-[26px] ring-1 ring-coral/50" sizes="(max-width: 1024px) 40vw, 20vw" />}
+          {/* A stage photo with a second one tucked into its corner */}
+          <div className="relative pb-16 pr-8 sm:pb-20 sm:pr-16">
+            <span className="hex absolute -left-6 -top-7 -z-10 size-32 bg-coral/25" aria-hidden />
+            <ParallaxImage src={about.imageUrl} alt="A stage built and lit by Brandbox" priority className="aspect-[4/3] rounded-[30px] ring-1 ring-coral/50" sizes="(max-width: 1024px) 90vw, 46vw" strength={5} />
+            {about.secondImageUrl && <ParallaxImage src={about.secondImageUrl} alt="The Brandbox team with visitors at an activation" from="right" className="!absolute bottom-0 right-0 aspect-square w-[46%] rounded-[26px] shadow-[0_24px_50px_-18px_rgba(0,0,0,.6)] ring-4 ring-[var(--color-paper)]" sizes="(max-width: 1024px) 45vw, 22vw" strength={5} />}
+            <span className="hex absolute bottom-3 left-[6%] grid h-[112px] w-[98px] place-items-center bg-coral sm:h-[130px] sm:w-[113px]" aria-hidden><span className="hex grid h-[104px] w-[91px] place-items-center bg-[rgb(var(--g-041514))] light:bg-snow sm:h-[121px] sm:w-[105px]"><LogoMark className="size-14 sm:size-16" /></span></span>
           </div>
           <div>
             <p className="eyebrow">Our story</p>
-            {paragraphs[0] && <ScrollWords text={paragraphs[0]} className="mt-5 font-display text-[clamp(22px,2.2vw,33px)] font-bold leading-[1.28] tracking-[-0.01em] text-heading" />}
+            {paragraphs[0] && <h2 className="mt-5 font-display text-[clamp(24px,2.5vw,37px)] font-bold leading-[1.28] tracking-[-0.01em] text-heading">{paragraphs[0]}</h2>}
             {paragraphs.slice(1).map((p, i) => (
               <Reveal key={i} delay={i * 0.1}>
                 <p className="mt-6 border-l-2 border-coral pl-5 text-[18px] leading-relaxed text-mute">{p}</p>

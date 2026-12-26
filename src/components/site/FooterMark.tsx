@@ -6,7 +6,7 @@ import { scrollToY } from "@/components/motion/SmoothScroll";
 
 const PHOTO = "/_next/image?url=%2Fai%2Fabout-moment.jpg&w=1920&q=70";
 
-/** The BRANDBOX name across the full width: an outline that fills with a live-event photo when it comes into view. */
+/** The BRANDBOX name, centred and kept small: an outline that fills with a live-event photo when it comes into view. */
 export function FooterMark() {
   const ref = useRef<HTMLDivElement>(null);
   const [seen, setSeen] = useState(false); // the photo is only fetched once the footer is near
@@ -22,7 +22,7 @@ export function FooterMark() {
 
   const word = { x: 720, y: 218, textAnchor: "middle", textLength: 1400, lengthAdjust: "spacingAndGlyphs", fontSize: 272, fontWeight: 800, style: { fontFamily: "var(--ff-display), Arial, sans-serif" } } as const;
   return (
-    <div ref={ref} aria-hidden className="pointer-events-none select-none px-[1vw]">
+    <div ref={ref} aria-hidden className="pointer-events-none mx-auto w-[min(520px,70vw)] select-none">
       <svg viewBox="0 0 1440 236" className="block h-auto w-full overflow-hidden">
         <defs><clipPath id="footer-word"><text {...word}>BRANDBOX</text></clipPath></defs>
         <text {...word} fill="rgba(255,255,255,.03)" stroke="var(--glow)" strokeOpacity={0.55} strokeWidth={1.6}>BRANDBOX</text>

@@ -60,6 +60,10 @@ model SiteSettings {
   mapsEmbedUrl  String?
   footerText    String
   hours         String   @default("")
+  branchAddress String?
+  branchMapsUrl String?
+  /// Shows the Portfolio link in the header and footer menus. The page itself is always reachable.
+  showPortfolio Boolean  @default(false)
   updatedAt     DateTime @updatedAt
 
   socialLinks SocialLink[]
@@ -110,6 +114,9 @@ model HomeContent {
   aboutHeading      String
   aboutText         String
   stats             Json     // [{ value: string, label: string }]
+  formatsHeading    String   @default("")
+  coreServices      String[] @default([])
+  eventFormats      String[] @default([])
   featuredHeading   String
   storyIntro       String   @default("Every brand is a box of stories. We open it.")
   whyHeading        String
@@ -117,7 +124,7 @@ model HomeContent {
   brandingEyebrow   String   @default("")
   brandingHeading   String   @default("")
   brandingText      String   @default("")
-  brandingItems     Json     @default("[]") // [{ title: string, text: string, image: string }]
+  brandingItems     Json     @default("[]") // [{ title: string, text: string, image: string, video?: string }]
   ctaHeading        String
   ctaText           String
   ctaButtonText     String

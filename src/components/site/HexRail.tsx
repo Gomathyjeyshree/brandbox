@@ -22,14 +22,14 @@ export function useAutoStep(count: number, ms: number) {
   return { active, setActive, paused, setPaused, hold };
 }
 
-type Props = { items: { title: string; text?: string }[]; icons: LucideIcon[]; active: number; onPick: (i: number) => void; ms: number; paused: boolean; compact?: boolean };
+type Props = { items: { title: string; text?: string }[]; icons: LucideIcon[]; active: number; onPick: (i: number) => void; ms: number; paused: boolean; compact?: boolean; dense?: boolean };
 
-/** Pills strung on a glowing line of hexagon numbers. The active pill turns lime; its text sits below the list, so nothing jumps. */
-export function HexRail({ items, icons, active, onPick, ms, paused, compact }: Props) {
+/** Pills strung on a glowing line of hexagon numbers (`dense` fits five of them and the text on a laptop screen). The active pill turns lime; its text sits below the list, so nothing jumps. */
+export function HexRail({ items, icons, active, onPick, ms, paused, compact, dense }: Props) {
   return (
     <div>
-      <ol className={cn("relative grid", compact ? "gap-2.5" : "gap-3.5")}>
-        <span aria-hidden className="absolute bottom-8 left-[42px] top-8 w-0.5 bg-gradient-to-b from-coral/30 via-coral to-coral/30" />
+      <ol className={cn("relative grid", dense ? "gap-2" : compact ? "gap-2.5" : "gap-3.5")}>
+        <span aria-hidden className={cn("absolute w-0.5", dense ? "bottom-6 left-[34px] top-6" : "bottom-8 left-[42px] top-8", "bg-gradient-to-b from-coral/30 via-coral to-coral/30")} />
         {items.map((it, i) => {
           const on = i === active;
           const Icon = icons[i % icons.length];
@@ -41,14 +41,14 @@ export function HexRail({ items, icons, active, onPick, ms, paused, compact }: P
                 aria-pressed={on}
                 className={cn(
                   "group flex w-full items-center gap-4 rounded-full pl-3.5 pr-5 text-left ring-1 transition-all duration-500 sm:gap-6",
-                  compact ? "min-h-[66px]" : "min-h-[76px]",
+                  dense ? "min-h-[54px]" : compact ? "min-h-[66px]" : "min-h-[76px]",
                   on ? "bg-coral text-on-accent shadow-[0_0_34px_-4px_rgb(var(--g-a6ec3b)/.65)] ring-[rgb(var(--g-d6ff8a))]" : "bg-white/[0.045] text-white light:bg-snow/85 light:shadow-soft ring-white/10 hover:bg-white/10 hover:ring-coral/60",
                 )}
               >
-                <span className={cn("hex grid h-[60px] w-[54px] shrink-0 place-items-center transition-transform duration-500 group-hover:scale-105", on ? "bg-ink" : "bg-gradient-to-b from-[rgb(var(--g-a9d978))] to-[rgb(var(--g-4f8f3c))]")}>
-                  <span className={cn("hex grid h-[54px] w-12 place-items-center font-display text-[17px] font-extrabold", on ? "bg-ink text-coral" : "keep-dark bg-[rgb(var(--g-071a19))] text-white")}>{String(i + 1).padStart(2, "0")}</span>
+                <span className={cn("hex grid shrink-0 place-items-center transition-transform duration-500 group-hover:scale-105", dense ? "h-[44px] w-[40px]" : "h-[60px] w-[54px]", on ? "bg-ink" : "bg-gradient-to-b from-[rgb(var(--g-a9d978))] to-[rgb(var(--g-4f8f3c))]")}>
+                  <span className={cn("hex grid place-items-center font-display font-extrabold", dense ? "h-[39px] w-[35px] text-[14px]" : "h-[54px] w-12 text-[17px]", on ? "bg-ink text-coral" : "keep-dark bg-[rgb(var(--g-071a19))] text-white")}>{String(i + 1).padStart(2, "0")}</span>
                 </span>
-                <Icon className="size-7 shrink-0" strokeWidth={1.8} aria-hidden />
+                <Icon className={cn("shrink-0", dense ? "size-6" : "size-7")} strokeWidth={1.8} aria-hidden />
                 <span className="flex-1 text-[clamp(16px,1.35vw,19px)] font-bold leading-tight">{it.title}</span>
                 <ChevronRight className={cn("size-6 shrink-0 transition-transform duration-500", on ? "translate-x-1" : "group-hover:translate-x-1")} aria-hidden />
               </button>
@@ -57,21 +57,21 @@ export function HexRail({ items, icons, active, onPick, ms, paused, compact }: P
         })}
       </ol>
 
-      <div className="mt-6 pl-3.5">
+      <div className={cn("pl-3.5", dense ? "mt-4" : "mt-6")}>
         {/* Every text is stacked in one cell, so the tallest sets the height */}
         <div className="grid">
           {items.map((it, i) => (
-            <p key={i} aria-hidden={i !== active} className={cn("max-w-[44ch] text-[18px] leading-relaxed text-mute transition-opacity duration-500 [grid-area:1/1]", i === active ? "opacity-100" : "opacity-0")}>
+            <p key={i} aria-hidden={i !== active} className={cn(dense ? "max-w-[48ch] text-[17px] leading-snug" : "max-w-[44ch] text-[18px] leading-relaxed", "text-mute transition-opacity duration-500 [grid-area:1/1]", i === active ? "opacity-100" : "opacity-0")}>
               {it.text}
             </p>
           ))}
         </div>
-        <span className="mt-4 block h-0.5 max-w-xs overflow-hidden rounded-full bg-white/10" aria-hidden>
+        <span className="mt-3 block h-0.5 max-w-xs overflow-hidden rounded-full bg-white/10" aria-hidden>
           <span key={active} className="block h-full origin-left bg-gradient-to-r from-coral to-teal" style={{ animation: `grow-x ${ms}ms linear both`, animationPlayState: paused ? "paused" : "running" }} />
         </span>
-        <div className="mt-5 flex gap-4" aria-hidden>
+        {!dense && <div className="mt-5 flex gap-4" aria-hidden>
           {items.map((_, i) => <span key={i} className={cn("size-3 rounded-full transition-all duration-500", i === active ? "scale-125 bg-coral shadow-[0_0_12px_rgb(var(--g-a6ec3b)/.9)]" : "bg-white/35")} />)}
-        </div>
+        </div>}
       </div>
     </div>
   );

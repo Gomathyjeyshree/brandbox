@@ -30,7 +30,7 @@ export default async function ProjectsAdmin({ searchParams }: PageProps<"/admin/
       {sp.deleted && <Notice>Project deleted.</Notice>}
       <PageTitle
         title="Projects"
-        description="Your portfolio. Drag to set the order on Our Work; toggle featured to show a project on the home page."
+        description="Your portfolio. Drag to set the order on the Portfolio page; toggle featured to show a project on the home page."
         actions={<Link href="/admin/projects/new" className={primaryBtn}><Plus className="size-4" aria-hidden /> Add project</Link>}
       />
       {projects.length ? <ProjectsList projects={projects} /> : <Empty>No projects yet. Add your first project.</Empty>}

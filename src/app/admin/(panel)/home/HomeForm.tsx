@@ -19,7 +19,7 @@ export function HomeForm({ home, projects }: { home: HomeContent | null; project
   return (
     <form onSubmit={onSubmit} className="grid gap-6">
       <FormMessage state={state} />
-      <Panel title="Hero" description="The full-screen opening section. Wrap words in *asterisks* to highlight them. The banner plays the built-in 3D film, so the background and poster below are saved but not shown.">
+      <Panel title="Hero" description="The full-screen opening section. Wrap words in *asterisks* to highlight them. The banner plays the built-in 3D film on its own, so the background and poster below are saved but not shown.">
         <TextInput label="Small label above the heading" name="heroEyebrow" defaultValue={h?.heroEyebrow} state={state} hint="e.g. Ideas, built live" />
         <TextInput label="Heading" name="heroHeading" defaultValue={h?.heroHeading} state={state} required />
         <TextArea label="Description" name="heroDescription" defaultValue={h?.heroDescription} state={state} rows={3} required />
@@ -52,11 +52,19 @@ export function HomeForm({ home, projects }: { home: HomeContent | null; project
         />
       </Panel>
 
-      <Panel title="Services story" description="The pinned scroll animation where the BrandBox hexagon opens into each service. Chapter titles, text and videos come from Services.">
+      <Panel title="Event formats" description="The two lists under the introduction. Choosing one opens the enquiry popup with it filled in. Empty lists are hidden.">
+        <TextInput label="Heading" name="formatsHeading" defaultValue={h?.formatsHeading} state={state} hint="Wrap words in *stars* to colour them" />
+        <div className="grid gap-4 md:grid-cols-2">
+          <TextArea label="Core capabilities" name="coreServices" defaultValue={h?.coreServices.join("\n")} state={state} rows={8} hint="One per line" />
+          <TextArea label="Specialist event formats" name="eventFormats" defaultValue={h?.eventFormats.join("\n")} state={state} rows={8} hint="One per line" />
+        </div>
+      </Panel>
+
+      <Panel title="Services panels" description="The photo panels under “Our Services”. Titles, text, photos and videos come from Services.">
         <TextInput label="Intro line" name="storyIntro" defaultValue={h?.storyIntro} state={state} required />
       </Panel>
 
-      <Panel title="Featured projects" description="Shown in the horizontal scrolling showcase. Only published projects appear on the site.">
+      <Panel title="Featured projects" description="Shown in the moving strip of project photos. Only published projects appear on the site.">
         <TextInput label="Section heading" name="featuredHeading" defaultValue={h?.featuredHeading} state={state} required />
         <input type="hidden" name="featuredIds" value={JSON.stringify([...featured])} />
         <div className="grid max-h-80 gap-1 overflow-y-auto rounded-xl border border-line bg-white p-2 sm:grid-cols-2">
@@ -96,14 +104,14 @@ export function HomeForm({ home, projects }: { home: HomeContent | null; project
         />
       </Panel>
 
-      <Panel title="Branding section" description="The scroll-lit statement and the brand touchpoints showcase (also shown on the Services page). Leave the heading empty to hide it.">
+      <Panel title="Branding section" description="The large statement and the brand touchpoints showcase. Each touchpoint can have its own video, which should show what its title says. Leave the heading empty to hide it.">
         <TextInput label="Small label" name="brandingEyebrow" defaultValue={h?.brandingEyebrow} state={state} hint="e.g. Branding" />
         <TextInput label="Heading" name="brandingHeading" defaultValue={h?.brandingHeading} state={state} hint="Wrap words in *stars* to colour them" />
-        <TextArea label="Statement" name="brandingText" defaultValue={h?.brandingText} state={state} rows={3} hint="Shown large; the words light up as visitors scroll" />
+        <TextArea label="Statement" name="brandingText" defaultValue={h?.brandingText} state={state} rows={3} hint="Shown large; the words light up one after another" />
         <ListEditor
           label="Touchpoints"
           name="brandingItems"
-          columns={[{ key: "title", label: "Title" }, { key: "text", label: "Text", multiline: true }, { key: "image", label: "Image", placeholder: "Image link, e.g. /ai/svc-live.jpg" }]}
+          columns={[{ key: "title", label: "Title" }, { key: "text", label: "Text", multiline: true }, { key: "image", label: "Image", placeholder: "Image link, e.g. /ai/svc-live.jpg" }, { key: "video", label: "Video", placeholder: "Video link (optional), e.g. /video/event-branding.mp4" }]}
           initial={asList<Record<string, string>>(h?.brandingItems)}
           max={8}
           state={state}

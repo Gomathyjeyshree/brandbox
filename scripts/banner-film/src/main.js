@@ -1,5 +1,6 @@
 import * as THREE from "three";
 import { Engine } from "./engine.js";
+import { FPS, SECONDS } from "./timing.js";
 const P = new URLSearchParams(location.search), W = +(P.get("w") || 1600), H = +(P.get("h") || 900);
 await Promise.all(["800", "700", "600"].map((w) => document.fonts.load(`${w} 40px PJS`, "BRANDBOX")));
 const E = new Engine(W, H), tl = new THREE.TextureLoader(); const g = E.r.getContext(), x = g.getExtension("WEBGL_debug_renderer_info"); window.gpu = x && g.getParameter(x.UNMASKED_RENDERER_WEBGL);
@@ -7,9 +8,9 @@ const T = async (n, rep, srgb) => { const t = await tl.loadAsync(`/assets/tex/${
 const maps = async (n, rep) => ({ diff: await T(n + "_diff", rep, true), nor: await T(n + "_nor_gl", rep), rough: await T(n + "_rough", rep) });
 const M = { concrete: await maps("brushed_concrete", 24), asphalt: await maps("asphalt_02", 1), floor: await maps("concrete_floor_worn_001", 6) };
 const cache = (window.W = {}); window.THREE = THREE; window.E = E; const make = { stage: async () => (await import("./stage.js")).stageWorld(E, M), stall: async () => (await import("./stall.js")).stallWorld(E, M), street: async () => (await import("./street.js")).streetWorld(E, M) };
-const world = (n) => (cache[n] ??= (async () => { const w = await make[n](); if (n !== "stall") { const { loadVan } = await import("./van.js"); const v = await loadVan(); w.setVan?.(v); } return w; })());
+const world = (n) => (cache[n] ??= (async () => { const w = await make[n](); return w; })());
 /** render frame of world n at local time t with s samples, post as out/<set>/<file> */
-window.shot = async (n, t, s, file, dt = { stage: 0.002, stall: 0.002, street: 0.0008 }[n]) => {
+window.shot = async (n, t, s, file, dt = 0.5 / FPS / SECONDS[n]) => {
   const w = await world(n), nx = { stage: "stall", stall: "street" }[n];
   if (nx && t > 0.94) { // what the screen shows: the first frame of the next world
     const v = await world(nx); if (!w.next) { const A = new THREE.WebGLRenderTarget(Math.round(H * 16 / 9), H, { type: THREE.HalfFloatType, depthBuffer: false }); const e2 = E.acc, r2 = E.rt, f2 = E.refl; const TW = A.width; E.acc = new THREE.WebGLRenderTarget(TW, H, { type: THREE.FloatType, depthBuffer: false }); E.rt = new THREE.WebGLRenderTarget(TW, H, { type: THREE.HalfFloatType }); E.refl = new THREE.WebGLRenderTarget(TW >> 1, H >> 1, { type: THREE.HalfFloatType });

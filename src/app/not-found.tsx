@@ -11,7 +11,7 @@ export default function NotFound() {
         <p className="mx-auto mt-4 max-w-md text-mute">The page you were looking for has moved, or never existed. Let&apos;s get you back to the show.</p>
         <div className="mt-8 flex flex-wrap justify-center gap-3">
           <Link href="/" className="inline-flex min-h-12 items-center rounded-full bg-coral px-6 font-bold text-on-accent hover:bg-[rgb(var(--g-b9f25a))]">Go home</Link>
-          <Link href="/work" className="inline-flex min-h-12 items-center rounded-full px-6 font-bold text-heading ring-2 ring-inset ring-white/30 hover:ring-coral">See our work</Link>
+          <Link href="/work" className="inline-flex min-h-12 items-center rounded-full px-6 font-bold text-heading ring-2 ring-inset ring-white/30 hover:ring-coral">See our portfolio</Link>
         </div>
       </div>
     </main>

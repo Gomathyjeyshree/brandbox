@@ -1,14 +1,14 @@
 import Image from "next/image";
 import { ArrowDown, Clock, Mail, MapPin, MessageCircle, Phone } from "lucide-react";
-import { Reveal, Stagger, StaggerItem } from "@/components/motion/Reveal";
+import { Stagger, StaggerItem } from "@/components/motion/Reveal";
 import { Crumb } from "@/components/site/Crumb";
 import { Banner, BannerLead, HeroTitle, Rise } from "@/components/site/Banner";
-import { telHref, waHref } from "@/lib/utils";
+import { CTA_TEXT, telHref, waHref } from "@/lib/utils";
 
-type Props = { phone: string; whatsapp: string; email: string | null; hours: string | null; address: string; mapsUrl: string | null };
+type Props = { phone: string; whatsapp: string; email: string | null; hours: string | null; offices: { name: string; address: string; map: string | null }[] };
 
-/** Contact hero: three one-tap ways to reach the team, beside a photo with opening hours and the office address. */
-export function ContactHero({ phone, whatsapp, email, hours, address, mapsUrl }: Props) {
+/** Contact hero: three one-tap ways to reach the team, beside a photo with opening hours and the office addresses. */
+export function ContactHero({ phone, whatsapp, email, hours, offices }: Props) {
   const actions = [
     { icon: Phone, label: "Call us", value: phone, href: telHref(phone), tone: "bg-sun text-ink" },
     { icon: MessageCircle, label: "WhatsApp", value: "Chat with the team", href: waHref(whatsapp, "Hi Brandbox, I'd like to plan an event."), tone: "bg-aqua text-white" },
@@ -20,9 +20,9 @@ export function ContactHero({ phone, whatsapp, email, hours, address, mapsUrl }:
       <div className="wrap grid items-center gap-12 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] lg:gap-14">
         <div>
           <Crumb label="Contact" />
-          <p className="eyebrow mt-7">Start a project</p>
+          <p className="eyebrow mt-7">{CTA_TEXT}</p>
           <HeroTitle text="Let’s build the moment *people talk about.*" tone="coral" className="mt-4" />
-          <BannerLead>Bring us the ambition. We’ll bring the plan.</BannerLead>
+          <BannerLead>Bring us the idea. We’ll bring it to life.</BannerLead>
           <Stagger className="mt-9 grid gap-3 sm:grid-cols-3">
             {actions.map((a) => (
               <StaggerItem key={a.label}>
@@ -55,10 +55,12 @@ export function ContactHero({ phone, whatsapp, email, hours, address, mapsUrl }:
                   <span><span className="block text-[12.5px] font-extrabold uppercase tracking-[0.14em] text-white/90">Business hours</span><span className="text-[17px] font-bold">{hours}</span></span>
                 </p>
               )}
-              <a href={mapsUrl ?? "#map"} {...(mapsUrl ? { target: "_blank", rel: "noopener noreferrer" } : {})} className="flex items-center gap-3 rounded-2xl bg-white/12 px-4 py-3 text-white ring-1 ring-white/20 backdrop-blur-md transition hover:bg-white/20">
-                <MapPin className="size-5 shrink-0 text-aqua" aria-hidden />
-                <span><span className="block text-[12.5px] font-extrabold uppercase tracking-[0.14em] text-white/90">Office</span><span className="text-[17px] font-bold leading-snug">{address}</span></span>
-              </a>
+              {offices.map((o) => (
+                <a key={o.name} href={o.map ?? "#map"} {...(o.map ? { target: "_blank", rel: "noopener noreferrer" } : {})} className="flex items-center gap-3 rounded-2xl bg-white/12 px-4 py-3 text-white ring-1 ring-white/20 backdrop-blur-md transition hover:bg-white/20">
+                  <MapPin className="size-5 shrink-0 text-aqua" aria-hidden />
+                  <span><span className="block text-[12.5px] font-extrabold uppercase tracking-[0.14em] text-white/90">{o.name}</span><span className="text-[16px] font-bold leading-snug">{o.address}</span></span>
+                </a>
+              ))}
             </div>
           </div>
           <span className="hex absolute -left-4 top-10 size-10 animate-[float_7s_ease-in-out_infinite] bg-sun" aria-hidden />

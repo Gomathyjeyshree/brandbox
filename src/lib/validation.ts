@@ -49,7 +49,7 @@ const lines = (maxItems: number, maxLen: number) =>
     .pipe(z.array(z.string().max(maxLen, `Each line: max ${maxLen} characters`)).max(maxItems, `At most ${maxItems} lines`));
 
 export const titleText = z.object({ title: text(120), text: z.string().trim().max(400, "Max 400 characters").default("") });
-export const touchpoint = z.object({ title: text(80), text: z.string().trim().max(300, "Max 300 characters").default(""), image: optMediaUrl.transform((v) => v ?? "") });
+export const touchpoint = z.object({ title: text(80), text: z.string().trim().max(300, "Max 300 characters").default(""), image: optMediaUrl.transform((v) => v ?? ""), video: optMediaUrl.transform((v) => v ?? "") });
 export const stat = z.object({ value: text(20), label: text(80) });
 export const slug = z
   .string()
@@ -102,6 +102,9 @@ export const homeSchema = z.object({
   aboutHeading: text(160),
   aboutText: text(1200),
   stats: json(z.array(stat).max(6)),
+  formatsHeading: optText(160).transform((v) => v ?? ""),
+  coreServices: lines(12, 60),
+  eventFormats: lines(16, 60),
   featuredHeading: text(120),
   storyIntro: text(160),
   whyHeading: text(160),
@@ -154,6 +157,9 @@ export const settingsSchema = z.object({
     .refine((v) => v === null || /^https:\/\/(www\.)?google\.[a-z.]+\/maps/.test(v), "Paste the https://www.google.com/maps/embed?... link"),
   footerText: text(400),
   hours: optText(120).transform((v) => v ?? ""),
+  branchAddress: optText(400),
+  branchMapsUrl: z.string().trim().max(1000).optional().transform((v) => (v ? v : null)).pipe(z.url({ protocol: /^https$/ }).nullable()),
+  showPortfolio: bool,
   socialLinks: json(z.array(z.object({ platform: text(40), url: z.url({ protocol: /^https$/ }) })).max(12)),
 });
 
@@ -201,40 +207,6 @@ export const serviceSchema = z.object({
   category,
   points: lines(12, 80),
   published: bool,
-});
-
-export const eventSchema = z.object({
-  title: text(160),
-  slug,
-  category: text(60),
-  date: z
-    .string()
-    .trim()
-    .regex(/^\d{4}-\d{2}-\d{2}$/, "Pick a date")
-    .transform((v) => new Date(v + "T00:00:00Z")),
-  timeLabel: optText(40),
-  venue: text(200),
-  description: optText(2000).transform((v) => v ?? ""),
-  imageUrl: optMediaUrl,
-  imagePublicId: optText(300),
-  featured: bool,
-  published: bool,
-});
-
-export const bookingSchema = z.object({
-  eventId: z.string().trim().min(1).max(40),
-  name: text(100, 2),
-  phone: z.string().trim().min(7, "Enter a valid phone number").max(20).regex(/^[+\d][\d\s\-()]+$/, "Enter a valid phone number"),
-  email: z
-    .string()
-    .trim()
-    .max(200)
-    .optional()
-    .transform((v) => (v ? v : null))
-    .pipe(z.email("Enter a valid email").nullable()),
-  guests: optText(40),
-  message: optText(1000),
-  website: z.string().max(0).optional(), // honeypot
 });
 
 export const galleryItem = z.object({

@@ -8,7 +8,7 @@ import type { ActionState } from "@/lib/validation";
 import { cn } from "@/lib/utils";
 import { btnClass } from "@/components/ui/Button";
 
-export const EVENT_TYPES = ["Corporate event", "Live event", "Brand activation", "Production & setup", "Branding", "Exhibition stall", "Vehicle branding", "Digital marketing"];
+export const EVENT_TYPES = ["Corporate event", "Live event", "Brand activation", "Exhibition stall", "Branding", "Production & setup", "Digital marketing"];
 const BUDGETS = ["Not decided yet", "Under ₹1 lakh", "₹1–5 lakh", "₹5–15 lakh", "₹15 lakh+"];
 
 export const fieldClass =
@@ -18,7 +18,8 @@ function Label({ children, className }: { children: React.ReactNode; className?:
   return <label className={cn("grid content-start gap-2 text-[17px] font-bold text-heading", className)}>{children}</label>;
 }
 
-export function ContactForm({ title = "Tell us about your event", onSent }: { title?: string; onSent?: () => void }) {
+/** `service` preselects "What do you need?"; anything that is not one of the usual types is added to the list. */
+export function ContactForm({ title = "Tell us about your event", service = "", onSent }: { title?: string; service?: string; onSent?: () => void }) {
   const uid = useId(); // the form can be on the page and in the popup at the same time
   const [state, action, pending] = useActionState<ActionState, FormData>(submitEnquiry, undefined);
   const form = useRef<HTMLFormElement>(null);
@@ -46,9 +47,9 @@ export function ContactForm({ title = "Tell us about your event", onSent }: { ti
         <Label>Email<input name="email" type="email" autoComplete="email" className={fieldClass} {...inv("email")} />{err("email")}</Label>
         <Label>
           What do you need?
-          <select name="service" className={fieldClass} defaultValue="">
+          <select name="service" className={fieldClass} defaultValue={service}>
             <option value="">Choose one</option>
-            {EVENT_TYPES.map((s) => <option key={s}>{s}</option>)}
+            {[...(service && !EVENT_TYPES.includes(service) ? [service] : []), ...EVENT_TYPES].map((s) => <option key={s}>{s}</option>)}
           </select>
         </Label>
         <Label>Event date<input name="eventDate" type="date" className={fieldClass} {...inv("eventDate")} />{err("eventDate")}</Label>

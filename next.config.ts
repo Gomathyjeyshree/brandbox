@@ -18,6 +18,12 @@ const nextConfig: NextConfig = {
   experimental: {
     serverActions: { bodySizeLimit: "2mb" },
   },
+  async redirects() {
+    return [
+      { source: "/events", destination: "/", permanent: true },
+      { source: "/clients", destination: "/#clients", permanent: false }, // the logos now sit on the home page
+    ];
+  },
   async headers() {
     return [
       { source: "/:path*", headers: securityHeaders },

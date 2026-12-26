@@ -8,7 +8,7 @@ gsap.registerPlugin(ScrollTrigger);
 
 const HEX = ["#fec951", "#3fbfae", "#f58342", "#ef4a40", "#33a6a2", "#245d8b"];
 
-/** A large brand statement whose words light up, one after another, as it scrolls through the screen. */
+/** A large brand statement whose words light up, one after another, as soon as it comes on screen. */
 export function BrandStatement({ eyebrow, text }: { eyebrow?: string; text: string }) {
   const ref = useRef<HTMLElement>(null);
 
@@ -16,8 +16,8 @@ export function BrandStatement({ eyebrow, text }: { eyebrow?: string; text: stri
     const el = ref.current;
     if (!el || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     const ctx = gsap.context(() => {
-      gsap.fromTo(el.querySelectorAll(".sw"), { opacity: 0.14 }, { opacity: 1, stagger: 0.12, ease: "none", scrollTrigger: { trigger: el, start: "top 72%", end: "bottom 50%", scrub: true } });
-      gsap.fromTo(el.querySelectorAll(".sh"), { scale: 0, rotate: -90 }, { scale: 1, rotate: 0, stagger: 0.15, ease: "back.out(2)", scrollTrigger: { trigger: el, start: "top 70%", end: "bottom 55%", scrub: true } });
+      gsap.fromTo(el.querySelectorAll(".sw"), { opacity: 0.3 }, { opacity: 1, duration: 0.5, stagger: 0.045, ease: "power1.out", scrollTrigger: { trigger: el, start: "top 82%" } });
+      gsap.fromTo(el.querySelectorAll(".sh"), { scale: 0, rotate: -90 }, { scale: 1, rotate: 0, duration: 0.7, delay: 0.4, stagger: 0.3, ease: "back.out(2)", scrollTrigger: { trigger: el, start: "top 82%" } });
     }, el);
     return () => ctx.revert();
   }, []);

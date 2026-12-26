@@ -10,7 +10,7 @@ const DOT = ["#fec951", "#3fbfae", "#f58342", "#ef4a40", "#33a6a2"];
 const LOW = 72; // how far every second step drops
 const HEX = 84;
 
-/** Steps strung along one wave that draws itself on scroll; each step lights as the wave reaches it. A straight run down the left on small screens. */
+/** Steps strung along one wave. All the text is on screen from the start; the wave draws itself once, and each number turns as it passes. A straight run down the left on small screens. */
 export function PathSteps({ steps }: { steps: { title: string; text: string }[] }) {
   const ref = useRef<HTMLOListElement>(null);
   const n = steps.length;
@@ -21,11 +21,10 @@ export function PathSteps({ steps }: { steps: { title: string; text: string }[] 
     mm.add({ wide: "(min-width: 1024px)", still: "(prefers-reduced-motion: reduce)" }, (c) => {
       if (c.conditions!.still) return;
       const wide = c.conditions!.wide;
-      const tl = gsap.timeline({ defaults: { ease: "none" }, scrollTrigger: { trigger: el, start: wide ? "top 78%" : "top 70%", end: wide ? "top 22%" : "bottom 60%", scrub: 0.6 } });
+      const tl = gsap.timeline({ defaults: { ease: "none" }, scrollTrigger: { trigger: el, start: "top 92%" } }).timeScale(2.2);
       tl.fromTo("[data-trail]", { clipPath: wide ? "inset(-20px 100% -20px 0)" : "inset(0 -20px 100% -20px)" }, { clipPath: wide ? "inset(-20px 0% -20px 0)" : "inset(0 -20px 0% -20px)", duration: n }, 0);
       el.querySelectorAll("li").forEach((li, i) => {
-        tl.from(li.querySelector("[data-hex]"), { scale: 0.3, rotate: -120, opacity: 0.25, duration: 0.5, ease: "back.out(1.8)" }, i + 0.25);
-        tl.from(li.querySelector("[data-card]"), { y: 50, opacity: 0, duration: 0.6, ease: "power2.out" }, i + 0.35);
+        tl.from(li.querySelector("[data-hex]"), { scale: 0.75, rotate: -60, duration: 0.6, ease: "back.out(1.8)" }, i + 0.25);
       });
     });
     return () => mm.revert();
@@ -41,7 +40,7 @@ export function PathSteps({ steps }: { steps: { title: string; text: string }[] 
   }
 
   return (
-    <ol ref={ref} className="relative mt-14 grid gap-10 lg:grid-cols-[repeat(var(--n),minmax(0,1fr))] lg:gap-0" style={{ ["--n" as string]: n }}>
+    <ol ref={ref} className="relative mt-10 grid gap-10 lg:grid-cols-[repeat(var(--n),minmax(0,1fr))] lg:gap-0" style={{ ["--n" as string]: n }}>
       <svg viewBox={`0 0 1000 ${HEX + LOW}`} preserveAspectRatio="none" className="pointer-events-none absolute inset-x-0 top-0 hidden w-full overflow-visible lg:block" style={{ height: HEX + LOW }} fill="none" aria-hidden>
         <path d={d} stroke="var(--color-white)" strokeOpacity={0.12} strokeWidth={2} strokeDasharray="5 8" vectorEffect="non-scaling-stroke" />
         <g data-trail>

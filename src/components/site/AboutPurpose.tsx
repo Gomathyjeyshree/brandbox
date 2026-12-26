@@ -9,7 +9,7 @@ import { LogoMark } from "@/components/ui/Logo";
 
 gsap.registerPlugin(ScrollTrigger);
 
-/** Mission and vision as two halves that slide in from either side and lock together around the logo. */
+/** Mission and vision as two halves that slide in from either side once and lock together around the logo. */
 export function AboutPurpose({ mission, vision }: { mission: string; vision: string }) {
   const ref = useRef<HTMLElement>(null);
 
@@ -18,9 +18,9 @@ export function AboutPurpose({ mission, vision }: { mission: string; vision: str
     const mm = gsap.matchMedia(el);
     mm.add("(prefers-reduced-motion: no-preference)", () => {
       const row = el.querySelector("[data-row]");
-      const tl = gsap.timeline({ scrollTrigger: { trigger: row, start: "top 90%", end: "top 38%", scrub: 0.6 } });
-      tl.from("[data-half=l]", { xPercent: -34, opacity: 0, ease: "power2.out", duration: 1 }, 0)
-        .from("[data-half=r]", { xPercent: 34, opacity: 0, ease: "power2.out", duration: 1 }, 0)
+      const tl = gsap.timeline({ scrollTrigger: { trigger: row, start: "top 92%" } });
+      tl.from("[data-half=l]", { xPercent: -12, opacity: 0.4, ease: "power2.out", duration: 1 }, 0)
+        .from("[data-half=r]", { xPercent: 12, opacity: 0.4, ease: "power2.out", duration: 1 }, 0)
         .from("[data-lock]", { scale: 0, rotate: -180, ease: "back.out(1.6)", duration: 0.6 }, 0.6);
       gsap.fromTo("[data-half] img", { yPercent: -8, scale: 1.2 }, { yPercent: 8, scale: 1.2, ease: "none", scrollTrigger: { trigger: row, start: "top bottom", end: "bottom top", scrub: true } });
     });

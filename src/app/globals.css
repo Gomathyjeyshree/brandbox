@@ -393,7 +393,7 @@ html[data-theme="light"] .site .tone-wash {
   background-image: var(--honeycomb);
 }
 
-/* Home, About, Work and Events: one background behind every section, so there are no colour seams (see PageFlow.tsx) */
+/* Home, About and Portfolio: one background behind every section, so there are no colour seams (see PageFlow.tsx) */
 .flow {
   background: linear-gradient(180deg, rgb(var(--g-051a18)) 0%, rgb(var(--g-031110)) 16%, rgb(var(--g-06211e)) 34%, rgb(var(--g-031110)) 52%, rgb(var(--g-06211e)) 70%, rgb(var(--g-041514)) 86%, rgb(var(--g-062a26)) 100%);
 }
@@ -440,7 +440,7 @@ html[data-theme="light"] .site .pattern-hex {
 @media (prefers-reduced-motion: reduce) { .wa-ping { animation: none; opacity: 0 } }
 
 
-/* "Start a project" popup */
+/* Enquiry popup */
 .project-dialog { scrollbar-width: none; } /* the page's own scrollbar is still beside it */
 .project-dialog[open] { animation: project-in .45s cubic-bezier(.16, 1, .3, 1); }
 @keyframes project-in { from { opacity: 0; transform: translateY(28px); } }

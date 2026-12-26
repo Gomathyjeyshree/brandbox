@@ -2,7 +2,7 @@
 
 import type { SiteSettings, SocialLink } from "@/generated/prisma/client";
 import { saveSettings } from "@/lib/actions/content";
-import { useAdminForm, FormMessage, Panel, SubmitButton, TextArea, TextInput } from "@/components/admin/fields";
+import { Checkbox, useAdminForm, FormMessage, Panel, SubmitButton, TextArea, TextInput } from "@/components/admin/fields";
 import { ListEditor } from "@/components/admin/ListEditor";
 
 export function SettingsForm({ s }: { s: (SiteSettings & { socialLinks: SocialLink[] }) | null }) {
@@ -16,7 +16,8 @@ export function SettingsForm({ s }: { s: (SiteSettings & { socialLinks: SocialLi
           <TextInput label="Tagline" name="tagline" defaultValue={s?.tagline} state={state} required />
         </div>
         <TextArea label="Footer text" name="footerText" defaultValue={s?.footerText} state={state} rows={2} required />
-        <TextInput label="Business hours" name="hours" defaultValue={s?.hours} state={state} hint="e.g. Monday–Saturday, 9 AM–6 PM" />
+        <TextInput label="Business hours" name="hours" defaultValue={s?.hours} state={state} hint="e.g. Monday–Saturday, 10 AM–6 PM" />
+        <Checkbox label="Show Portfolio in the menu" name="showPortfolio" defaultChecked={s?.showPortfolio ?? false} hint="Adds the Portfolio link to the header and footer. While it is off, the page is still reachable from the project photos on the home page." />
       </Panel>
       <Panel title="Contact details">
         <div className="grid gap-4 md:grid-cols-2">
@@ -25,9 +26,11 @@ export function SettingsForm({ s }: { s: (SiteSettings & { socialLinks: SocialLi
           <TextInput label="Phone" name="phone" type="tel" defaultValue={s?.phone} state={state} required />
           <TextInput label="WhatsApp number" name="whatsapp" type="tel" defaultValue={s?.whatsapp} state={state} hint="Include the country code, e.g. +91 99940 82714" required />
         </div>
-        <TextArea label="Address" name="address" defaultValue={s?.address} state={state} rows={2} required />
-        <TextInput label="Google Maps link" name="mapsUrl" type="url" defaultValue={s?.mapsUrl ?? ""} state={state} hint="Opens when visitors click the address." />
-        <TextInput label="Google Maps embed link" name="mapsEmbedUrl" defaultValue={s?.mapsEmbedUrl ?? ""} state={state} hint="Optional. In Google Maps: Share → Embed a map → copy the src link. Without it, the map is found from the address." />
+        <TextArea label="Head office address" name="address" defaultValue={s?.address} state={state} rows={2} required />
+        <TextInput label="Head office Google Maps link" name="mapsUrl" type="url" defaultValue={s?.mapsUrl ?? ""} state={state} hint="Opens when visitors click the address." />
+        <TextInput label="Google Maps embed link" name="mapsEmbedUrl" defaultValue={s?.mapsEmbedUrl ?? ""} state={state} hint="Optional. In Google Maps: Share → Embed a map → copy the src link. Without it, the map is found from the head office address." />
+        <TextArea label="Branch office address" name="branchAddress" defaultValue={s?.branchAddress ?? ""} state={state} rows={2} hint="Optional. Leave empty to show one office only." />
+        <TextInput label="Branch office Google Maps link" name="branchMapsUrl" type="url" defaultValue={s?.branchMapsUrl ?? ""} state={state} />
       </Panel>
       <Panel title="Social links" description="Shown in the footer. Use full https:// links.">
         <ListEditor

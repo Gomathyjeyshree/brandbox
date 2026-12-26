@@ -4,7 +4,7 @@ import { Logo } from "@/components/ui/Logo";
 import { useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { BriefcaseBusiness, Building2, ExternalLink, FileText, Home, Inbox, LayoutDashboard, LogOut, Menu, Phone, Search, Settings, Sparkles, Users, X, CalendarDays } from "lucide-react";
+import { BriefcaseBusiness, Building2, ExternalLink, FileText, Home, Inbox, LayoutDashboard, LogOut, Menu, Phone, Search, Settings, Sparkles, Users, X } from "lucide-react";
 import { logout } from "@/lib/actions/auth";
 import { cn } from "@/lib/utils";
 
@@ -15,7 +15,6 @@ const links = [
   { href: "/admin/services", label: "Services", icon: Sparkles },
   { href: "/admin/projects", label: "Projects", icon: BriefcaseBusiness },
   { href: "/admin/clients", label: "Clients", icon: Building2 },
-  { href: "/admin/events", label: "Events calendar", icon: CalendarDays },
   { href: "/admin/contact", label: "Contact & social", icon: Phone },
   { href: "/admin/seo", label: "SEO", icon: Search },
   { href: "/admin/enquiries", label: "Enquiries", icon: Inbox, badge: true },
