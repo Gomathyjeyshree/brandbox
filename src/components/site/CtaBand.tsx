@@ -13,7 +13,7 @@ export function CtaBand({ eyebrow, heading, text, button, phone, whatsapp }: { e
       <div className="wrap">
         <div className="keep-dark relative overflow-hidden rounded-[32px] bg-navy px-7 py-12 text-white md:px-14 md:py-16">
           <div data-ports className="logo-bar absolute inset-x-0 top-0 h-1.5" aria-hidden />
-          <Image src="/showcase/crew-camera.jpg" alt="" fill sizes="(min-width:1240px) 1160px, 100vw" className="object-cover opacity-60" />
+          <Image src="/showcase/crew-camera.jpg" alt="" fill sizes="(min-width:1600px) 1456px, 92vw" className="object-cover opacity-60" />
           <div className="absolute inset-0 bg-[linear-gradient(90deg,rgb(var(--g-041b1a))_25%,rgb(var(--g-041b1a)/.55))]" aria-hidden />
           <LogoMark className="absolute -right-16 -top-16 size-72 opacity-[0.12] [animation:spin-slow_80s_linear_infinite]" />
           <div className="relative grid items-end gap-8 lg:grid-cols-[1fr_auto]">

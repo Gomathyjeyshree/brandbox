@@ -20,7 +20,7 @@ export type StoryService = { id: string; slug: string; title: string; descriptio
 const TONE = ["#fec951", "#3fbfae", "#f58342", "#ef4a40", "#33a6a2", "#5b9bd5"];
 
 /** Text column padding that lines up with the site's `wrap` while the photos run off the edge of the screen. */
-const EDGE = "max(clamp(18px,4vw,40px),calc((100cqw - 1240px)/2 + 40px))";
+const EDGE = "calc(max(0px,(100cqw - 1600px)/2) + var(--wrap-pad))";
 
 function Accent({ text }: { text: string }) {
   const [plain, accent = ""] = text.split("*");

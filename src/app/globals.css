@@ -44,6 +44,7 @@
 }
 
 :root {
+  --wrap-pad: clamp(18px, 6vw, 104px); /* side margin of every page; PageFlow.tsx works out its line from the same numbers */
   color-scheme: light;
 }
 
@@ -91,9 +92,9 @@ p {
 
 @utility wrap {
   width: 100%;
-  max-width: 1240px;
+  max-width: 1600px;
   margin-inline: auto;
-  padding-inline: clamp(18px, 4vw, 40px);
+  padding-inline: var(--wrap-pad);
 }
 
 @utility hex {
@@ -276,6 +277,13 @@ html[data-theme="light"] .site .tone-wash {
   animation: theme-open 0.8s cubic-bezier(0.65, 0, 0.35, 1);
 }
 /* The six logo colours as a thin bar (section dividers, card tops). */
+/* Light theme: a soft light glow behind the banner words, so the film can stay clear around them. */
+@utility film-glow {
+  [data-theme="light"] & {
+    filter: drop-shadow(0 0 10px rgb(var(--sc) / 0.85)) drop-shadow(0 0 26px rgb(var(--sc) / 0.7));
+  }
+}
+
 @utility logo-bar {
   background: linear-gradient(90deg, #fec951 0 16.66%, #3fbfae 0 33.33%, #33a6a2 0 50%, #245d8b 0 66.66%, #ef4a40 0 83.33%, #f58342 0);
 }

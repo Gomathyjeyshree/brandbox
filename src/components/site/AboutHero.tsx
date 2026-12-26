@@ -80,12 +80,12 @@ export function AboutHero({ heading, intro, stats }: Props) {
       <div className="pattern-hex pointer-events-none absolute inset-0 -z-10 opacity-60 [mask-image:linear-gradient(90deg,#000,transparent_60%)]" aria-hidden />
 
       <div className="wrap relative z-10 pt-28 md:pt-36 lg:flex lg:min-h-[max(600px,86svh)] lg:items-center lg:pb-16 lg:pt-28">
-        <div data-copy className="lg:w-[47%]">
+        <div data-copy className="lg:w-[50%]">
           <Crumb label="About" />
           <p className="eyebrow mt-6">About Brandbox</p>
-          <BigTitle text={heading} className="mt-4 lg:text-[clamp(36px,4.1vw,64px)]" />
+          <BigTitle text={heading} className="mt-4 text-[clamp(26px,9.1vw,70px)] lg:text-[clamp(36px,4.1vw,66px)]" />
           <Rise delay={0.7}>
-            <p className="mt-5 max-w-[40ch] lg:max-w-[min(40ch,31vw)] border-l-[3px] border-coral pl-5 text-[clamp(18px,1.45vw,21px)] font-medium leading-relaxed text-white/90">{intro}</p>
+            <p className="mt-5 max-w-[40ch] lg:max-w-[min(44ch,38vw)] border-l-[3px] border-coral pl-5 text-[clamp(18px,1.45vw,21px)] font-medium leading-relaxed text-white/90">{intro}</p>
           </Rise>
           <Rise delay={0.85} className="mt-7 flex flex-wrap gap-3">
             <Magnetic><ButtonLink href="/contact">Work with us</ButtonLink></Magnetic>
@@ -95,8 +95,8 @@ export function AboutHero({ heading, intro, stats }: Props) {
       </div>
 
       {/* The wall. --c is the width of one cell; everything else follows from it. */}
-      <div className="relative mt-10 h-[calc(var(--c)*4.75)] [--c:clamp(76px,18.5vw,140px)] [perspective:1300px] lg:absolute lg:inset-y-0 lg:right-0 lg:mt-0 lg:h-auto lg:w-[50%] lg:[--c:clamp(100px,10vw,168px)]">
-        <div data-wall className="absolute left-[calc(50%-var(--c)*2.62)] top-0 h-[calc(var(--c)*4.75)] w-[calc(var(--c)*5.2)] [transform-style:preserve-3d] lg:left-auto lg:right-[max(24px,calc((100vw-1240px)/2+24px))] lg:top-1/2 lg:mt-[calc(var(--c)*-2.36)]">
+      <div className="relative mt-10 h-[calc(var(--c)*4.75)] [--c:clamp(76px,18.5vw,140px)] [perspective:1300px] lg:absolute lg:inset-y-0 lg:right-0 lg:mt-0 lg:h-auto lg:w-[50%] lg:[--c:clamp(88px,min(8.8vw,calc((max(600px,86svh)-116px)/4.75)),146px)]">
+        <div data-wall className="absolute left-[calc(50%-var(--c)*2.62)] top-0 h-[calc(var(--c)*4.75)] w-[calc(var(--c)*5.2)] [transform-style:preserve-3d] lg:left-auto lg:right-[calc(max(0px,(100vw-1600px)/2)+var(--wrap-pad))] lg:top-[calc(50%+34px)] lg:mt-[calc(var(--c)*-2.36)]">
           <div className="absolute left-[calc(var(--c)*2.6)] top-[calc(var(--c)*2.36)] size-[calc(var(--c)*3)] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[radial-gradient(closest-side,rgb(var(--g-a6ec3b)/.4),transparent)]" aria-hidden />
           {CELLS.map((c, i) => {
             const stat = c.stat === undefined ? undefined : stats[c.stat];

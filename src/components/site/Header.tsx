@@ -78,13 +78,13 @@ function HeaderBar({ phone, showPortfolio, pathname }: HeaderProps & { pathname:
           overHero ? "bg-transparent" : scrolled || open ? "bg-paper/90 shadow-[0_1px_0_var(--color-line)] backdrop-blur-xl" : "bg-paper/60 backdrop-blur-md",
         )}
       >
-        <div className="wrap flex h-20 items-center justify-between gap-4">
-          <Link href="/" className={cn("relative z-10 shrink-0 rounded-full transition-[background-color,padding,box-shadow] duration-500", overHero && "py-2")} aria-label="BrandBox home">
-            <Logo light className={cn("w-auto transition-[height] duration-500", overHero ? "h-8 md:h-9" : "h-10 md:h-11")} />
+        <div className="wrap flex h-20 items-center justify-between gap-4 lg:grid lg:grid-cols-[1fr_auto_1fr]">
+          <Link href="/" className="relative z-10 flex shrink-0 items-center justify-self-start rounded-xl" aria-label="BrandBox home">
+            <Logo className="h-9 md:h-12 lg:h-10 xl:h-12" />
           </Link>
 
           <nav aria-label="Main" className="hidden lg:block">
-            <ul className="flex items-center gap-0.5 rounded-full bg-card p-1.5 shadow-soft ring-1 ring-line">
+            <ul className="flex items-center gap-0.5 rounded-full bg-card p-1 shadow-soft ring-1 ring-line">
               {nav.map((n) => (
                 <li key={n.href}>
                   <Link
@@ -102,10 +102,10 @@ function HeaderBar({ phone, showPortfolio, pathname }: HeaderProps & { pathname:
             </ul>
           </nav>
 
-          <div className="flex items-center gap-2.5 sm:gap-3">
+          <div className="flex items-center gap-2.5 justify-self-end sm:gap-3">
             <ThemeToggle />
             <Magnetic className="hidden sm:inline-flex">
-              <Link href="/contact" data-enquire className={btnClass("coral", cn("min-h-11 whitespace-nowrap px-5 text-[16px] lg:px-4 lg:text-[15px] xl:px-5 xl:text-[16px]", overHero && "shadow-soft"))}>
+              <Link href="/contact" data-enquire className={btnClass("coral", cn("min-h-12 whitespace-nowrap px-5 text-[16px] lg:px-4 lg:text-[15px] xl:px-5 xl:text-[16px]", overHero && "shadow-soft"))}>
                 {CTA_TEXT}
               </Link>
             </Magnetic>

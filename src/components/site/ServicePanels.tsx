@@ -47,7 +47,7 @@ export function ServicePanels({ services, intro }: { services: Service[]; intro:
 
       <div className="wrap pb-12 pt-16 text-center md:pb-14 md:pt-24">
         <Reveal>
-          <Logo light className="mx-auto h-12 w-auto md:h-14" />
+          <Logo className="h-12 md:h-14" />
           <div className="mt-6 flex items-center justify-center gap-6">
             <span className="hidden h-px w-24 bg-white/50 md:block lg:w-40" aria-hidden />
             <h2 id="our-services" className="text-[clamp(42px,5.4vw,78px)] font-extrabold leading-none">Our <span className="text-coral">Services</span></h2>

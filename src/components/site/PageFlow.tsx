@@ -36,7 +36,9 @@ function buildThread(root: HTMLElement, variant: Variant, colors: string[]): Thr
   const tops = [...root.children].filter((c): c is HTMLElement => c instanceof HTMLElement && !c.hasAttribute("data-layer")).map((c) => c.offsetTop);
   const mid = w / 2;
   const g = w < 768 ? 56 : 88;
-  const edge = w > 1240 ? 16 + (w - 1240) / 4 : w < 768 || variant === "line" ? 9 : 20;
+  // Side margin beside the content (.wrap and --wrap-pad in globals.css); the line runs inside it
+  const gutter = Math.min(104, w * 0.06) + Math.max(0, (w - 1600) / 2);
+  const edge = w > 1240 ? gutter * 0.42 : w < 768 || variant === "line" ? 9 : 20;
   const side = (i: number) => (i % 2 ? edge : w - edge);
   const nodes: Point[] = [];
   /** S-bend from one x to another, level in the middle */

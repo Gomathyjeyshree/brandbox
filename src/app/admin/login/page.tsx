@@ -19,7 +19,7 @@ export default function LoginPage() {
       </div>
       <div className="grid place-items-center px-6 py-16">
         <div className="w-full max-w-sm">
-          <Logo className="h-11 w-auto" />
+          <Logo className="h-11" />
           <h1 className="mt-10 text-3xl font-extrabold">Sign in</h1>
           <p className="mt-2 text-sm text-mute">Admin access only.</p>
           <Suspense>

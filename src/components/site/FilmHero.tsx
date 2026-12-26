@@ -125,13 +125,13 @@ export function FilmHero({ eyebrow, heading, description, tags, services, primar
         <video ref={video} muted loop playsInline preload="auto" aria-hidden tabIndex={-1} className="absolute inset-0 -z-10 size-full object-cover opacity-0 transition-opacity duration-700" />
 
         {/* Scrims: enough for the words, clear over the film */}
-        <div className="pointer-events-none absolute inset-0 -z-10 bg-[linear-gradient(0deg,rgb(2_13_13/.72)_0%,transparent_30%),linear-gradient(180deg,rgb(2_13_13/.45)_0%,transparent_16%)]" aria-hidden />
-        <div className="pointer-events-none absolute inset-0 -z-10 bg-[linear-gradient(90deg,rgb(var(--sc)/.9)_0%,rgb(var(--sc)/.62)_30%,transparent_58%)] light:bg-[linear-gradient(90deg,rgb(var(--sc)/.96)_6%,rgb(var(--sc)/.82)_30%,transparent_60%)] max-md:bg-[linear-gradient(0deg,rgb(var(--sc)/.95)_38%,rgb(var(--sc)/.5)_58%,transparent_74%)] max-md:light:bg-[linear-gradient(0deg,rgb(var(--sc)/.97)_44%,rgb(var(--sc)/.6)_60%,transparent_74%)]" aria-hidden />
+        <div className="pointer-events-none absolute inset-0 -z-10 bg-[linear-gradient(0deg,rgb(2_13_13/.72)_0%,transparent_30%),linear-gradient(180deg,rgb(2_13_13/.74)_0%,rgb(2_13_13/.5)_9%,transparent_20%)] light:bg-[linear-gradient(0deg,rgb(2_13_13/.6)_0%,transparent_30%)] max-md:light:bg-[linear-gradient(180deg,rgb(var(--sc)/.7)_0%,rgb(var(--sc)/.5)_9%,transparent_18%)]" aria-hidden />
+        <div className="pointer-events-none absolute inset-0 -z-10 bg-[linear-gradient(90deg,rgb(var(--sc)/.9)_0%,rgb(var(--sc)/.62)_30%,transparent_58%)] light:bg-[linear-gradient(90deg,rgb(var(--sc)/.72)_0%,rgb(var(--sc)/.6)_32%,transparent_60%)] max-md:bg-[linear-gradient(0deg,rgb(var(--sc)/.95)_38%,rgb(var(--sc)/.5)_58%,transparent_74%)] max-md:light:bg-[linear-gradient(0deg,rgb(var(--sc)/.84)_40%,rgb(var(--sc)/.45)_60%,transparent_74%)]" aria-hidden />
 
         {/* ── Headline ── */}
         <div className="wrap flex w-full flex-1 flex-col justify-end pb-6 pt-24 md:justify-center md:pb-0">
-          {eyebrow && <p className="eyebrow animate-[rise_.9s_.1s_cubic-bezier(.16,1,.3,1)_both]">{eyebrow}</p>}
-          <h1 className="mt-4 font-display text-[clamp(33px,4.7vw,78px)] font-bold leading-[1.08] tracking-[-0.02em]">
+          {eyebrow && <p className="film-glow eyebrow animate-[rise_.9s_.1s_cubic-bezier(.16,1,.3,1)_both]">{eyebrow}</p>}
+          <h1 className="film-glow mt-4 font-display text-[clamp(33px,4.7vw,78px)] font-bold leading-[1.08] tracking-[-0.02em]">
             {[l1, l2].map((line, li) => (
               <span key={li} className="block whitespace-nowrap">
                 {line.split(" ").map((w, wi) => (
@@ -142,7 +142,7 @@ export function FilmHero({ eyebrow, heading, description, tags, services, primar
               </span>
             ))}
           </h1>
-          <p className="mt-4 max-w-[40ch] animate-[rise_.9s_.6s_cubic-bezier(.16,1,.3,1)_both] text-[17px] leading-relaxed text-white/90 md:mt-6 md:text-lg">{description}</p>
+          <p className="film-glow mt-4 max-w-[40ch] animate-[rise_.9s_.6s_cubic-bezier(.16,1,.3,1)_both] text-[17px] leading-relaxed text-white/90 light:font-medium light:text-white md:mt-6 md:text-lg">{description}</p>
           <div className="mt-6 flex animate-[rise_.9s_.72s_cubic-bezier(.16,1,.3,1)_both] flex-wrap gap-3 md:mt-7">
             <Magnetic><ButtonLink href={primary.href}>{primary.text}</ButtonLink></Magnetic>
             <Magnetic><ButtonLink href={secondary.href} variant="ghost">{secondary.text}</ButtonLink></Magnetic>
@@ -166,7 +166,7 @@ export function FilmHero({ eyebrow, heading, description, tags, services, primar
                       <span className="max-lg:hidden">{c.line}</span>
                     </p>
                     <Link href={c.href} className="inline-flex shrink-0 items-center gap-1.5 text-[14.5px] font-bold hover:underline" style={{ color: c.tone }}>
-                      <span className="max-sm:hidden">See this service</span><span className="sm:hidden">View</span><span className="sr-only">: {c.name}</span> <ArrowRight className="size-4" aria-hidden />
+                      <span className="max-sm:hidden">See this service</span><span className="sr-only">: {c.name}</span> <ArrowRight className="size-4" aria-hidden />
                     </Link>
                   </div>
                 ))}

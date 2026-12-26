@@ -29,7 +29,7 @@ export function AdminNav({ name, email, role, newEnquiries }: { name: string; em
   return (
     <>
       <div className="sticky top-0 z-30 flex items-center justify-between border-b border-line bg-white px-4 py-3 lg:hidden">
-        <Logo className="h-8 w-auto" />
+        <Logo className="h-8" />
         <button type="button" onClick={() => setOpen(true)} aria-label="Open menu" className="rounded-lg p-2 hover:bg-paper">
           <Menu className="size-5" />
         </button>
@@ -43,7 +43,7 @@ export function AdminNav({ name, email, role, newEnquiries }: { name: string; em
       >
         <div className="flex items-center justify-between px-5 py-6">
           <Link href="/admin" onClick={() => setOpen(false)}>
-            <Logo light title="BrandBox admin" className="h-9 w-auto" />
+            <Logo title="BrandBox admin" className="h-9" />
           </Link>
           <button type="button" onClick={() => setOpen(false)} aria-label="Close menu" className="rounded-lg p-1.5 hover:bg-white/10 lg:hidden">
             <X className="size-5" />
