@@ -1,57 +1,122 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
-import { gsap } from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { ArrowRight } from "lucide-react";
+import { useReducedMotion } from "motion/react";
+import { ArrowRight, Pause, Play } from "lucide-react";
 import { ProjectCard, type CardProject } from "./ProjectCard";
 
-gsap.registerPlugin(ScrollTrigger);
+const SPEED = 46; // pixels a second
 
-/** Featured projects pinned and scrolled sideways on desktop; a native swipe row on small screens. */
+/** Featured projects as a strip that moves by itself. It waits while hovered or focused, and can be dragged or swiped. */
 export function HorizontalWork({ projects, heading }: { projects: CardProject[]; heading: string }) {
-  const section = useRef<HTMLElement>(null);
-  const track = useRef<HTMLDivElement>(null);
+  const box = useRef<HTMLDivElement>(null);
+  const track = useRef<HTMLUListElement>(null);
+  const reduce = useReducedMotion();
+  const [choice, setChoice] = useState<boolean | null>(null); // the visitor's own play / pause
+  const stopped = choice ?? !!reduce;
+  const off = useRef(false);
+  useEffect(() => { off.current = stopped; }, [stopped]);
+  // Enough copies to fill a wide screen while one set scrolls away
+  const copies = projects.length ? Math.max(2, Math.ceil(12 / projects.length) + 1) : 0;
 
   useEffect(() => {
-    const mm = gsap.matchMedia();
-    mm.add("(min-width: 1024px) and (prefers-reduced-motion: no-preference)", () => {
-      const t = track.current!;
-      const dist = () => Math.max(0, t.scrollWidth - window.innerWidth);
-      gsap.to(t, {
-        x: () => -dist(),
-        ease: "none",
-        scrollTrigger: { trigger: section.current, pin: true, start: "top top", end: () => "+=" + dist(), scrub: 1, invalidateOnRefresh: true },
-      });
-      gsap.from(t.children, { y: 80, opacity: 0, stagger: 0.08, duration: 1, ease: "power3.out", scrollTrigger: { trigger: section.current, start: "top 70%" } });
+    const el = box.current, t = track.current;
+    if (!el || !t) return;
+    let x = 0, last = 0, raf = 0, seen = false, hover = false, focus = false;
+    let drag: { id: number; from: number; x: number; moved: boolean } | null = null;
+    const set = () => t.scrollWidth / copies; // width of one set
+    const paint = () => { const w = set(); x = ((x % w) - w) % w; t.style.transform = `translate3d(${x}px,0,0)`; };
+    const tick = (now: number) => {
+      const dt = Math.min(50, now - last);
+      last = now;
+      if (!off.current && !hover && !focus && !drag) { x -= (SPEED * dt) / 1000; paint(); }
+      raf = seen ? requestAnimationFrame(tick) : 0;
+    };
+    const io = new IntersectionObserver(([e]) => {
+      seen = e.isIntersecting;
+      if (seen && !raf) { last = performance.now(); raf = requestAnimationFrame(tick); }
     });
-    return () => mm.revert();
-  }, [projects.length]);
+    io.observe(el);
+
+    const enter = (e: PointerEvent) => { if (e.pointerType === "mouse") hover = true; };
+    const leave = () => { hover = false; };
+    const down = (e: PointerEvent) => { if (e.button === 0) drag = { id: e.pointerId, from: e.clientX, x, moved: false }; };
+    const move = (e: PointerEvent) => {
+      if (!drag || e.pointerId !== drag.id) return;
+      const d = e.clientX - drag.from;
+      if (!drag.moved && Math.abs(d) < 7) return;
+      if (!drag.moved) { drag.moved = true; el.setPointerCapture(drag.id); }
+      x = drag.x + d;
+      paint();
+    };
+    const up = () => {
+      if (drag?.moved) el.addEventListener("click", (e) => { e.preventDefault(); e.stopPropagation(); }, { capture: true, once: true });
+      drag = null;
+    };
+    const noGhost = (e: DragEvent) => e.preventDefault();
+    const focusIn = (e: FocusEvent) => {
+      const card = (e.target as HTMLElement).closest("li");
+      if (!card || !(e.target as HTMLElement).matches(":focus-visible")) return;
+      focus = true;
+      el.scrollLeft = 0;
+      x = Math.min(0, innerWidth * 0.1 - card.offsetLeft);
+      t.style.transform = `translate3d(${x}px,0,0)`;
+    };
+    const focusOut = () => { focus = false; };
+    el.addEventListener("pointerenter", enter);
+    el.addEventListener("pointerleave", leave);
+    el.addEventListener("pointerdown", down);
+    el.addEventListener("pointermove", move);
+    el.addEventListener("pointerup", up);
+    el.addEventListener("pointercancel", up);
+    el.addEventListener("dragstart", noGhost);
+    el.addEventListener("focusin", focusIn);
+    el.addEventListener("focusout", focusOut);
+    return () => {
+      cancelAnimationFrame(raf);
+      io.disconnect();
+      el.removeEventListener("pointerenter", enter);
+      el.removeEventListener("pointerleave", leave);
+      el.removeEventListener("pointerdown", down);
+      el.removeEventListener("pointermove", move);
+      el.removeEventListener("pointerup", up);
+      el.removeEventListener("pointercancel", up);
+      el.removeEventListener("dragstart", noGhost);
+      el.removeEventListener("focusin", focusIn);
+      el.removeEventListener("focusout", focusOut);
+    };
+  }, [copies]);
 
   if (projects.length === 0) return null;
 
   return (
-    <section ref={section} className="tint-mint relative isolate overflow-hidden py-20 md:py-28 lg:flex lg:min-h-[100svh] lg:flex-col lg:justify-center lg:pb-6 lg:pt-24">
-      <div className="wrap mb-12 lg:mb-8 flex flex-wrap items-end justify-between gap-6">
+    <section className="section-y tint-mint relative isolate overflow-hidden" aria-label="Selected work">
+      <div className="wrap mb-10 flex flex-wrap items-end justify-between gap-6">
         <div>
           <p className="eyebrow">Selected work</p>
           <h2 className="mt-4 max-w-[16ch] text-[clamp(32px,4vw,58px)] font-extrabold leading-[1.1] text-heading">{heading}</h2>
         </div>
-        <Link href="/work" className="group inline-flex items-center gap-3 font-bold text-heading">
-          Explore our work
-          <span className="grid size-11 place-items-center rounded-full bg-coral text-on-accent transition-transform group-hover:translate-x-1"><ArrowRight className="size-5" aria-hidden /></span>
-        </Link>
-      </div>
-      <div className="overflow-x-auto [scrollbar-width:none] lg:overflow-visible" data-lenis-prevent-horizontal>
-        <div ref={track} className="flex w-max snap-x snap-mandatory gap-6 px-[max(clamp(18px,4vw,40px),calc((100vw-1240px)/2+40px))] pb-4 lg:snap-none">
-          {projects.map((p) => (
-            <ProjectCard key={p.slug} p={p} aspect="aspect-[4/5]" className={`w-[78vw] shrink-0 snap-start sm:w-[46vw] lg:w-[min(30vw,460px,calc((100svh-370px)*0.8))] lg:min-w-[260px]`} sizes="(max-width: 640px) 78vw, (max-width: 1024px) 46vw, 30vw" />
-          ))}
-          <Link href="/work" className="grid aspect-[4/5] w-[60vw] shrink-0 snap-start place-items-center rounded-[22px] border-2 border-dashed border-white/25 text-2xl font-extrabold text-heading transition-colors hover:border-coral hover:bg-coral hover:text-on-accent sm:w-[30vw] lg:w-[min(30vw,460px,calc((100svh-370px)*0.8))] lg:min-w-[260px]">
-            All projects →
+        <div className="flex items-center gap-5">
+          <button type="button" onClick={() => setChoice(!stopped)} aria-label={stopped ? "Play the moving photos" : "Pause the moving photos"} className="grid size-11 place-items-center rounded-full text-heading ring-2 ring-coral/70 transition-colors hover:bg-coral hover:text-on-accent">
+            {stopped ? <Play className="ml-0.5 size-4 fill-current" aria-hidden /> : <Pause className="size-4 fill-current" aria-hidden />}
+          </button>
+          <Link href="/work" className="group inline-flex items-center gap-3 font-bold text-heading">
+            Explore our work
+            <span className="grid size-11 place-items-center rounded-full bg-coral text-on-accent transition-transform group-hover:translate-x-1"><ArrowRight className="size-5" aria-hidden /></span>
           </Link>
         </div>
+      </div>
+      <div ref={box} className="cursor-grab touch-pan-y select-none overflow-hidden active:cursor-grabbing">
+        <ul ref={track} className="flex w-max will-change-transform">
+          {Array.from({ length: copies }, (_, c) =>
+            projects.map((p) => (
+              <li key={`${c}-${p.slug}`} aria-hidden={c > 0 || undefined} className="w-[70vw] shrink-0 pr-5 sm:w-[42vw] lg:w-[min(27vw,400px)]">
+                <ProjectCard p={p} tabIndex={c > 0 ? -1 : undefined} sizes="(max-width: 640px) 70vw, (max-width: 1024px) 42vw, 400px" />
+              </li>
+            )),
+          )}
+        </ul>
       </div>
     </section>
   );

@@ -2,30 +2,46 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useEffect, useState } from "react";
+import { Suspense, useEffect, useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
 import { Phone } from "lucide-react";
 import { Magnetic } from "@/components/motion/Magnetic";
 import { Logo } from "@/components/ui/Logo";
 import { ThemeToggle } from "@/components/site/ThemeToggle";
-import { cn, telHref } from "@/lib/utils";
+import { CTA_TEXT, cn, telHref } from "@/lib/utils";
 import { btnClass } from "@/components/ui/Button";
 
 const NAV = [
   { href: "/", label: "Home" },
   { href: "/about", label: "About" },
   { href: "/services", label: "Services" },
-  { href: "/work", label: "Work" },
-  { href: "/events", label: "Events" },
-  { href: "/clients", label: "Clientele" },
+  { href: "/work", label: "Portfolio" },
   { href: "/contact", label: "Contact" },
 ];
 
 /** Routes whose first section is a full-colour banner. */
-const BANNER_PAGES = new Set(["/", "/about", "/services", "/work", "/events", "/clients", "/contact"]);
+const BANNER_PAGES = new Set(["/", "/about", "/services", "/work", "/contact"]);
 
-export function Header({ phone }: { phone: string }) {
-  const pathname = usePathname();
+type HeaderProps = { phone: string; showPortfolio: boolean };
+
+/**
+ * Pages rebuilt on request (/work/[slug] after an admin save) have no URL yet while their shell renders,
+ * so reading it must sit inside Suspense. The fallback is the same header with nothing highlighted.
+ */
+export function Header(props: HeaderProps) {
+  return (
+    <Suspense fallback={<HeaderBar {...props} pathname="" />}>
+      <HeaderWithPath {...props} />
+    </Suspense>
+  );
+}
+
+function HeaderWithPath(props: HeaderProps) {
+  return <HeaderBar {...props} pathname={usePathname()} />;
+}
+
+function HeaderBar({ phone, showPortfolio, pathname }: HeaderProps & { pathname: string }) {
+  const nav = NAV.filter((n) => showPortfolio || n.href !== "/work");
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
 
@@ -69,7 +85,7 @@ export function Header({ phone }: { phone: string }) {
 
           <nav aria-label="Main" className="hidden lg:block">
             <ul className="flex items-center gap-0.5 rounded-full bg-card p-1.5 shadow-soft ring-1 ring-line">
-              {NAV.map((n) => (
+              {nav.map((n) => (
                 <li key={n.href}>
                   <Link
                     href={n.href}
@@ -90,7 +106,7 @@ export function Header({ phone }: { phone: string }) {
             <ThemeToggle />
             <Magnetic className="hidden sm:inline-flex">
               <Link href="/contact" data-enquire className={btnClass("coral", cn("min-h-11 whitespace-nowrap px-5 text-[16px] lg:px-4 lg:text-[15px] xl:px-5 xl:text-[16px]", overHero && "shadow-soft"))}>
-                Start a project
+                {CTA_TEXT}
               </Link>
             </Magnetic>
             <button
@@ -123,7 +139,7 @@ export function Header({ phone }: { phone: string }) {
           >
             <nav aria-label="Mobile" className="flex-1 overflow-y-auto">
               <ul className="grid gap-1">
-                {NAV.map((n, i) => (
+                {nav.map((n, i) => (
                   <motion.li key={n.href} initial={{ opacity: 0, y: 30 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.25 + i * 0.06, duration: 0.5 }}>
                     <Link href={n.href} className={cn("block py-2 font-display text-4xl font-extrabold tracking-tight", active(n.href) ? "text-coral" : "text-heading")}>
                       {n.label}
@@ -132,9 +148,9 @@ export function Header({ phone }: { phone: string }) {
                 ))}
               </ul>
             </nav>
-            <Link href="/contact" data-enquire className={btnClass("coral", "mb-6 self-start sm:hidden")}>Start a project</Link>
+            <Link href="/contact" data-enquire className={btnClass("coral", "mb-6 self-start sm:hidden")}>{CTA_TEXT}</Link>
             <motion.a href={telHref(phone)} initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.7 }} className="inline-flex items-center gap-3 text-lg font-semibold text-heading">
-              <Phone className="size-5 text-teal" aria-hidden /> {phone}
+              <Phone className="size-5 text-teal" aria-hidden /> Call us: {phone}
             </motion.a>
           </motion.div>
         )}

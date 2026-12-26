@@ -18,12 +18,12 @@ function Logo({ c }: { c: C }) {
   );
 }
 
-/** Animated logo wall: staggered pop-in grid; tiles lift and lose their grey tint on hover. */
+/** Animated logo wall: staggered pop-in grid; tiles lift on hover. Centred, so any number of logos looks tidy. */
 export function ClientWall({ clients }: { clients: C[] }) {
   const reduce = useReducedMotion();
   return (
     <motion.ul
-      className="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-5"
+      className="flex flex-wrap justify-center gap-3 md:gap-4"
       initial={reduce ? false : "hidden"}
       whileInView="show"
       viewport={{ once: true, margin: "0px 0px -10% 0px" }}
@@ -33,9 +33,9 @@ export function ClientWall({ clients }: { clients: C[] }) {
         <motion.li
           key={c.id}
           variants={{ hidden: { opacity: 0, scale: 0.85, y: 30 }, show: { opacity: 1, scale: 1, y: 0, transition: { duration: 0.7, ease: [0.16, 1, 0.3, 1] } } }}
-          className="group grid aspect-[4/3] place-items-center rounded-[20px] bg-snow p-6 shadow-soft ring-1 ring-line transition-all duration-500 hover:-translate-y-2 hover:ring-coral"
+          className="group grid h-[104px] w-[calc(50%-6px)] place-items-center rounded-[20px] bg-snow px-6 sm:w-[200px] md:h-[116px] lg:w-[216px] shadow-soft ring-1 ring-line transition-all duration-500 hover:-translate-y-1 hover:ring-coral"
         >
-          <div className="w-full grayscale-[60%] transition-[filter] duration-500 group-hover:grayscale-0">
+          <div className="w-full">
             <Logo c={c} />
           </div>
           <span className="sr-only">{c.name}</span>

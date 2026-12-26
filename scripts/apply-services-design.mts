@@ -1,5 +1,5 @@
 /**
- * One-off: move an existing database to the four-service design (Event Planning, Branding, BTL Activation, Exhibitions).
+ * One-off: move an existing database to the services listed in prisma/content.ts.
  * Older services are hidden (unpublished), not deleted, so they can be switched back on in the admin.
  * Usage: npx tsx scripts/apply-services-design.mts   (then restart the site so its cache refreshes)
  */

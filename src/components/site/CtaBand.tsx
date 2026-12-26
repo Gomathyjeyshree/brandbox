@@ -24,7 +24,7 @@ export function CtaBand({ eyebrow, heading, text, button, phone, whatsapp }: { e
             </Reveal>
             <Reveal delay={0.15} className="flex flex-wrap gap-3 lg:justify-end">
               <Magnetic><ButtonLink href="/contact">{button}</ButtonLink></Magnetic>
-              <Magnetic><ButtonLink href={telHref(phone)} variant="ghost" arrow={false}><Phone className="size-4" aria-hidden /> {phone}</ButtonLink></Magnetic>
+              <Magnetic><ButtonLink href={telHref(phone)} variant="ghost" arrow={false}><Phone className="size-4" aria-hidden /> Call us: {phone}</ButtonLink></Magnetic>
               <Magnetic><ButtonLink href={waHref(whatsapp, "Hi Brandbox, I'd like to plan an event.")} variant="ghost">WhatsApp</ButtonLink></Magnetic>
             </Reveal>
           </div>

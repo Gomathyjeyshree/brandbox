@@ -1,8 +1,8 @@
 # BrandBox website and CMS
 
-The marketing website for BrandBox (events, branding, BTL activation and exhibition stalls, Chennai), with a built-in admin panel for managing every piece of public content.
+The marketing website for BrandBox (events, branding, brand activation and exhibition stalls, Chennai and Coimbatore), with a built-in admin panel for managing every piece of public content.
 
-- **Public site:** Home, About, Services, Our Work (filterable portfolio with project pages and a lightbox), Clientele and Contact (enquiry form, phone, WhatsApp, map).
+- **Public site:** Home, About, Services, Portfolio (filterable, with project pages and a lightbox) and Contact (enquiry form, phone, WhatsApp, map). Portfolio is left out of the menu until **Admin → Contact & social → Show Portfolio in the menu** is switched on; client logos are on the home page.
 - **Admin at `/admin`:** dashboard; Home, About and Contact editors; CRUD for services, projects (multi-upload gallery with drag-and-drop ordering) and clients; enquiry inbox with status history; account settings; user roles.
 
 Stack: Next.js 16 (App Router, Cache Components), React 19, TypeScript, Tailwind CSS 4, Motion, GSAP + ScrollTrigger, Lenis, PostgreSQL + Prisma 7, Cloudinary (optional), Zod.
@@ -58,12 +58,12 @@ All public text, images, statistics and links come from the database and are edi
 
 | Admin page | Controls |
 | --- | --- |
-| Home page | Hero heading, text, video/image and buttons; about intro; statistics; featured projects; "Why BrandBox" items; closing CTA |
+| Home page | Hero heading, text, video/image and buttons; about intro; statistics; event formats; featured projects; "Why BrandBox" items; closing CTA |
 | About page | Intro, body text, images, highlights, process steps |
-| Services | The four services (title, text, image, linked project category), order and visibility |
+| Services | The services (title, text, image, linked project category), order and visibility |
 | Projects | Title, slug, category, client, location, date, description, featured/published, gallery of images and videos |
 | Clients | Logos, names, websites, order and visibility |
-| Contact & social | Company name, contact person, phone, WhatsApp, email, address, Google Maps links, footer text, social links |
+| Contact & social | Company name, contact person, phone, WhatsApp, email, head and branch office addresses, Google Maps links, business hours, Portfolio menu switch, footer text, social links |
 | Enquiries | Contact-form submissions: search, status filter (New, Contacted, Completed), notes and history, delete |
 | SEO | Title, description, keywords and share image for every page, website address, indexing switch, Google/Bing verification (sitemap.xml and robots.txt are generated) |
 | Account / Users | Profile, password, and (Admins only) other admin accounts with Admin or Editor roles |

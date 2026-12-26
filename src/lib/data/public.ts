@@ -12,7 +12,6 @@ export const TAG = {
   services: "services",
   projects: "projects",
   clients: "clients",
-  events: "events",
   seo: "seo",
 } as const;
 
@@ -113,16 +112,6 @@ export async function getClients() {
   cacheLife("hours");
   cacheTag(TAG.clients);
   return db.client.findMany({ where: { published: true }, orderBy: [{ order: "asc" }, { createdAt: "asc" }] });
-}
-
-/** Published events from 120 days ago onwards, soonest first (recent past events are shown as completed). */
-export async function getEvents() {
-  "use cache";
-  cacheLife("hours");
-  cacheTag(TAG.events);
-  const from = new Date(Date.now() - 120 * 86_400_000);
-  from.setUTCHours(0, 0, 0, 0);
-  return db.event.findMany({ where: { published: true, startsAt: { gte: from } }, orderBy: { startsAt: "asc" }, take: 80 });
 }
 
 /** Copyright year for the footer, cached so pages can still be prerendered. */

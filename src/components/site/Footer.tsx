@@ -11,7 +11,6 @@ import {
   Phone,
   Smartphone,
   Store,
-  Van,
   Sparkles,
   type LucideIcon,
 } from "lucide-react";
@@ -22,14 +21,13 @@ import { BackToTop, FooterMark } from "@/components/site/FooterMark";
 
 const TONE = ["#fec951", "#3fbfae", "#f58342", "#ef4a40", "#33a6a2", "#5b9bd5"];
 
-const EXPLORE = [["/about", "About"], ["/services", "Services"], ["/work", "Work"], ["/events", "Events"], ["/clients", "Clientele"], ["/contact", "Contact"]];
+const EXPLORE = [["/about", "About"], ["/services", "Services"], ["/work", "Portfolio"], ["/contact", "Contact"]];
 
 /** An icon for each service; anything new falls back to a sparkle. */
 const SERVICE_ICON: Record<string, LucideIcon> = {
   "event-planning": CalendarDays,
-  "btl-activation": Megaphone,
+  "brand-activation": Megaphone,
   exhibitions: Store,
-  "vehicle-branding": Van,
   "digital-marketing": Smartphone,
   branding: Palette,
 };
@@ -37,6 +35,8 @@ const SERVICE_ICON: Record<string, LucideIcon> = {
 export async function Footer() {
   const [s, services, year] = await Promise.all([getSettings(), getServices(), currentYear()]);
   if (!s) return null;
+  const explore = EXPLORE.filter(([h]) => s.showPortfolio || h !== "/work");
+  const offices = [{ name: "Head office", address: s.address, map: s.mapsUrl }, ...(s.branchAddress ? [{ name: "Branch office", address: s.branchAddress, map: s.branchMapsUrl }] : [])];
   const reach = [
     { icon: Phone, label: "Call us", text: s.phone, href: telHref(s.phone) },
     { icon: MessageCircle, label: "WhatsApp", text: "Chat with the team", href: waHref(s.whatsapp), out: true },
@@ -70,7 +70,15 @@ export async function Footer() {
           <p className="mt-6 max-w-sm text-[18px] leading-relaxed">{s.footerText}</p>
           <ul className="mt-7 grid gap-4 text-[17px]">
             {s.hours && <li className="flex items-start gap-3"><Clock className="mt-1 size-5 shrink-0 text-coral" aria-hidden />{s.hours}</li>}
-            <li className="flex items-start gap-3"><MapPin className="mt-1 size-5 shrink-0 text-coral" aria-hidden /><address className="max-w-[32ch] not-italic">{s.address}</address></li>
+            {offices.map((o) => (
+              <li key={o.name} className="flex items-start gap-3">
+                <MapPin className="mt-1 size-5 shrink-0 text-coral" aria-hidden />
+                <address className="max-w-[34ch] not-italic">
+                  <span className="block font-bold text-white">{o.name}</span>
+                  {o.map ? <a href={o.map} target="_blank" rel="noopener noreferrer" className="hover:text-coral hover:underline">{o.address}</a> : o.address}
+                </address>
+              </li>
+            ))}
           </ul>
           {s.socialLinks.length > 0 && (
             <ul className="mt-7 flex flex-wrap gap-2">
@@ -88,7 +96,7 @@ export async function Footer() {
         <nav aria-label="Footer">
           <h2 className="text-[17px] font-bold text-coral">Explore</h2>
           <ul className="mt-4">
-            {EXPLORE.map(([h, l], i) => (
+            {explore.map(([h, l], i) => (
               <li key={h}>
                 <Link href={h} className="group flex min-h-[46px] items-center font-display text-[clamp(23px,1.9vw,28px)] font-extrabold leading-none text-white transition-colors hover:text-coral">
                   <span className="hex h-4 w-0 shrink-0 transition-all duration-500 group-hover:mr-3 group-hover:w-3.5 group-focus-visible:mr-3 group-focus-visible:w-3.5" style={{ background: TONE[i % TONE.length] }} aria-hidden />

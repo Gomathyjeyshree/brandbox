@@ -14,11 +14,12 @@ export const generateMetadata = () => pageMetadata("contact");
 export default async function ContactPage() {
   const [s, home] = await Promise.all([getSettings(), getHome()]);
   if (!s) return null;
+  const offices = [{ name: "Head office", address: s.address, map: s.mapsUrl }, ...(s.branchAddress ? [{ name: "Branch office", address: s.branchAddress, map: s.branchMapsUrl }] : [])];
   const steps = home ? asList<TitleText>(home.whyItems) : [];
 
   return (
     <>
-      <ContactHero phone={s.phone} whatsapp={s.whatsapp} email={s.email} hours={s.hours || null} address={s.address} mapsUrl={s.mapsUrl ?? null} />
+      <ContactHero phone={s.phone} whatsapp={s.whatsapp} email={s.email} hours={s.hours || null} offices={offices} />
 
       {/* The brief, beside the map */}
       <section id="brief" className="section-y tint-sun relative isolate scroll-mt-24 overflow-hidden">
@@ -33,18 +34,22 @@ export default async function ContactPage() {
               <div id="map" className="overflow-hidden rounded-[28px] bg-card shadow-soft ring-1 ring-line">
                 <div className="logo-bar h-1.5" aria-hidden />
                 <iframe title={`Map: ${s.address}`} src={mapsEmbed(s.address, s.mapsEmbedUrl)} className="h-[340px] w-full border-0" loading="lazy" referrerPolicy="no-referrer-when-downgrade" />
-                <div className="flex items-start gap-3 p-5">
-                  <span className="hex grid size-10 shrink-0 place-items-center bg-navy text-white"><MapPin className="size-4" aria-hidden /></span>
-                  <div className="min-w-0">
-                    <p className="text-[14px] font-extrabold uppercase tracking-[0.12em] text-mute">Office</p>
-                    <p className="mt-0.5 text-[17px] font-bold leading-snug text-heading">{s.address}</p>
-                    {s.mapsUrl && (
-                      <a href={s.mapsUrl} target="_blank" rel="noopener noreferrer" className="mt-2 inline-block text-[17px] font-bold text-coral underline decoration-2 underline-offset-4">
-                        Get directions
-                      </a>
-                    )}
-                  </div>
-                </div>
+                <ul className="divide-y divide-line">
+                  {offices.map((o) => (
+                    <li key={o.name} className="flex items-start gap-3 p-5">
+                      <span className="hex grid size-10 shrink-0 place-items-center bg-navy text-white"><MapPin className="size-4" aria-hidden /></span>
+                      <div className="min-w-0">
+                        <p className="text-[14px] font-extrabold uppercase tracking-[0.12em] text-mute">{o.name}</p>
+                        <p className="mt-0.5 text-[17px] font-bold leading-snug text-heading">{o.address}</p>
+                        {o.map && (
+                          <a href={o.map} target="_blank" rel="noopener noreferrer" className="mt-2 inline-block text-[17px] font-bold text-coral underline decoration-2 underline-offset-4">
+                            Get directions<span className="sr-only"> to the {o.name.toLowerCase()}</span>
+                          </a>
+                        )}
+                      </div>
+                    </li>
+                  ))}
+                </ul>
               </div>
             </Reveal>
           </div>

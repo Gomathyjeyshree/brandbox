@@ -12,10 +12,10 @@ export type CardProject = {
 };
 
 /** Project thumbnail with zoom, colour wash and a sliding caption on hover. */
-export function ProjectCard({ p, className, sizes = "(max-width: 768px) 90vw, 33vw", aspect = "aspect-[4/5]", dark }: { p: CardProject; className?: string; sizes?: string; aspect?: string; dark?: boolean }) {
+export function ProjectCard({ p, className, sizes = "(max-width: 768px) 90vw, 33vw", aspect = "aspect-[4/5]", dark, tabIndex }: { p: CardProject; tabIndex?: number; className?: string; sizes?: string; aspect?: string; dark?: boolean }) {
   const img = p.images[0];
   return (
-    <Link href={`/work/${p.slug}`} className={cn("group block", className)} data-cursor="View">
+    <Link href={`/work/${p.slug}`} tabIndex={tabIndex} className={cn("group block", className)} data-cursor="View">
       <div className={cn("keep-dark relative overflow-hidden rounded-[22px] bg-card-2 shadow-soft ring-1 ring-line", aspect)}>
         {img &&
           (isVideo(img.url) ? (

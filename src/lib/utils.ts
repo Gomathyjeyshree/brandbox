@@ -15,10 +15,13 @@ export function slugify(s: string) {
 export const CATEGORIES = [
   { value: "EVENTS", label: "Events", slug: "events" },
   { value: "EXHIBITIONS", label: "Exhibitions", slug: "exhibitions" },
-  { value: "BTL", label: "BTL Activation", slug: "btl" },
+  { value: "BTL", label: "Brand Activation", slug: "brand-activation" },
   { value: "BRANDING", label: "Branding", slug: "branding" },
 ] as const;
 export type CategoryValue = (typeof CATEGORIES)[number]["value"];
+
+/** The site's enquiry call: header button, mobile menu and popup title. */
+export const CTA_TEXT = "Let’s make it happen";
 
 /** One logo colour per portfolio category (filters, tiles, category cards). */
 export const CATEGORY_COLOR: Record<string, string> = { EVENTS: "#fec951", EXHIBITIONS: "#3fbfae", BTL: "#f76046", BRANDING: "#5b9bd5" };

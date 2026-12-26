@@ -4,6 +4,7 @@ import { clamp, lerp, seg, outq, back, hash, path, truss, mesh, box, merge, rod,
 import * as art from "./art.js";
 import { groundMaterial } from "./engine.js";
 import { person } from "./people.js";
+import { SECONDS } from "./timing.js";
 RectAreaLightUniformsLib.init();
 const V = (x, y, z) => new THREE.Vector3(x, y, z);
 export const std = (c, r = 0.5, m = 0, o = {}) => new THREE.MeshStandardMaterial({ color: c, roughness: r, metalness: m, ...o });
@@ -43,7 +44,7 @@ export async function stageWorld(E, maps) {
   [-4.3, 0.2, 4.3].forEach((z) => roof.add(mesh(tx, alu, { p: [7.95, 0, z] }))); [-7.7, 7.7].forEach((x) => roof.add(mesh(tz, alu, { p: [x, 0, -4.55] })));
   // canopy
   const can = mesh(new THREE.PlaneGeometry(16.6, 10, 24, 12).rotateX(-Math.PI / 2), std(0x0e1a1b, 0.8, 0, { side: THREE.DoubleSide }), { p: [0, 0.55, 0] }); { const p = can.geometry.attributes.position; for (let i = 0; i < p.count; i++) p.setY(i, 0.7 * (1 - Math.pow(p.getX(i) / 8.3, 2)) + 0.03 * Math.sin(p.getX(i) * 5)); can.geometry.computeVertexNormals(); } roof.add(can);
-  const banC = art.canvas(2048, 200, (g, w, h) => { g.fillStyle = "#0b1f22"; g.fillRect(0, 0, w, h); art.poly(g, art.LIME, [0, 0], [220, 0], [120, h], [0, h]); art.poly(g, "#0e8f88", [220, 0], [300, 0], [200, h], [120, h]); art.poly(g, art.LIME, [w, 0], [w - 120, 0], [w - 220, h], [w, h]); art.lock(g, w / 2, h / 2, 100, "#fff", "#19b8b2"); });
+  const banC = art.canvas(2048, 200, (g, w, h) => { g.fillStyle = "#0b1f22"; g.fillRect(0, 0, w, h); art.poly(g, art.LIME, [0, 0], [220, 0], [120, h], [0, h]); art.poly(g, "#0e8f88", [220, 0], [300, 0], [200, h], [120, h]); art.poly(g, art.LIME, [w, 0], [w - 120, 0], [w - 220, h], [w, h]); art.txt(g, "Main Stage", w / 2, h * 0.68, 104, "#fff", 700, "center"); });
   const ban = mesh(new THREE.PlaneGeometry(9, 0.88), new THREE.MeshStandardMaterial({ map: art.tex(banC), roughness: 0.7, emissiveMap: art.tex(banC), emissive: 0xffffff, emissiveIntensity: 0 }), { p: [0, 0.05, 4.66] }); roof.add(ban);
   // ── moving heads ──
   const heads = [], hb = merge([box(0.34, 0.12, 0.26, 0, 0, 0), box(0.05, 0.3, 0.16, -0.17, -0.18, 0), box(0.05, 0.3, 0.16, 0.17, -0.18, 0)]), hh = new THREE.CylinderGeometry(0.12, 0.15, 0.34, 16); const BC = [0xa6ec3b, 0x35d6cd, 0xffffff, 0x4aa8ff, 0xfec951];
@@ -60,9 +61,9 @@ export async function stageWorld(E, maps) {
   const pa = []; [-1, 1].forEach((s) => { const g = new THREE.Group(); for (let i = 0; i < 9; i++) { const c = mesh(rbox(1.15, 0.36, 0.55, 0.04), black); const a = i * i * 0.0065; c.position.set(0, -i * 0.38, 0.02 * i * i * 0.4 - i * 0.02); c.rotation.x = a * 1.2; const gr = mesh(new THREE.PlaneGeometry(1.06, 0.29), std(0x1b1f22, 0.6, 0.4), { p: [0, 0, 0.279] }); c.add(gr); g.add(c); } g.position.x = s * 9.15; g.position.z = 4.2; g.userData.s = s; pa.push(g); scene.add(g); const arm = mesh(truss(2.2, 0.35).rotateZ(-s * Math.PI / 2), alu, { p: [s * 7.7, 0, 4.3] }); roof.add(arm); });
   const subs = []; [-1, 1].forEach((s) => [0, 1, 2, 3].forEach((i) => { const c = mesh(rbox(1.1, 0.62, 0.8, 0.03), black); c.add(mesh(new THREE.PlaneGeometry(1.0, 0.52), std(0x202428, 0.5, 0.5), { p: [0, 0, 0.405] })); c.userData = { x: s * (3.2 + (i % 2) * 1.16), y: 0.32 + (i > 1 ? 0.64 : 0), i }; c.position.z = 4.75; subs.push(c); scene.add(c); }));
   const bar = []; { const l = []; l.push(rod([-1, 1.1, 0], [1, 1.1, 0], 0.025), rod([-1, 0.1, 0], [1, 0.1, 0], 0.025), rod([-1, 0, 0], [-1, 1.1, 0], 0.025), rod([1, 0, 0], [1, 1.1, 0], 0.025), box(2, 0.02, 0.9, 0, 0.02, 0.45)); for (let i = 1; i < 14; i++) l.push(rod([-1 + i / 7, 0.1, 0], [-1 + i / 7, 1.1, 0], 0.009, 5)); const g = merge(l); for (let i = 0; i < 9; i++) { const m = mesh(g, alu); m.position.set(-8.2 + i * 2.05, 0, 7.2); bar.push(m); scene.add(m); } }
-  const caseG = (w, h, d) => { const g = new THREE.Group(); g.add(mesh(rbox(w, h, d, 0.02), std(0x0f1c1e, 0.5, 0.1), { p: [0, h / 2 + 0.13, 0] })); const e = []; [-1, 1].forEach((a) => [-1, 1].forEach((b) => { e.push(box(0.035, h, 0.035, (a * w) / 2, h / 2 + 0.13, (b * d) / 2), box(w, 0.035, 0.035, 0, h / 2 + 0.13 + (a * h) / 2, (b * d) / 2), box(0.035, 0.035, d, (a * w) / 2, h / 2 + 0.13 + (b * h) / 2, 0)); })); g.add(mesh(merge(e), alu)); const wh = []; [-1, 1].forEach((a) => [-1, 1].forEach((b) => wh.push(new THREE.CylinderGeometry(0.06, 0.06, 0.05, 14).rotateZ(Math.PI / 2).translate(a * (w / 2 - 0.12), 0.06, b * (d / 2 - 0.12))))); g.add(mesh(merge(wh), rubber));
-    const lc = art.canvas(512, 200, (c, W2, H2) => { c.fillStyle = "#0f1c1e"; c.fillRect(0, 0, W2, H2); art.lock(c, W2 / 2, H2 / 2, 56, "#fff", "#19b8b2"); }); g.add(mesh(new THREE.PlaneGeometry(w * 0.8, w * 0.3125), std(0xffffff, 0.6, 0, { map: art.tex(lc) }), { p: [0, h / 2 + 0.13, d / 2 + 0.008], cast: false })); return g; };
-  const cases = [[4.7, 9.0, 1.3, 0.75, 0.7, -0.35], [6.2, 8.3, 1.2, 0.95, 0.7, 0.2], [5.4, 7.2, 0.9, 0.6, 0.6, 0.5], [-3.2, 7.6, 1.2, 0.7, 0.7, 0.3], [8.3, 6.0, 1.4, 1.1, 0.75, -0.6]].map(([x, z, w, h, d, r]) => { const c = caseG(w, h, d); c.position.set(x, 0, z); c.rotation.y = r; scene.add(c); return c; });
+  const caseG = (w, h, d, logo) => { const g = new THREE.Group(); g.add(mesh(rbox(w, h, d, 0.02), std(0x0f1c1e, 0.5, 0.1), { p: [0, h / 2 + 0.13, 0] })); const e = []; [-1, 1].forEach((a) => [-1, 1].forEach((b) => { e.push(box(0.035, h, 0.035, (a * w) / 2, h / 2 + 0.13, (b * d) / 2), box(w, 0.035, 0.035, 0, h / 2 + 0.13 + (a * h) / 2, (b * d) / 2), box(0.035, 0.035, d, (a * w) / 2, h / 2 + 0.13 + (b * h) / 2, 0)); })); g.add(mesh(merge(e), alu)); const wh = []; [-1, 1].forEach((a) => [-1, 1].forEach((b) => wh.push(new THREE.CylinderGeometry(0.06, 0.06, 0.05, 14).rotateZ(Math.PI / 2).translate(a * (w / 2 - 0.12), 0.06, b * (d / 2 - 0.12))))); g.add(mesh(merge(wh), rubber));
+    if (logo) { const lc = art.canvas(512, 200, (c, W2, H2) => { c.fillStyle = "#0f1c1e"; c.fillRect(0, 0, W2, H2); art.lock(c, W2 / 2, H2 / 2, 56, "#fff", "#19b8b2"); }); g.add(mesh(new THREE.PlaneGeometry(w * 0.8, w * 0.3125), std(0xffffff, 0.6, 0, { map: art.tex(lc) }), { p: [0, h / 2 + 0.13, d / 2 + 0.008], cast: false })); } return g; };
+  const cases = [[4.7, 9.0, 1.3, 0.75, 0.7, -0.35], [6.2, 8.3, 1.2, 0.95, 0.7, 0.2], [5.4, 7.2, 0.9, 0.6, 0.6, 0.5], [-3.2, 7.6, 1.2, 0.7, 0.7, 0.3], [8.3, 6.0, 1.4, 1.1, 0.75, -0.6]].map(([x, z, w, h, d, r], i) => { const c = caseG(w, h, d, i === 3); c.position.set(x, 0, z); c.rotation.y = r; scene.add(c); return c; });
   const top = caseG(1, 0.5, 0.6); top.position.set(6.25, 1.1, 8.3); top.rotation.y = 0.35; scene.add(top); cases.push(top);
   // truss sections waiting on the ground
   const pile = []; for (let i = 0; i < 5; i++) { const m = mesh(truss(3, 0.42).rotateZ(Math.PI / 2), alu, { p: [2.2 + (i % 3) * 0.06, 0.24 + (i > 2 ? 0.44 : 0), 6.6 + (i % 3) * 0.5] }); m.rotation.y = 0.08 * (i - 2); pile.push(m); scene.add(m); }
@@ -78,7 +79,6 @@ export async function stageWorld(E, maps) {
   const host = await add("Business_Male_02", "m_gestic_presentation_right_01", 0, 1.9, 0, { y: DECK, off: 1.2 });
   const who = ["Male_Adult_10", "Female_Adult_05", "Male_Adult_06", "Female_Adult_01", "Male_Adult_12", "Female_Adult_03", "Male_Adult_08"]; const crowd = [];
   for (let i = 0; i < 56; i++) { const n = who[i % 7], f = n[0] === "F", row = Math.floor(i / 11), x = -8 + (i % 11) * 1.6 + (row % 2) * 1.0 + (hash(i) - 0.5) * 0.7, z = 8.3 + row * 1.25 + (hash(i + 50) - 0.5) * 0.5; const an = (f ? ["f_cheer_01", "f_cheer_03", "f_claphands_01"] : ["m_cheer_01", "m_cheer_03", "m_claphands_01", "m_dancing_cool"])[Math.floor(hash(i + 9) * (f ? 3 : 4))]; const p = await add(n, an, x, z, Math.PI + (hash(i + 3) - 0.5) * 0.5 - x * 0.03, { off: hash(i + 77) * 6, scale: 0.95 + hash(i + 5) * 0.1 }); p.userData.k = hash(i + 21); crowd.push(p); }
-  W.van = null; W.setVan = (v) => { v.position.set(-15.5, 0, -9); v.rotation.y = 0.5; scene.add(v); W.van = v; };
   W.noReflect = [];
 
   // ── timeline: t 0..1 ──
@@ -87,7 +87,7 @@ export async function stageWorld(E, maps) {
     { t: 0.52, p: [5.8, 2.6, 18.6], l: [0, 4.4, 0], fov: 43, s: [0.12, 0.0] }, { t: 0.68, p: [5.6, 4.6, 21.5], l: [0, 4.5, 0], fov: 42, s: [0.13, 0] }, { t: 0.84, p: [-1.4, 3.1, 19.8], l: [0, 4.7, 0], fov: 41, s: [0.13, 0] }, { t: 0.92, p: [-0.3, 3.9, 14.2], l: [0, 4.95, 0], fov: 40, s: [0.05, 0] }, { t: 1, p: [0, LY, LZ + 0.062 + 1], l: [0, LY, LZ], fov: 40 }];
   let lastLed = "";
   W.update = (t, q) => {
-    const portrait = q.aspect < 1, sec = t * 26; // film seconds
+    const portrait = q.aspect < 1, sec = t * SECONDS.stage; // film seconds
     // time of day: day → dusk → night, mixed sample by sample
     const n1 = seg(t, 0.42, 0.57), n2 = seg(t, 0.55, 0.67);
     day.box.material.color.setRGB(...mix3([0.92, 0.92, 0.92], [0.42, 0.25, 0.24], [0.016, 0.026, 0.062], n1, n2)); scene.environmentIntensity = lerp(lerp(0.6, 0.24, n1), 0.018, n2);
@@ -104,14 +104,13 @@ export async function stageWorld(E, maps) {
     pa.forEach((g) => { const p = outq(t, 0.47, 0.56); g.visible = t > 0.47; g.position.y = lerp(3.4, TH - 1.1, p); }); subs.forEach((c) => { const a = 0.48 + c.userData.i * 0.012, p = back(t, a, a + 0.05); c.visible = t > a; c.position.x = c.userData.x + (1 - p) * Math.sign(c.userData.x) * 5; c.position.y = c.userData.y; });
     bar.forEach((m, i) => { const a = 0.54 + i * 0.006; m.visible = t > a; m.position.y = (1 - outq(t, a, a + 0.03)) * 1.5; });
     // power
-    const on = t < 0.575 ? 0 : t < 0.6 ? (Math.sin(t * 2400) > -0.2 ? 0.8 : 0.1) : 1, show = seg(t, 0.64, 0.72), mode = t < 0.63 ? 0 : 2, ls = mode ? (t - 0.63) * 26 : sec;
+    const on = t < 0.575 ? 0 : t < 0.6 ? (Math.sin(t * 2400) > -0.2 ? 0.8 : 0.1) : 1, show = seg(t, 0.64, 0.72), mode = t < 0.63 ? 0 : 2, ls = mode ? (t - 0.63) * SECONDS.stage : sec;
     const k = `${mode}|${ls.toFixed(2)}`; if (on && k !== lastLed) { art.led(ledC.getContext("2d"), 1280, 720, ls, mode); ledT.needsUpdate = true; lastLed = k; } ledM.color.setScalar(on * (mode ? 1.6 : 0.7)); area.intensity = on * lerp(0.8, 4.2, n2); edge.material.emissiveIntensity = on * 3;
     heads.forEach((h) => { const st = clamp((t - 0.585 - h.i * 0.006) / 0.02), e = st * lerp(0.35, 1, n2) * (1 - seg(t, 0.91, 0.955)), a = sec * (0.55 + (h.i % 3) * 0.12) + h.i * 0.9; if (h.up) { h.p.rotation.z = Math.sin(a) * 0.35 + (h.x < 0 ? -0.15 : 0.15); h.p.rotation.x = 0.25 + Math.sin(a * 0.7) * 0.25; } else { h.p.rotation.z = Math.sin(a) * 0.55; h.p.rotation.x = -0.35 + Math.cos(a * 0.8) * 0.4; } h.g.visible = h.up ? t > 0.5 : true; h.bm.visible = e > 0; h.bm.material.uniforms.k.value = e * (h.up ? 0.34 : 0.36) * lerp(0.4, 1, n2); h.bm.material.uniforms.s.value = sec; h.lens.material.color.set(BC[h.i % 5]).multiplyScalar(e * 7); });
     key.intensity = show * 380; cols.forEach((l, i) => { l.intensity = show * (i < 2 ? 420 : 110) * (0.75 + 0.25 * Math.sin(sec * 1.6 + i * 1.7)); }); work.intensity = seg(t, 0.44, 0.54) * (1 - n2) * 260;
     // people: crew by day, crowd fades in with the night
-    crew.forEach((p, i) => { p.visible = t < 0.66 && q.a > seg(t, 0.56 + i * 0.012, 0.62 + i * 0.012); if (!p.visible) return; p.pose(sec * 1.0); const w = p.userData.o.walk; if (w) { p.position.x = -9 + ((sec * w[0]) % 14); } });
+    crew.forEach((p, i) => { p.visible = t < 0.66 && q.a > seg(t, 0.56 + i * 0.012, 0.62 + i * 0.012); if (!p.visible) return; p.pose(sec * 1.0); const w = p.userData.o.walk; if (w) { p.position.x = -9 + ((sec * w[0] * 1.15) % 14); } });
     host.visible = q.b < seg(t, 0.64, 0.68) * (1 - seg(t, 0.9, 0.935)); if (host.visible) host.pose(sec); crowd.forEach((p) => { p.visible = q.b < seg(t, 0.585 + p.userData.k * 0.06, 0.63 + p.userData.k * 0.06) && t < 0.97; if (p.visible) p.pose(sec); });
-    if (W.van) W.van.visible = q.a > seg(t, 0.55, 0.62);
     // camera
     const c = path(keys, t), z = portrait ? 1.34 : 1; cam.position.set(...c.p); cam.fov = c.fov;
     if (portrait) { const f = 1 - seg(t, 0.86, 1); cam.position.x *= lerp(1, 0.85, f); cam.position.z = lerp(c.p[2], c.p[2] * z + 1.5, f); cam.fov = lerp(40, 54, f); c.s = [0, 0.13 * (1 - seg(t, 0.5, 0.75))]; }

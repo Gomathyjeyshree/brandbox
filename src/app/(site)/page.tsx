@@ -5,14 +5,15 @@ import { PageFlow } from "@/components/site/PageFlow";
 import { FilmHero } from "@/components/site/FilmHero";
 import { BrandStatement } from "@/components/site/BrandStatement";
 import { BrandShowcase, type Touchpoint } from "@/components/site/BrandShowcase";
+import { EventFormats } from "@/components/site/EventFormats";
 import { HorizontalWork } from "@/components/site/HorizontalWork";
 import { ServicePanels } from "@/components/site/ServicePanels";
-import { LogoMarquee } from "@/components/site/ClientWall";
+import { ClientWall } from "@/components/site/ClientWall";
 import { CtaBand } from "@/components/site/CtaBand";
 import { SectionHead } from "@/components/site/SectionHead";
 import { ProcessSteps } from "@/components/site/ProcessTimeline";
 import { Counter } from "@/components/motion/Counter";
-import { Reveal, Stagger, StaggerItem } from "@/components/motion/Reveal";
+import { Stagger, StaggerItem } from "@/components/motion/Reveal";
 import { ButtonLink } from "@/components/ui/Button";
 
 export const generateMetadata = () => pageMetadata("home");
@@ -55,10 +56,12 @@ export default async function HomePage() {
         </div>
       </section>
 
+      <EventFormats heading={home.formatsHeading} core={home.coreServices} formats={home.eventFormats} />
+
       {/* Services: photo panels */}
       <ServicePanels services={services} intro={home.storyIntro} />
 
-      {/* Branding: a scroll-lit statement, then the touchpoints showcase */}
+      {/* Branding: a large statement, then the touchpoints showcase */}
       {home.brandingText && <BrandStatement eyebrow={home.brandingEyebrow || undefined} text={home.brandingText} />}
       {home.brandingHeading && touchpoints.length > 0 && <BrandShowcase eyebrow={home.brandingEyebrow || undefined} heading={home.brandingHeading} items={touchpoints} />}
 
@@ -67,7 +70,7 @@ export default async function HomePage() {
         <section className="section-y tint-coral relative isolate overflow-hidden">
           <div className="wrap">
             <SectionHead eyebrow="The Brandbox way" title={home.whyHeading} action={<ButtonLink href="/services" variant="outline">Our services</ButtonLink>} />
-            <ProcessSteps steps={steps} images={["/showcase/btl-kiosk.jpg", "/showcase/planning-calendar.jpg", "/showcase/crew-camera.jpg", "/showcase/events-stage.jpg"]} className="mt-14" />
+            <ProcessSteps steps={steps} images={["/portfolio/property-expo-hall.jpg", "/portfolio/shruti-stall.jpg", "/ai/build-2.jpg", "/portfolio/workday-unwind-stage.jpg"]} className="mt-14" />
           </div>
         </section>
       )}
@@ -76,13 +79,11 @@ export default async function HomePage() {
 
       {/* Clientele */}
       {clients.length > 0 && (
-        <section className="section-y tint-sky relative isolate overflow-hidden">
+        <section id="clients" className="section-y tint-sky relative isolate scroll-mt-20 overflow-hidden">
           <div className="wrap">
-            <SectionHead eyebrow="Clientele" title="Brands that trust the box." action={<ButtonLink href="/clients" variant="outline">See all clients</ButtonLink>} />
+            <SectionHead eyebrow="Clientele" title="Brands that trust the box." />
+            <div className="mt-10"><ClientWall clients={clients} /></div>
           </div>
-          <Reveal className="mt-12">
-            <LogoMarquee clients={clients} />
-          </Reveal>
         </section>
       )}
 

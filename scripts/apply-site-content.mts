@@ -1,12 +1,12 @@
 /**
  * One-off: replace the site copy in an existing database with prisma/content.ts
- * (home, about, contact details, services, events). Projects, clients, enquiries and users are untouched.
+ * (home, about, contact details, services). Projects, clients, enquiries and users are untouched.
  * Usage: npx tsx scripts/apply-site-content.mts
  */
 import "dotenv/config";
 import { PrismaPg } from "@prisma/adapter-pg";
 import { PrismaClient } from "../src/generated/prisma/client";
-import { ABOUT, EVENTS, HOME, SERVICES, SETTINGS } from "../prisma/content";
+import { ABOUT, HOME, SERVICES, SETTINGS } from "../prisma/content";
 
 const db = new PrismaClient({ adapter: new PrismaPg({ connectionString: process.env.DATABASE_URL! }) });
 
@@ -21,10 +21,5 @@ for (const [i, s] of SERVICES.entries()) {
   await db.service.upsert({ where: { slug: s.slug }, update: data, create: { slug: s.slug, ...data } });
 }
 
-for (const e of EVENTS) {
-  const data = { title: e.title, category: e.category, startsAt: new Date(e.date + "T00:00:00Z"), timeLabel: e.timeLabel ?? null, venue: e.venue, description: e.description ?? "", imageUrl: e.imageUrl ?? null, featured: !!e.featured };
-  await db.event.upsert({ where: { slug: e.slug }, update: data, create: { slug: e.slug, ...data } });
-}
-
-console.log("Site content applied:", SERVICES.length, "services,", EVENTS.length, "events");
+console.log("Site content applied:", SERVICES.length, "services");
 await db.$disconnect();

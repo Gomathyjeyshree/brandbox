@@ -11,31 +11,36 @@ export const SETTINGS = {
   email: "contactus@brandboxadsandevents.com",
   phone: "+91 99940 82714",
   whatsapp: "+91 99940 82714",
-  hours: "Monday–Saturday, 9 AM–6 PM",
+  hours: "Monday–Saturday, 10 AM–6 PM",
+  address: "Murugappa St, Police Quarters, Chepauk, Triplicane, Chennai, Tamil Nadu 600005",
+  mapsUrl: "https://www.google.com/maps/search/?api=1&query=Murugappa+St+Police+Quarters+Chepauk+Triplicane+Chennai+600005",
+  mapsEmbedUrl: null,
+  branchAddress: "2/72, south, 4th St, KR Puram, Avarampalayam, Ganapathy, Coimbatore, Tamil Nadu 641006",
+  branchMapsUrl: "https://www.google.com/maps/search/?api=1&query=4th+St+KR+Puram+Avarampalayam+Ganapathy+Coimbatore+641006",
   footerText: "Events and brand experiences built to create connection, attention and real business momentum.",
 };
 
 const STEPS = [
-  { title: "Listen deeply", text: "We begin with the audience, ambition and outcome." },
+  { title: "Listen deeply", text: "We begin with your audience, your goals and the outcome you want." },
   { title: "Shape the concept", text: "Creative ideas are built around real-world execution." },
   { title: "Own the production", text: "One accountable team manages every moving piece." },
   { title: "Deliver the moment", text: "Your experience lands with precision and energy." },
 ];
 
-/** Brand touchpoints, named after the Branding service's scope on the Brandbox site. */
+/** Brand touchpoints, each with a clip that shows exactly what its title says. Named after the Branding service's scope on the Brandbox site. */
 const BRANDING = [
-  { title: "Campaign identity", text: "A name, a look and a line for the campaign, built to work in every format it meets.", image: "/showcase/branding-billboard.jpg" },
-  { title: "Event branding", text: "Stage backdrops, LED content and entry arches that carry one clear look across the venue.", image: "/showcase/events-show.jpg" },
-  { title: "Environmental graphics", text: "Wayfinding, wall graphics and photo moments that turn a hall into your space.", image: "/showcase/branding-facade.jpg" },
-  { title: "Promotional collateral", text: "Standees, print and giveaways designed to match and made to last the day.", image: "/showcase/branding-kit.jpg" },
-  { title: "Creative direction", text: "One eye on every touchpoint, so the brand looks right from the first post to the final bow.", image: "/showcase/branding-lobby.jpg" },
+  { title: "Campaign identity", text: "A name, a look and a line for the campaign, built to work in every format it meets.", image: "/video/campaign-identity.jpg", video: "/video/campaign-identity.mp4" },
+  { title: "Event branding", text: "Stage backdrops, LED content and entry arches that carry one clear look across the venue.", image: "/video/event-branding.jpg", video: "/video/event-branding.mp4" },
+  { title: "Environmental graphics", text: "Wayfinding, wall graphics and photo moments that turn a hall into your space.", image: "/video/environmental-graphics.jpg", video: "/video/environmental-graphics.mp4" },
+  { title: "Promotional collateral", text: "Standees, print and giveaways designed to match and made to last the day.", image: "/video/promotional-collateral.jpg", video: "/video/promotional-collateral.mp4" },
+  { title: "Creative direction", text: "One eye on every touchpoint, so the brand looks right from the first post to the final bow.", image: "/video/creative-direction.jpg", video: "/video/creative-direction.mp4" },
 ];
 
 export const HOME = {
   heroEyebrow: "Ideas, built live",
   heroHeading: "We build moments *brands live in.*",
   heroDescription: "Brand strategy meets sharp event execution. One team, from the first idea to the final spotlight.",
-  heroTags: ["Events", "Branding", "Activations", "Production", "Live experiences"],
+  heroTags: ["Live experiences", "Corporate events", "Exhibitions", "Branding", "Brand activation", "Digital marketing", "Production"],
   heroMediaUrl: "/ai/stage-4.jpg",
   heroMediaType: "IMAGE" as const,
   heroPosterUrl: null,
@@ -49,13 +54,16 @@ export const HOME = {
     { value: "4+", label: "Years creating impact" },
     { value: "01", label: "Team, end to end" },
   ],
+  formatsHeading: "Find the right *event format.*",
+  coreServices: ["Corporate events", "MICE solutions", "Brand experiences", "Award nights & gala dinners", "Exhibitions & trade shows", "Social experiences", "Hybrid & virtual events", "Sports & CSR events"],
+  eventFormats: ["Corporate conferences", "Dealer meets", "Family Day & Annual Day", "Rewards & Recognition", "Christmas & Pongal celebrations", "Corporate offsite trips", "Product launch events"],
   featuredHeading: "Built to shine in the real world.",
   whyHeading: "One clear path from idea to applause.",
   whyItems: STEPS,
   storyIntro: "Creative Solutions for Unforgettable Experiences",
   brandingEyebrow: "Branding",
   brandingHeading: "Your brand, *everywhere* it matters.",
-  brandingText: "Clear creative systems that make your brand recognised and remembered — on stage, on screen, at the entrance and in every hand.",
+  brandingText: "We shape how people see, feel and remember your brand: on the stage, at the stall, across the showroom and out on the street.",
   brandingItems: BRANDING,
   ctaHeading: "Let’s make it unforgettable.",
   ctaText: "Have an idea in mind?",
@@ -63,14 +71,15 @@ export const HOME = {
 };
 
 export const ABOUT = {
-  heading: "A childhood ambition. *A calling found live.*",
+  heading: "A childhood dream. *A calling found live.*",
   intro: "We found our purpose in the moment a client said: “This worked because you made an impact.”",
   body:
-    "Brandbox began with an entrepreneurial dream, then found its direction through hands-on brand promotion and event management. Seeing the connection, happiness and results created for clients turned experience into purpose.\n\n" +
-    "After learning across the industry, Brandbox Ads & Events launched in 2022 with a simple belief: when our clients grow, we grow. Today, we bring creativity and practical execution together for brands ready to be seen and remembered.",
-  imageUrl: "/ai/about-team.jpg",
-  secondImageUrl: "/ai/about-moment.jpg",
-  mission: "Turn ambitious goals into powerful campaigns and memorable experiences.",
+    "Every Brandbox story ends the same way: a room full of people, and one moment they can’t stop talking about.\n\n" +
+    "Ours began with an entrepreneurial dream and years of hands-on work in brand promotion and live events. The joy on people’s faces, and the results it brought our clients, turned a job into a calling.\n\n" +
+    "In 2022 that calling became Brandbox Ads & Events. We believe one simple thing: when our clients grow, we grow. So every stage, stall and street we take on gets big ideas, careful planning and our own hands.",
+  imageUrl: "/portfolio/workday-unwind-stage.jpg",
+  secondImageUrl: "/portfolio/btl-insta-pickup.jpg",
+  mission: "Turn bold ideas into powerful campaigns and memorable experiences.",
   vision: "Become the trusted creative partner behind lasting audience loyalty.",
   whyHeading: "Details make the *difference.*",
   highlights: [
@@ -117,24 +126,14 @@ export const SERVICES: { slug: string; title: string; category: ProjectCategory;
     video: "/video/service-exhibitions.mp4",
   },
   {
-    slug: "btl-activation",
-    title: "BTL Activation",
+    slug: "brand-activation",
+    title: "Brand Activation",
     category: "BTL",
-    short: "We proudly present our very own BTL segment, ONE ON ONE: subtle marketing techniques that take the product right to where the consumers are.",
+    short: "Our ONE ON ONE campaigns take your product right to where your customers are, with friendly promoters, demos and street-level outreach.",
     description: "Engage your customers with impactful on-ground activations and promotions.",
     points: ["One-on-One Campaigns", "Retail & Outdoor Activations", "Promotional Activities", "Consumer Engagement"],
-    img: "/showcase/btl-walkers.jpg",
+    img: "/showcase/panel-btl.jpg",
     video: "/video/service-btl.mp4",
-  },
-  {
-    slug: "vehicle-branding",
-    title: "Vehicle Branding",
-    category: "BRANDING",
-    short: "Branded vans and vehicles that carry your message across the city, wherever your audience is.",
-    description: "Turn vans, cars and trucks into moving billboards that carry your brand across the city.",
-    points: ["Van & Truck Branding", "Car Branding", "Mobile Van Campaigns", "Roadshow Vehicles"],
-    img: "/showcase/vehicle-van.jpg",
-    video: "/video/service-vehicle.mp4",
   },
   {
     slug: "digital-marketing",
@@ -143,25 +142,7 @@ export const SERVICES: { slug: string; title: string; category: ProjectCategory;
     short: "Social media, content and online campaigns that keep your brand in front of people every day.",
     description: "Reach people where they scroll, with content and campaigns that carry your brand online.",
     points: ["Social Media Marketing", "Content & Reels", "Online Ad Campaigns", "Search Visibility"],
-    img: "/showcase/digital-marketing.jpg",
+    img: "/showcase/digital-feed.jpg",
     video: "/video/service-digital.mp4",
   },
 ];
-
-export const EVENTS = [
-  {
-    slug: "coimbatore-startup-summit", imageUrl: "/ai/ev-summit.jpg",
-    title: "Coimbatore Startup Summit",
-    category: "Corporate",
-    date: "2026-10-16",
-    timeLabel: "9:30 AM",
-    venue: "Codissia Trade Fair Complex, Coimbatore",
-    description: "A full-day summit for founders and marketing leaders, produced end to end by Brandbox — stage design, speaker management, LED production and delegate experience.",
-    featured: true,
-  },
-  { slug: "festive-mall-activation-week", imageUrl: "/ai/ev-mall.jpg", title: "Festive Mall Activation Week", category: "Brand Activation", date: "2026-10-30", venue: "Brookefields Mall, Coimbatore" },
-  { slug: "brandbox-live-night", imageUrl: "/ai/ev-live-night.jpg", title: "Brandbox Live Night", category: "Live & Entertainment", date: "2026-11-14", venue: "VOC Park Grounds, Coimbatore" },
-  { slug: "annual-dealer-meet-awards", imageUrl: "/ai/ev-dealer-meet.jpg", title: "Annual Dealer Meet & Awards", category: "Corporate", date: "2026-11-28", venue: "Le Meridien, Coimbatore" },
-  { slug: "campus-brand-tour", imageUrl: "/ai/ev-campus.jpg", title: "Campus Brand Tour", category: "Brand Activation", date: "2026-12-11", venue: "Select campuses, Tamil Nadu" },
-  { slug: "new-year-corporate-gala", imageUrl: "/ai/ev-gala.jpg", title: "New Year Corporate Gala", category: "Live & Entertainment", date: "2026-12-27", venue: "Radisson Blu, Coimbatore" },
-] as { slug: string; title: string; category: string; date: string; timeLabel?: string; venue: string; description?: string; imageUrl?: string; featured?: boolean }[];

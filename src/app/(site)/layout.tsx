@@ -4,6 +4,7 @@ import { AccentSwitch } from "@/components/site/AccentSwitch";
 import { WhatsAppButton } from "@/components/site/WhatsAppButton";
 import { ProjectDialog } from "@/components/site/ProjectDialog";
 import { SmoothScroll } from "@/components/motion/SmoothScroll";
+import { Suspense } from "react";
 import type { Viewport } from "next";
 import { JsonLd } from "@/components/site/JsonLd";
 import { getSeo, getServices, getSettings } from "@/lib/data/public";
@@ -34,6 +35,7 @@ export default async function SiteLayout({ children }: { children: React.ReactNo
                 email: settings.email ?? undefined,
                 address: settings.address,
                 hasMap: settings.mapsUrl ?? undefined,
+                location: settings.branchAddress ? { "@type": "Place", name: `${settings.companyName}, branch office`, address: settings.branchAddress, hasMap: settings.branchMapsUrl ?? undefined } : undefined,
                 sameAs: settings.socialLinks.map((l) => l.url),
                 hasOfferCatalog: { "@type": "OfferCatalog", name: "Services", itemListElement: services.map((s) => ({ "@type": "Offer", itemOffered: { "@type": "Service", name: s.title, description: s.shortDescription, url: `${seo.siteUrl}/services#${s.slug}` } })) },
               },
@@ -41,8 +43,10 @@ export default async function SiteLayout({ children }: { children: React.ReactNo
           }}
         />
       )}
-      <SmoothScroll />
-      <Header phone={settings?.phone ?? ""} />
+      <Suspense fallback={null}>
+        <SmoothScroll />
+      </Suspense>
+      <Header phone={settings?.phone ?? ""} showPortfolio={settings?.showPortfolio ?? false} />
       <main id="main">{children}</main>
       <Footer />
       <ProjectDialog />

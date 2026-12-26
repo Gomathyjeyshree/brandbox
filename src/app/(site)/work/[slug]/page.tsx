@@ -52,7 +52,7 @@ async function Project({ params }: { params: Promise<{ slug: string }> }) {
       <JsonLd
         data={{
           "@type": "BreadcrumbList",
-          itemListElement: [["Home", ""], ["Our work", "/work"], [p.title, `/work/${p.slug}`]].map(([name, path], i) => ({ "@type": "ListItem", position: i + 1, name, item: seo.siteUrl + path })),
+          itemListElement: [["Home", ""], ["Portfolio", "/work"], [p.title, `/work/${p.slug}`]].map(([name, path], i) => ({ "@type": "ListItem", position: i + 1, name, item: seo.siteUrl + path })),
         }}
       />
       <section className="pb-12 pt-36 md:pt-44">
