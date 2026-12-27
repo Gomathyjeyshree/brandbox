@@ -42,6 +42,8 @@ next-env.d.ts
 
 # local database, uploads, generated client
 /.pgdata
+/.mysqldata
+/brandbox-mysql.sql
 /storage
 /src/generated
 !.env.example

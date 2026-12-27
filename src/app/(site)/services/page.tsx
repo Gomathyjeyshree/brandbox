@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { asList } from "@/lib/utils";
 import { getClients, getFeaturedProjects, getServices, getSettings } from "@/lib/data/public";
 import { pageMetadata } from "@/lib/seo-metadata";
 import { ServicesStory } from "@/components/site/ServicesStory";
@@ -17,7 +18,7 @@ export default async function ServicesPage() {
 
   return (
     <>
-      <ServicesStory portfolio={portfolio} services={services.map((s) => ({ id: s.id, slug: s.slug, title: s.title, description: s.description, points: s.points, imageUrl: s.imageUrl, videoUrl: s.videoUrl, category: s.category }))} />
+      <ServicesStory portfolio={portfolio} services={services.map((s) => ({ id: s.id, slug: s.slug, title: s.title, description: s.description, points: asList<string>(s.points), imageUrl: s.imageUrl, videoUrl: s.videoUrl, category: s.category }))} />
       <WorkStrip projects={projects} link={portfolio} />
 
       {clients.length > 0 && (

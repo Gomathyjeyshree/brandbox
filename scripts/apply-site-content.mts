@@ -4,11 +4,11 @@
  * Usage: npx tsx scripts/apply-site-content.mts
  */
 import "dotenv/config";
-import { PrismaPg } from "@prisma/adapter-pg";
+import { dbAdapter } from "../src/lib/db-adapter";
 import { PrismaClient } from "../src/generated/prisma/client";
 import { ABOUT, HOME, SERVICES, SETTINGS } from "../prisma/content";
 
-const db = new PrismaClient({ adapter: new PrismaPg({ connectionString: process.env.DATABASE_URL! }) });
+const db = new PrismaClient({ adapter: dbAdapter() });
 
 await db.siteSettings.update({ where: { id: 1 }, data: SETTINGS });
 await db.homeContent.update({ where: { id: 1 }, data: HOME });

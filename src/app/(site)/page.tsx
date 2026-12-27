@@ -31,7 +31,7 @@ export default async function HomePage() {
         eyebrow={home.heroEyebrow}
         heading={home.heroHeading}
         description={home.heroDescription}
-        tags={home.heroTags}
+        tags={asList<string>(home.heroTags)}
         services={services.map(({ slug, title }) => ({ slug, title }))}
         primary={{ text: home.primaryCtaText, href: home.primaryCtaHref }}
         secondary={settings.showPortfolio || !home.secondaryCtaHref.startsWith("/work") ? { text: home.secondaryCtaText, href: home.secondaryCtaHref } : { text: "Explore our services", href: "/services" }}
@@ -56,7 +56,7 @@ export default async function HomePage() {
         </div>
       </section>
 
-      <EventFormats heading={home.formatsHeading} core={home.coreServices} formats={home.eventFormats} />
+      <EventFormats heading={home.formatsHeading} core={asList<string>(home.coreServices)} formats={asList<string>(home.eventFormats)} />
 
       {/* Services: photo panels */}
       <ServicePanels services={services} intro={home.storyIntro} />

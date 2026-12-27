@@ -1,0 +1,2 @@
+# Prisma compares the exact bytes of applied migrations
+prisma/migrations/** text eol=lf

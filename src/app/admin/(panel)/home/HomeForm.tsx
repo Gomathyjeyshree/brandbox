@@ -23,7 +23,7 @@ export function HomeForm({ home, projects }: { home: HomeContent | null; project
         <TextInput label="Small label above the heading" name="heroEyebrow" defaultValue={h?.heroEyebrow} state={state} hint="e.g. Ideas, built live" />
         <TextInput label="Heading" name="heroHeading" defaultValue={h?.heroHeading} state={state} required />
         <TextArea label="Description" name="heroDescription" defaultValue={h?.heroDescription} state={state} rows={3} required />
-        <TextArea label="Scrolling tags" name="heroTags" defaultValue={h?.heroTags.join("\n")} state={state} rows={4} hint="One per line, e.g. Events, Branding, Activations" />
+        <TextArea label="Scrolling tags" name="heroTags" defaultValue={asList<string>(h?.heroTags).join("\n")} state={state} rows={4} hint="One per line, e.g. Events, Branding, Activations" />
         <div className="grid gap-4 md:grid-cols-[200px_1fr]">
           <Select label="Background type" name="heroMediaType" value={mediaType} onChange={(e) => setMediaType(e.target.value)} options={[{ value: "VIDEO", label: "Video" }, { value: "IMAGE", label: "Image" }]} state={state} />
           <MediaInput key={mediaType} label={mediaType === "VIDEO" ? "Background video" : "Background image"} name="heroMediaUrl" defaultValue={h?.heroMediaType === mediaType ? h?.heroMediaUrl : ""} accept={mediaType === "VIDEO" ? "video" : "image"} state={state} />
@@ -55,8 +55,8 @@ export function HomeForm({ home, projects }: { home: HomeContent | null; project
       <Panel title="Event formats" description="The two lists under the introduction. Choosing one opens the enquiry popup with it filled in. Empty lists are hidden.">
         <TextInput label="Heading" name="formatsHeading" defaultValue={h?.formatsHeading} state={state} hint="Wrap words in *stars* to colour them" />
         <div className="grid gap-4 md:grid-cols-2">
-          <TextArea label="Core capabilities" name="coreServices" defaultValue={h?.coreServices.join("\n")} state={state} rows={8} hint="One per line" />
-          <TextArea label="Specialist event formats" name="eventFormats" defaultValue={h?.eventFormats.join("\n")} state={state} rows={8} hint="One per line" />
+          <TextArea label="Core capabilities" name="coreServices" defaultValue={asList<string>(h?.coreServices).join("\n")} state={state} rows={8} hint="One per line" />
+          <TextArea label="Specialist event formats" name="eventFormats" defaultValue={asList<string>(h?.eventFormats).join("\n")} state={state} rows={8} hint="One per line" />
         </div>
       </Panel>
 

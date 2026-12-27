@@ -1,26 +1,39 @@
-// Starts a real PostgreSQL 17 server for local development (no install needed).
-// Data lives in ./.pgdata. Production uses any hosted PostgreSQL via DATABASE_URL.
-import EmbeddedPostgres from "embedded-postgres";
+// Starts a private MySQL-compatible server for local development, using the MariaDB that comes with XAMPP.
+// It has its own data (./.mysqldata) and port, so XAMPP's own databases are never touched.
+// Another copy of MariaDB can be used with MYSQL_BIN=<its bin folder>.
+import { spawn, spawnSync } from "node:child_process";
 import { existsSync } from "node:fs";
+import { join } from "node:path";
 import { fileURLToPath } from "node:url";
+import mariadb from "mariadb";
 
-const dir = fileURLToPath(new URL("../.pgdata", import.meta.url));
-const pg = new EmbeddedPostgres({ databaseDir: dir, user: "postgres", password: "postgres", port: 5434, persistent: true });
+const bin = process.env.MYSQL_BIN || "C:/xampp/mysql/bin";
+const dir = fileURLToPath(new URL("../.mysqldata", import.meta.url));
+const PORT = 3307, PASSWORD = "brandbox";
 
-const fresh = !existsSync(dir);
-if (fresh) await pg.initialise();
-await pg.start();
-try {
-  await pg.createDatabase("brandbox");
-} catch {
-  /* already exists */
+if (!existsSync(join(bin, "mysqld.exe"))) {
+  console.error(`No MariaDB in ${bin}. Install XAMPP, set MYSQL_BIN, or point DATABASE_URL at any MySQL 8 / MariaDB 10.4+ server.`);
+  process.exit(1);
 }
-console.log("PostgreSQL ready on postgresql://postgres:postgres@localhost:5434/brandbox (Ctrl+C to stop)");
+if (!existsSync(join(dir, "mysql"))) {
+  const r = spawnSync(join(bin, "mysql_install_db.exe"), [`--datadir=${dir}`, `--password=${PASSWORD}`], { stdio: "inherit" });
+  if (r.status !== 0) process.exit(r.status ?? 1);
+}
+const server = spawn(join(bin, "mysqld.exe"), ["--no-defaults", `--datadir=${dir}`, `--port=${PORT}`, "--bind-address=127.0.0.1", "--character-set-server=utf8mb4", "--collation-server=utf8mb4_unicode_ci", "--console"], { stdio: ["ignore", "ignore", "inherit"] });
+server.on("exit", (code) => process.exit(code ?? 0));
 
-const stop = async () => {
-  await pg.stop();
-  process.exit(0);
-};
-process.on("SIGINT", stop);
-process.on("SIGTERM", stop);
-setInterval(() => {}, 1 << 30);
+for (let i = 0; ; i++) {
+  try {
+    const c = await mariadb.createConnection({ host: "127.0.0.1", port: PORT, user: "root", password: PASSWORD });
+    await c.query("CREATE DATABASE IF NOT EXISTS brandbox CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci");
+    const stop = () => c.query("SHUTDOWN").catch(() => server.kill());
+    process.on("SIGINT", stop);
+    process.on("SIGTERM", stop);
+    setInterval(() => c.ping().catch(() => {}), 60_000);
+    break;
+  } catch (e) {
+    if (i > 40) throw e;
+    await new Promise((r) => setTimeout(r, 500));
+  }
+}
+console.log(`MySQL ready on mysql://root:${PASSWORD}@localhost:${PORT}/brandbox (Ctrl+C to stop)`);

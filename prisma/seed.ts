@@ -4,11 +4,11 @@
  */
 import "dotenv/config";
 import bcrypt from "bcryptjs";
-import { PrismaPg } from "@prisma/adapter-pg";
+import { dbAdapter } from "../src/lib/db-adapter";
 import { PrismaClient, type ProjectCategory } from "../src/generated/prisma/client";
 import { ABOUT, HOME, SERVICES, SETTINGS } from "./content";
 
-const db = new PrismaClient({ adapter: new PrismaPg({ connectionString: process.env.DATABASE_URL! }) });
+const db = new PrismaClient({ adapter: dbAdapter() });
 const P = (f: string) => `/portfolio/${f}.jpg`;
 
 type Seed = { slug: string; title: string; cat: ProjectCategory; client?: string; desc: string; imgs: string[]; featured?: boolean };

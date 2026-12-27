@@ -27,11 +27,11 @@ export default async function Enquiries({ searchParams }: PageProps<"/admin/enqu
     ...(status && { status }),
     ...(q && {
       OR: [
-        { name: { contains: q, mode: "insensitive" } },
+        { name: { contains: q } },
         { phone: { contains: q } },
-        { email: { contains: q, mode: "insensitive" } },
-        { message: { contains: q, mode: "insensitive" } },
-        { service: { contains: q, mode: "insensitive" } },
+        { email: { contains: q } },
+        { message: { contains: q } },
+        { service: { contains: q } },
       ],
     }),
   };

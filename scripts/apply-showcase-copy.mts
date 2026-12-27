@@ -4,11 +4,11 @@
  * Usage: npx tsx scripts/apply-showcase-copy.mts   (then restart the site so its cache refreshes)
  */
 import "dotenv/config";
-import { PrismaPg } from "@prisma/adapter-pg";
+import { dbAdapter } from "../src/lib/db-adapter";
 import { PrismaClient } from "../src/generated/prisma/client";
 import { ABOUT, HOME } from "../prisma/content";
 
-const db = new PrismaClient({ adapter: new PrismaPg({ connectionString: process.env.DATABASE_URL! }) });
+const db = new PrismaClient({ adapter: dbAdapter() });
 
 const home = await db.homeContent.updateMany({ where: { id: 1, brandingHeading: "Your brand, *everywhere it matters.*" }, data: { brandingHeading: HOME.brandingHeading } });
 const why = await db.aboutContent.updateMany({ where: { id: 1, whyHeading: "Details make the difference." }, data: { whyHeading: ABOUT.whyHeading } });

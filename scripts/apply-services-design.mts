@@ -4,11 +4,11 @@
  * Usage: npx tsx scripts/apply-services-design.mts   (then restart the site so its cache refreshes)
  */
 import "dotenv/config";
-import { PrismaPg } from "@prisma/adapter-pg";
+import { dbAdapter } from "../src/lib/db-adapter";
 import { PrismaClient } from "../src/generated/prisma/client";
 import { HOME, SERVICES } from "../prisma/content";
 
-const db = new PrismaClient({ adapter: new PrismaPg({ connectionString: process.env.DATABASE_URL! }) });
+const db = new PrismaClient({ adapter: dbAdapter() });
 
 const hidden = await db.$transaction(async (tx) => {
   const r = await tx.service.updateMany({ where: { slug: { notIn: SERVICES.map((s) => s.slug) } }, data: { published: false, order: 100 } });

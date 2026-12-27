@@ -5,7 +5,7 @@ The marketing website for BrandBox (events, branding, brand activation and exhib
 - **Public site:** Home, About, Services, Portfolio (filterable, with project pages and a lightbox) and Contact (enquiry form, phone, WhatsApp, map). Portfolio is left out of the menu until **Admin → Contact & social → Show Portfolio in the menu** is switched on; client logos are on the home page.
 - **Admin at `/admin`:** dashboard; Home, About and Contact editors; CRUD for services, projects (multi-upload gallery with drag-and-drop ordering) and clients; enquiry inbox with status history; account settings; user roles.
 
-Stack: Next.js 16 (App Router, Cache Components), React 19, TypeScript, Tailwind CSS 4, Motion, GSAP + ScrollTrigger, Lenis, PostgreSQL + Prisma 7, Cloudinary (optional), Zod.
+Stack: Next.js 16 (App Router, Cache Components), React 19, TypeScript, Tailwind CSS 4, Motion, GSAP + ScrollTrigger, Lenis, MySQL 8 / MariaDB 10.4+ + Prisma 7, Cloudinary (optional), Zod.
 
 ---
 
@@ -18,10 +18,10 @@ npm install
 cp .env.example .env          # then fill in SESSION_SECRET and SEED_ADMIN_PASSWORD
 ```
 
-Start a database. Either use your own PostgreSQL and set `DATABASE_URL`, or run the bundled embedded PostgreSQL (Windows, macOS and Linux binaries are downloaded by npm):
+Start a database. Either use your own MySQL 8 or MariaDB 10.4+ and set `DATABASE_URL`, or, on Windows with XAMPP installed, run a private copy of its MariaDB (XAMPP's own databases are not touched):
 
 ```bash
-npm run db:start              # keep this terminal open; data lives in ./.pgdata
+npm run db:start              # keep this terminal open; data lives in ./.mysqldata
 ```
 
 In a second terminal:
@@ -44,11 +44,13 @@ The seed is safe to re-run. It never overwrites existing content. Page content a
 | `npm run build` / `npm start` | Production build / server |
 | `npm run typecheck` | Route type generation + TypeScript |
 | `npm run lint` | ESLint |
-| `npm run db:start` | Embedded PostgreSQL on port 5434 |
+| `npm run db:start` | Private MariaDB from XAMPP on port 3307 |
 | `npm run db:migrate` | Create a new migration after editing `prisma/schema.prisma` |
 | `npm run db:deploy` | Apply migrations (production) |
 | `npm run db:seed` | Seed content |
 | `npm run db:studio` | Prisma Studio |
+| `npm run db:export` | Whole database as `brandbox-mysql.sql`, for phpMyAdmin |
+| `npx tsx scripts/copy-from-postgres.mts` | One-off: copies the old PostgreSQL content into MySQL |
 
 ---
 
@@ -120,7 +122,7 @@ The rate limiter is in-memory, which is fine for a single server. If you run sev
 
 You need:
 
-1. A PostgreSQL database, for example Neon, Supabase, Railway or RDS. Use a pooled connection string where available.
+1. A MySQL 8 or MariaDB 10.4+ database. In `DATABASE_URL`, write special characters in the password as percent codes (`@` is `%40`, `#` is `%23`, `/` is `%2F`).
 2. The environment variables from `.env.example`, set on the host. Use a new random `SESSION_SECRET` and set `NEXT_PUBLIC_SITE_URL` to the real domain.
 3. To build and start:
 
@@ -132,8 +134,10 @@ npm run build
 npm start
 ```
 
+**cPanel hosting (GoDaddy and similar):** needs Node.js 20.19+, 22.12+ or 24+. Create the database and its user in cPanel. To take the current content along, run `npm run db:export` and import the file in phpMyAdmin instead of running `migrate deploy` and `db:seed`; later updates still use `npx prisma migrate deploy`. The file contains enquiries and admin password hashes, so do not share it. Use Cloudinary for uploads, or an `UPLOAD_DIR` outside the app folder.
+
 **Vercel:** import the repository and add the environment variables. Set the build command to `prisma migrate deploy && npm run build`. Use Cloudinary for uploads.
 
 **VPS or Docker:** run the same commands behind a reverse proxy such as Nginx or Caddy that sets `X-Forwarded-For` and `X-Forwarded-Host`. Use Cloudinary, or keep `UPLOAD_DIR` on a persistent disk.
 
-The embedded PostgreSQL helper (`npm run db:start`) is for development only.
+The local database helper (`npm run db:start`) is for development only.
