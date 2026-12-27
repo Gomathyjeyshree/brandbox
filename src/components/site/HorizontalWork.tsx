@@ -9,7 +9,7 @@ import { ProjectCard, type CardProject } from "./ProjectCard";
 const SPEED = 46; // pixels a second
 
 /** Featured projects as a strip that moves by itself. It waits while hovered or focused, and can be dragged or swiped. */
-export function HorizontalWork({ projects, heading }: { projects: CardProject[]; heading: string }) {
+export function HorizontalWork({ projects, heading, link }: { projects: CardProject[]; heading: string; link: boolean }) {
   const box = useRef<HTMLDivElement>(null);
   const track = useRef<HTMLUListElement>(null);
   const reduce = useReducedMotion();
@@ -101,8 +101,8 @@ export function HorizontalWork({ projects, heading }: { projects: CardProject[];
           <button type="button" onClick={() => setChoice(!stopped)} aria-label={stopped ? "Play the moving photos" : "Pause the moving photos"} className="grid size-11 place-items-center rounded-full text-heading ring-2 ring-coral/70 transition-colors hover:bg-coral hover:text-on-accent">
             {stopped ? <Play className="ml-0.5 size-4 fill-current" aria-hidden /> : <Pause className="size-4 fill-current" aria-hidden />}
           </button>
-          <Link href="/work" className="group inline-flex items-center gap-3 font-bold text-heading">
-            Explore our work
+          <Link href={link ? "/work" : "/services"} className="group inline-flex items-center gap-3 font-bold text-heading">
+            {link ? "Explore our work" : "Explore our services"}
             <span className="grid size-11 place-items-center rounded-full bg-coral text-on-accent transition-transform group-hover:translate-x-1"><ArrowRight className="size-5" aria-hidden /></span>
           </Link>
         </div>
@@ -112,7 +112,7 @@ export function HorizontalWork({ projects, heading }: { projects: CardProject[];
           {Array.from({ length: copies }, (_, c) =>
             projects.map((p) => (
               <li key={`${c}-${p.slug}`} aria-hidden={c > 0 || undefined} className="w-[70vw] shrink-0 pr-5 sm:w-[42vw] lg:w-[min(27vw,400px)]">
-                <ProjectCard p={p} tabIndex={c > 0 ? -1 : undefined} sizes="(max-width: 640px) 70vw, (max-width: 1024px) 42vw, 400px" />
+                <ProjectCard p={p} link={link} tabIndex={c > 0 ? -1 : undefined} sizes="(max-width: 640px) 70vw, (max-width: 1024px) 42vw, 400px" />
               </li>
             )),
           )}

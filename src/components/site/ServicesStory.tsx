@@ -9,7 +9,8 @@ import { ArrowRight, Check, Play } from "lucide-react";
 import { LoopVideo } from "@/components/motion/LoopVideo";
 import { btnClass } from "@/components/ui/Button";
 import { FilmDialog, type FilmHandle } from "@/components/site/FilmDialog";
-import { serviceLook } from "@/components/site/serviceMedia";
+import { ClipCaption, Watermark } from "@/components/site/ClipOverlay";
+import { clipShots, serviceLook } from "@/components/site/serviceMedia";
 import { categorySlug, cn } from "@/lib/utils";
 
 gsap.registerPlugin(ScrollTrigger);
@@ -28,7 +29,7 @@ function Accent({ text }: { text: string }) {
 }
 
 /** Services page: a stage hero, then one row per service with a slanted film frame. Everything moves with the scroll. */
-export function ServicesStory({ services }: { services: StoryService[] }) {
+export function ServicesStory({ services, portfolio }: { services: StoryService[]; portfolio: boolean }) {
   const root = useRef<HTMLDivElement>(null);
   const film = useRef<FilmHandle>(null);
 
@@ -127,7 +128,7 @@ export function ServicesStory({ services }: { services: StoryService[] }) {
               className={cn("tone-wash relative grid items-center outline-none gap-10 py-12 lg:min-h-[560px] lg:py-10", i === 0 ? "lg:grid-cols-[minmax(0,58fr)_minmax(0,42fr)]" : left ? "lg:grid-cols-[minmax(0,56fr)_minmax(0,44fr)]" : "lg:grid-cols-[minmax(0,42fr)_minmax(0,58fr)]")}
             >
               {/* Slanted frame, running off the edge of the screen */}
-              <div data-frame className={cn("keep-dark relative h-[clamp(240px,58vw,480px)] [--sk:7deg] lg:[--sk:15deg]", left ? "lg:order-1" : "lg:order-2")}>
+              <div data-frame data-media className={cn("keep-dark relative h-[clamp(240px,58vw,480px)] [--sk:7deg] lg:[--sk:15deg]", left ? "lg:order-1" : "lg:order-2")}>
                 <div className={cn("group absolute inset-y-0 overflow-hidden rounded-[34px] bg-navy-deep shadow-[0_0_54px_-10px_rgb(var(--g-a6ec3b)/.55)] ring-2 ring-coral/80 transition-shadow duration-700 hover:shadow-[0_0_80px_-6px_rgb(var(--g-a6ec3b)/.8)]", left ? "-left-[14%] right-[7%] lg:right-[9%]" : "-right-[14%] left-[7%] lg:left-[9%]")} style={{ transform: "skewX(calc(var(--sk) * -1))" }}>
                   <div className="absolute inset-y-0 -inset-x-[16%]" style={{ transform: "skewX(var(--sk))" }}>
                     <div data-photo className="absolute inset-x-0 -inset-y-[9%]">
@@ -144,6 +145,8 @@ export function ServicesStory({ services }: { services: StoryService[] }) {
                     <Play className="ml-1 size-8 fill-current lg:size-9" aria-hidden />
                   </button>
                 )}
+                <ClipCaption shots={clipShots(s.videoUrl)} className={cn("top-4 lg:top-6", left ? "left-3 lg:left-8" : "left-[19%] lg:left-[calc(9%+92px)]")} />
+                <Watermark className={cn("top-4 lg:top-6 lg:size-12", left ? "right-[10%] lg:right-[11%]" : "right-4 lg:right-8")} />
                 {/* Glass label */}
                 <div data-label className={cn("pointer-events-none absolute bottom-4 flex max-w-[86%] items-center gap-4 rounded-l-[22px] rounded-r-full bg-[rgb(var(--g-071f22))]/85 py-2.5 pl-3 pr-9 backdrop-blur-md lg:bottom-6 lg:gap-5 lg:py-3.5 lg:pr-14", left ? "left-3 lg:left-8" : "left-[10%] lg:left-[12%]")}>
                   <span className="hex grid h-[58px] w-[52px] shrink-0 place-items-center bg-coral lg:h-[74px] lg:w-[66px]"><span className="hex grid h-[52px] w-[46px] place-items-center bg-[rgb(var(--g-0a2a2c))] lg:h-[67px] lg:w-[59px]"><Icon className="size-6 lg:size-8" strokeWidth={1.7} aria-hidden /></span></span>
@@ -180,7 +183,11 @@ export function ServicesStory({ services }: { services: StoryService[] }) {
                       </li>
                     ))}
                   </ul>
-                  <div data-rise className="mt-8"><Link href={link?.href ?? `/work?category=${categorySlug(s.category)}`} data-enquire={link?.href === "/contact" || undefined} className={btnClass("outline")}>{link?.text ?? `Explore ${s.title}`} <ArrowRight className="size-4" aria-hidden /></Link></div>
+                  <div data-rise className="mt-8">{link || !portfolio ? (
+                    <Link href="/contact" data-enquire={s.title} className={btnClass("outline")}>{link?.text ?? "Enquire Now"} <ArrowRight className="size-4" aria-hidden /></Link>
+                  ) : (
+                    <Link href={`/work?category=${categorySlug(s.category)}`} className={btnClass("outline")}>Explore {s.title} <ArrowRight className="size-4" aria-hidden /></Link>
+                  )}</div>
                 </div>
               </div>
 

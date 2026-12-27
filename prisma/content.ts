@@ -102,8 +102,8 @@ export const SERVICES: { slug: string; title: string; category: ProjectCategory;
     short: "We create amazing occasions and entertainment events through extraordinary event design, planning and production.",
     description: "We plan and execute extraordinary events that inspire, engage and leave a lasting impact.",
     points: ["Corporate Events & Conferences", "Entertainment & Live Events", "Brand Activation & Promotions", "Event Production & Setup"],
-    img: "/showcase/panel-events.jpg",
-    video: "/video/service-events.mp4",
+    img: "/showcase/work-events.jpg",
+    video: "/video/work-events.mp4",
   },
   {
     slug: "branding",
@@ -112,8 +112,8 @@ export const SERVICES: { slug: string; title: string; category: ProjectCategory;
     short: "We do all kinds of ACP, acrylic, in-shop and customised branding works.",
     description: "Stand out with innovative branding solutions that connect and create impact.",
     points: ["ACP Branding", "Acrylic Branding", "In-shop Branding", "Customised Branding"],
-    img: "/showcase/panel-branding.jpg",
-    video: "/video/service-branding.mp4",
+    img: "/showcase/work-branding.jpg",
+    video: "/video/work-branding.mp4",
   },
   {
     slug: "exhibitions",
@@ -122,8 +122,8 @@ export const SERVICES: { slug: string; title: string; category: ProjectCategory;
     short: "Exhibitions are major events for any company, and we fully understand the need for a return on investment. Every stall is designed and constructed by our experienced designers.",
     description: "Design and build stunning exhibition stalls that attract, engage and convert.",
     points: ["Exhibition Stall Design", "Exhibition Stall Construction", "Custom Exhibition Booths", "Branded Exhibition Spaces"],
-    img: "/showcase/panel-exhibitions.jpg",
-    video: "/video/service-exhibitions.mp4",
+    img: "/showcase/work-exhibitions.jpg",
+    video: "/video/work-exhibitions.mp4",
   },
   {
     slug: "brand-activation",
@@ -132,8 +132,8 @@ export const SERVICES: { slug: string; title: string; category: ProjectCategory;
     short: "Our ONE ON ONE campaigns take your product right to where your customers are, with friendly promoters, demos and street-level outreach.",
     description: "Engage your customers with impactful on-ground activations and promotions.",
     points: ["One-on-One Campaigns", "Retail & Outdoor Activations", "Promotional Activities", "Consumer Engagement"],
-    img: "/showcase/panel-btl.jpg",
-    video: "/video/service-btl.mp4",
+    img: "/showcase/work-activation.jpg",
+    video: "/video/work-activation.mp4",
   },
   {
     slug: "digital-marketing",
@@ -142,7 +142,7 @@ export const SERVICES: { slug: string; title: string; category: ProjectCategory;
     short: "Social media, content and online campaigns that keep your brand in front of people every day.",
     description: "Reach people where they scroll, with content and campaigns that carry your brand online.",
     points: ["Social Media Marketing", "Content & Reels", "Online Ad Campaigns", "Search Visibility"],
-    img: "/showcase/digital-feed.jpg",
-    video: "/video/service-digital.mp4",
+    img: "/showcase/work-digital.jpg",
+    video: "/video/work-digital.mp4",
   },
 ];

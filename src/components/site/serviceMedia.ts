@@ -25,7 +25,16 @@ const BY_SLUG: Record<string, Look> = {
 };
 
 /** The built-in clips have a small version for the home panels, where several play at once. Clips set in the admin are used as they are. */
-export const panelClip = (url: string) => url.replace(/^(\/video\/service-(?:events|branding|exhibitions|btl|digital))\.mp4$/, "$1-sm.mp4");
+export const panelClip = (url: string) => url.replace(/^(\/video\/work-(?:events|branding|exhibitions|activation|digital))\.mp4$/, "$1-sm.mp4");
+
+/** What each shot of a built-in clip shows, in order (scripts/service-clips.mjs). Clips set in the admin have no captions, and the digital one labels itself. */
+const SHOTS: Record<string, string[]> = {
+  "/video/work-events.mp4": ["Corporate events", "Anniversary celebrations", "Live entertainment", "Conferences", "Ballroom setups"],
+  "/video/work-branding.mp4": ["Building front branding", "Wall branding", "Acrylic letter signs", "Standees and displays", "Showroom branding"],
+  "/video/work-exhibitions.mp4": ["Stall design and build", "Custom booths", "Branded stall interiors", "Lit signage and displays", "Meeting spaces"],
+  "/video/work-activation.mp4": ["Walking board campaigns", "Mall kiosks", "Promoters and demos", "On-ground promotions"],
+};
+export const clipShots = (url: string | null) => (url ? SHOTS[url] : undefined);
 
 /** Icon, headline and film for a service. A service added in the admin falls back to its category. */
 export const serviceLook = (s: { slug: string; category: string }): Look => BY_SLUG[s.slug] ?? BY_CATEGORY[s.category] ?? { icon: Tag };

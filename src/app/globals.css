@@ -161,7 +161,7 @@ p {
 }
 
 /* Public site, two themes. The colour names are re-pointed here, inside .site only, so the admin panel keeps its own look.
-   "coral" is the primary accent (lime). "white" is the foreground colour: white on dark, deep green on light.
+   "coral" is the primary accent (teal). "white" is the foreground colour: white on dark, deep green on light.
    .keep-dark holds the dark colours in either theme, for anything that sits on a photo; so does anything with an ink background. */
 html:has(.site) {
   background: rgb(var(--g-020d0d));
@@ -215,6 +215,36 @@ html:has(.site) {
   .site .keep-dark {
     color-scheme: dark;
     color: #fff;
+  }
+}
+/* Header background. The logo keeps its original navy and teal, which only read on a light ground, so in the dark theme
+   the bar is light up to the end of the logo and then runs through teal into the page's dark. */
+.site-header {
+  --logo: 154px; /* the logo's width: its height in Header.tsx x 30/7 */
+  --run: 0.55; /* length of the fade */
+  --end: calc(max(0px, (100vw - 1600px) / 2) + var(--wrap-pad) + var(--logo));
+  background: linear-gradient(
+    90deg,
+    rgb(var(--g-f7fbf2)) 0,
+    rgb(var(--g-dcf4ea)) var(--end),
+    #8fd8d2 calc(var(--end) + 70px * var(--run)),
+    #1f8d88 calc(var(--end) + 160px * var(--run)),
+    rgb(var(--g-0a3b35)) calc(var(--end) + 270px * var(--run)),
+    rgb(var(--g-041312)) calc(var(--end) + 400px * var(--run))
+  );
+}
+html[data-theme="light"] .site-header {
+  background: linear-gradient(90deg, rgb(var(--g-f7fbf2)) 30%, rgb(var(--g-dcf4ea)));
+}
+@media (width >= 48rem) {
+  .site-header {
+    --logo: 206px;
+    --run: 1;
+  }
+}
+@media (64rem <= width < 80rem) {
+  .site-header {
+    --logo: 172px;
   }
 }
 html[data-theme="light"]:has(.site) {

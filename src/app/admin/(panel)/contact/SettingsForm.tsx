@@ -17,7 +17,7 @@ export function SettingsForm({ s }: { s: (SiteSettings & { socialLinks: SocialLi
         </div>
         <TextArea label="Footer text" name="footerText" defaultValue={s?.footerText} state={state} rows={2} required />
         <TextInput label="Business hours" name="hours" defaultValue={s?.hours} state={state} hint="e.g. Monday–Saturday, 10 AM–6 PM" />
-        <Checkbox label="Show Portfolio in the menu" name="showPortfolio" defaultChecked={s?.showPortfolio ?? false} hint="Adds the Portfolio link to the header and footer. While it is off, the page is still reachable from the project photos on the home page." />
+        <Checkbox label="Show the Portfolio pages on the site" name="showPortfolio" defaultChecked={s?.showPortfolio ?? false} hint="Off: the portfolio and project pages are hidden, nothing links to them, and old links open the Services page. Projects stay editable here." />
       </Panel>
       <Panel title="Contact details">
         <div className="grid gap-4 md:grid-cols-2">

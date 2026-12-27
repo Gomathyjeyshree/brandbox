@@ -1,4 +1,4 @@
-import { getAbout, getHome, getSettings } from "@/lib/data/public";
+import { getAbout, getHome, getProjects, getSettings } from "@/lib/data/public";
 import { pageMetadata } from "@/lib/seo-metadata";
 import { asList, type Stat, type TitleText } from "@/lib/utils";
 import { AboutHero } from "@/components/site/AboutHero";
@@ -15,7 +15,7 @@ import { AboutPurpose } from "@/components/site/AboutPurpose";
 export const generateMetadata = () => pageMetadata("about");
 
 export default async function AboutPage() {
-  const [about, home, settings] = await Promise.all([getAbout(), getHome(), getSettings()]);
+  const [about, home, settings, projects] = await Promise.all([getAbout(), getHome(), getSettings(), getProjects()]);
   if (!about || !home || !settings) return null;
   const highlights = asList<TitleText>(about.highlights);
   const steps = asList<TitleText>(about.processSteps);
@@ -23,7 +23,7 @@ export default async function AboutPage() {
 
   return (
     <>
-      <AboutHero heading={about.heading} intro={about.intro} stats={asList<Stat>(home.stats)} />
+      <AboutHero heading={about.heading} intro={about.intro} stats={asList<Stat>(home.stats)} photos={projects.flatMap((p) => p.images[0]?.url ?? [])} />
 
       <PageFlow variant="strands">
       {/* Story */}

@@ -6,7 +6,7 @@ import { ProjectCard, type CardProject } from "@/components/site/ProjectCard";
 import { SectionHead } from "@/components/site/SectionHead";
 
 /** Projects in a swipeable row with previous / next buttons. */
-export function WorkStrip({ projects }: { projects: CardProject[] }) {
+export function WorkStrip({ projects, link }: { projects: CardProject[]; link: boolean }) {
   const track = useRef<HTMLUListElement>(null);
   if (!projects.length) return null;
   const move = (d: number) => {
@@ -25,7 +25,7 @@ export function WorkStrip({ projects }: { projects: CardProject[] }) {
         <SectionHead eyebrow="Portfolio" title="Projects we are *proud of*" text="Explore our diverse range of projects across events, branding and more." action={<div className="flex gap-3"><button type="button" onClick={() => move(-1)} aria-label="Previous projects" className={arrow}><ChevronLeft className="size-6" aria-hidden /></button><button type="button" onClick={() => move(1)} aria-label="Next projects" className={arrow}><ChevronRight className="size-6" aria-hidden /></button></div>} />
         <ul ref={track} className="mt-10 flex snap-x snap-mandatory gap-5 overflow-x-auto px-1 pb-3 pt-1 [scrollbar-width:none]">
           {projects.map((p) => (
-            <li key={p.slug} className="w-[80%] shrink-0 snap-start sm:w-[46%] lg:w-[31.8%]"><ProjectCard p={p} aspect="aspect-[16/10]" sizes="(max-width:640px) 80vw, (max-width:1024px) 46vw, 380px" /></li>
+            <li key={p.slug} className="w-[80%] shrink-0 snap-start sm:w-[46%] lg:w-[31.8%]"><ProjectCard p={p} link={link} aspect="aspect-[16/10]" sizes="(max-width:640px) 80vw, (max-width:1024px) 46vw, 380px" /></li>
           ))}
         </ul>
       </div>

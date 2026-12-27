@@ -5,8 +5,9 @@ import { Reveal } from "@/components/motion/Reveal";
 import { LoopVideo } from "@/components/motion/LoopVideo";
 import { Logo } from "@/components/ui/Logo";
 import { btnClass } from "@/components/ui/Button";
-import { panelClip, serviceLook } from "@/components/site/serviceMedia";
-import { categorySlug, cn } from "@/lib/utils";
+import { ClipCaption, Watermark } from "@/components/site/ClipOverlay";
+import { clipShots, panelClip, serviceLook } from "@/components/site/serviceMedia";
+import { cn } from "@/lib/utils";
 
 type Service = { id: string; slug: string; title: string; shortDescription: string; imageUrl: string; videoUrl: string | null; category: string };
 
@@ -59,20 +60,22 @@ export function ServicePanels({ services, intro }: { services: Service[]; intro:
 
       <div className={cn("flex flex-wrap justify-center border-t border-coral/60", spare === 0 && "border-b")}>
         {services.map((s, i) => {
-          const { icon: Icon, link } = serviceLook(s);
+          const { icon: Icon } = serviceLook(s);
           return (
             <article key={s.id} data-panel style={{ ["--tone" as string]: TONE[i % TONE.length] }} className={cn("group relative flex w-full flex-col border-b border-coral/60 bg-[linear-gradient(180deg,rgb(var(--g-041b1a)),rgb(var(--g-020d0d)))] light:bg-[linear-gradient(180deg,#fff_45%,color-mix(in_srgb,var(--tone)_34%,#fff))] sm:w-1/2 sm:border-r", row === 5 ? "xl:w-1/5" : "xl:w-1/4", spare > 0 && i === services.length - spare && "xl:border-l")}>
-              <div className="relative aspect-[4/3] overflow-hidden">
+              <Link href={`/services#${s.slug}`} tabIndex={-1} aria-hidden data-media className="relative block aspect-[4/3] overflow-hidden">
                 <Image src={s.imageUrl} alt="" fill sizes="(min-width:1280px) 25vw, (min-width:640px) 50vw, 100vw" className="object-cover transition-transform duration-700 group-hover:scale-105" />
                 {s.videoUrl && <LoopVideo src={panelClip(s.videoUrl)} calm />}
                 <div className="absolute inset-x-0 bottom-0 h-1/3 bg-gradient-to-t from-[rgb(var(--g-041b1a))] to-transparent light:from-snow" />
-              </div>
+                <ClipCaption shots={clipShots(s.videoUrl)} className="left-4 top-4" />
+                <Watermark className="right-4 top-4" />
+              </Link>
               <Reveal delay={i * 0.08} className="relative -mt-14 flex flex-1 flex-col px-6 pb-10 xl:px-5 2xl:px-8">
                 <Icon className="size-16 text-coral drop-shadow-[0_2px_10px_rgba(0,0,0,.6)] light:drop-shadow-none" strokeWidth={1.5} aria-hidden />
                 <h3 className="mt-4 text-[clamp(24px,1.8vw,31px)] font-extrabold">{s.title}</h3>
                 <p className="mb-7 mt-3 text-[17px] leading-relaxed text-white/85">{s.shortDescription}</p>
-                <Link href={link?.href ?? `/work?category=${categorySlug(s.category)}`} data-enquire={link?.href === "/contact" || undefined} aria-label={link ? `${link.text}: ${s.title}` : `Explore ${s.title} projects`} className={btnClass("outline", "mt-auto self-start")}>
-                  {link?.text ?? "Explore Projects"} <ArrowRight className="size-4" aria-hidden />
+                <Link href={`/services#${s.slug}`} aria-label={`Explore ${s.title}`} className={btnClass("outline", "mt-auto self-start after:absolute after:inset-0")}>
+                  Explore Service <ArrowRight className="size-4" aria-hidden />
                 </Link>
               </Reveal>
             </article>

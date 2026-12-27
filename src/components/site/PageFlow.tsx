@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { useAccent, useTheme } from "@/components/site/theme";
+import { useTheme } from "@/components/site/theme";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -15,7 +15,7 @@ type Variant = "line" | "strands";
 /** Line widths and colours, widest first, which together read as a glow. */
 const LINE = [[18, "a6ec3b", 0.09], [8, "a6ec3b", 0.2], [2.5, "c8ff6b", 1]] as const;
 const LINE_ON_LIGHT = [[18, "7fc71c", 0.16], [8, "7fc71c", 0.34], [3, "69ad0c", 1]] as const;
-/** The page line in the accent the visitor has chosen (see accents.css); a canvas needs the colours worked out. */
+/** The page line in the site's accent (see accents.css); a canvas needs the colours worked out. */
 const lineGlow = (light: boolean): Strand["glow"] => {
   const css = getComputedStyle(document.documentElement);
   return (light ? LINE_ON_LIGHT : LINE).map(([w, shade, a]) => [w, `rgb(${css.getPropertyValue(`--g-${shade}`)} / ${a})`]);
@@ -94,7 +94,6 @@ function buildThread(root: HTMLElement, variant: Variant, colors: string[]): Thr
 export function PageFlow({ children, variant = "line", colors = LOGO }: { children: React.ReactNode; variant?: Variant; colors?: string[] }) {
   const root = useRef<HTMLDivElement>(null);
   const light = useTheme() === "light";
-  const accent = useAccent();
   const palette = colors.join(",");
   const canvas = useRef<HTMLCanvasElement>(null);
   const [thread, setThread] = useState<Thread | null>(null);
@@ -220,7 +219,7 @@ export function PageFlow({ children, variant = "line", colors = LOGO }: { childr
       gsap.ticker.remove(draw);
       window.removeEventListener("resize", onResize);
     };
-  }, [thread, light, accent]);
+  }, [thread, light]);
 
   return (
     <div ref={root} className="flow relative isolate overflow-x-clip">

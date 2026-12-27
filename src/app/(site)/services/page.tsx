@@ -1,5 +1,5 @@
 import Image from "next/image";
-import { getClients, getFeaturedProjects, getServices } from "@/lib/data/public";
+import { getClients, getFeaturedProjects, getServices, getSettings } from "@/lib/data/public";
 import { pageMetadata } from "@/lib/seo-metadata";
 import { ServicesStory } from "@/components/site/ServicesStory";
 import { WorkStrip } from "@/components/site/WorkStrip";
@@ -11,12 +11,14 @@ import { ButtonLink } from "@/components/ui/Button";
 export const generateMetadata = () => pageMetadata("services");
 
 export default async function ServicesPage() {
-  const [services, projects, clients] = await Promise.all([getServices(), getFeaturedProjects(), getClients()]);
+  const [services, projects, clients, settings] = await Promise.all([getServices(), getFeaturedProjects(), getClients(), getSettings()]);
+
+  const portfolio = settings?.showPortfolio ?? false;
 
   return (
     <>
-      <ServicesStory services={services.map((s) => ({ id: s.id, slug: s.slug, title: s.title, description: s.description, points: s.points, imageUrl: s.imageUrl, videoUrl: s.videoUrl, category: s.category }))} />
-      <WorkStrip projects={projects} />
+      <ServicesStory portfolio={portfolio} services={services.map((s) => ({ id: s.id, slug: s.slug, title: s.title, description: s.description, points: s.points, imageUrl: s.imageUrl, videoUrl: s.videoUrl, category: s.category }))} />
+      <WorkStrip projects={projects} link={portfolio} />
 
       {clients.length > 0 && (
         <section aria-label="Our clients" className="bg-navy-deep pb-16">

@@ -19,9 +19,6 @@ const NAV = [
   { href: "/contact", label: "Contact" },
 ];
 
-/** Routes whose first section is a full-colour banner. */
-const BANNER_PAGES = new Set(["/", "/about", "/services", "/work", "/contact"]);
-
 type HeaderProps = { phone: string; showPortfolio: boolean };
 
 /**
@@ -46,7 +43,7 @@ function HeaderBar({ phone, showPortfolio, pathname }: HeaderProps & { pathname:
   const [open, setOpen] = useState(false);
 
   useEffect(() => {
-    // The header stays on screen on every page; it only turns solid once you scroll.
+    // The header stays on screen on every page; scrolling only adds its shadow.
     const on = () => setScrolled(window.scrollY > 40);
     on();
     window.addEventListener("scroll", on, { passive: true });
@@ -67,15 +64,13 @@ function HeaderBar({ phone, showPortfolio, pathname }: HeaderProps & { pathname:
   }, [open]);
 
   const active = (href: string) => (href === "/" ? pathname === "/" : pathname.startsWith(href));
-  // Pages that open with a full-colour banner (or the home film): the header floats transparently over it until you scroll.
-  const overHero = BANNER_PAGES.has(pathname) && !scrolled && !open;
 
   return (
     <>
       <header
         className={cn(
-          "fixed inset-x-0 top-0 z-[100] transition-[transform,background-color,box-shadow] duration-500",
-          overHero ? "bg-transparent" : scrolled || open ? "bg-paper/90 shadow-[0_1px_0_var(--color-line)] backdrop-blur-xl" : "bg-paper/60 backdrop-blur-md",
+          "site-header fixed inset-x-0 top-0 z-[100] transition-shadow duration-500",
+          (scrolled || open) && "shadow-[0_10px_30px_-12px_rgb(0_0_0/.45)]",
         )}
       >
         <div className="wrap flex h-20 items-center justify-between gap-4 lg:grid lg:grid-cols-[1fr_auto_1fr]">
@@ -105,7 +100,7 @@ function HeaderBar({ phone, showPortfolio, pathname }: HeaderProps & { pathname:
           <div className="flex items-center gap-2.5 justify-self-end sm:gap-3">
             <ThemeToggle />
             <Magnetic className="hidden sm:inline-flex">
-              <Link href="/contact" data-enquire className={btnClass("coral", cn("min-h-12 whitespace-nowrap px-5 text-[16px] lg:px-4 lg:text-[15px] xl:px-5 xl:text-[16px]", overHero && "shadow-soft"))}>
+              <Link href="/contact" data-enquire className={btnClass("coral", "min-h-12 whitespace-nowrap px-5 text-[16px] lg:px-4 lg:text-[15px] xl:px-5 xl:text-[16px]")}>
                 {CTA_TEXT}
               </Link>
             </Magnetic>

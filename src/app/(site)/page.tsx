@@ -34,7 +34,7 @@ export default async function HomePage() {
         tags={home.heroTags}
         services={services.map(({ slug, title }) => ({ slug, title }))}
         primary={{ text: home.primaryCtaText, href: home.primaryCtaHref }}
-        secondary={{ text: home.secondaryCtaText, href: home.secondaryCtaHref }}
+        secondary={settings.showPortfolio || !home.secondaryCtaHref.startsWith("/work") ? { text: home.secondaryCtaText, href: home.secondaryCtaHref } : { text: "Explore our services", href: "/services" }}
       />
 
       <PageFlow>
@@ -75,7 +75,7 @@ export default async function HomePage() {
         </section>
       )}
 
-      <HorizontalWork projects={featured} heading={home.featuredHeading} />
+      <HorizontalWork projects={featured} heading={home.featuredHeading} link={settings.showPortfolio} />
 
       {/* Clientele */}
       {clients.length > 0 && (

@@ -15,7 +15,7 @@ const DIR = "/film/home-2";
 
 /** What the film shows, and from which second. Each chapter carries the name of the service it shows. */
 const CHAPTERS = [
-  { from: 0, name: "Event Planning", line: "From bare ground to a full house: planned, built and run by one team.", tone: "#a6ec3b", find: /event/i },
+  { from: 0, name: "Event Planning", line: "From bare ground to a full house: planned, built and run by one team.", tone: "#1fbcb7", find: /event/i },
   { from: 15.4, name: "Exhibitions", line: "Stalls designed and built to stop people and start conversations.", tone: "#f58342", find: /exhib/i },
   { from: 23.9, name: "Branding", line: "Arches, flags and signs that make your brand impossible to miss.", tone: "#35b6e6", find: /^(?!.*(vehicle|digital)).*brand(?!.*activ)/i },
   { from: 28.4, name: "Brand Activation", line: "Board walkers and promoters who bring your brand face to face with people.", tone: "#fec951", find: /activation/i },

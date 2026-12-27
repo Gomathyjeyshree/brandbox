@@ -1,4 +1,5 @@
 import { Suspense } from "react";
+import { redirect } from "next/navigation";
 import { getProjects, getSettings } from "@/lib/data/public";
 import { pageMetadata } from "@/lib/seo-metadata";
 import { CATEGORIES, CATEGORY_COLOR } from "@/lib/utils";
@@ -13,6 +14,7 @@ export const generateMetadata = () => pageMetadata("work");
 
 export default async function WorkPage() {
   const [projects, settings] = await Promise.all([getProjects(), getSettings()]);
+  if (!settings?.showPortfolio) redirect("/services"); // switched off in Admin → Contact & settings
 
   // Every figure below is counted from the published projects, nothing is typed in by hand.
   // A joint project ("Tata Motors · Shell") counts each brand once.

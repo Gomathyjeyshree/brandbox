@@ -1,9 +1,9 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { notFound } from "next/navigation";
+import { notFound, redirect } from "next/navigation";
 import { Suspense } from "react";
 import { ArrowLeft } from "lucide-react";
-import { getProject, getProjectSlugs, getRelatedProjects, getSeo } from "@/lib/data/public";
+import { getProject, getProjectSlugs, getRelatedProjects, getSeo, getSettings } from "@/lib/data/public";
 import { projectSeo } from "@/lib/seo";
 import { buildMetadata } from "@/lib/seo-metadata";
 import { categoryLabel, categorySlug } from "@/lib/utils";
@@ -27,7 +27,8 @@ export async function generateMetadata({ params }: PageProps<"/work/[slug]">): P
   return buildMetadata(seo, { path: `/work/${p.slug}`, type: "article", image: cover, ...projectSeo(p, categoryLabel(p.category), seo.siteName) });
 }
 
-export default function ProjectPage({ params }: PageProps<"/work/[slug]">) {
+export default async function ProjectPage({ params }: PageProps<"/work/[slug]">) {
+  if (!(await getSettings())?.showPortfolio) redirect("/services");
   return (
     <Suspense fallback={<div className="wrap min-h-screen pt-40"><div className="h-20 w-2/3 animate-pulse rounded-2xl bg-card" /></div>}>
       <Project params={params} />
