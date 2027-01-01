@@ -1,8 +1,28 @@
 import { PrismaMariaDb } from "@prisma/adapter-mariadb";
 
+const isLocal = (host: string) => /^(localhost|127\.0\.0\.1)$/.test(host);
+
+/** GoDaddy Node.js hosting sets DB_HOST, DB_PORT, DB_NAME, DB_USER and DB_PASSWORD itself. */
+function hostedAdapter() {
+  const { DB_HOST, DB_PORT, DB_NAME, DB_USER, DB_PASSWORD } = process.env;
+  if (!DB_HOST || !DB_NAME || !DB_USER) throw new Error("Set DATABASE_URL, or DB_HOST, DB_NAME and DB_USER");
+  const local = isLocal(DB_HOST);
+  return new PrismaMariaDb({
+    host: DB_HOST.replace(/^localhost$/, "127.0.0.1"),
+    port: Number(DB_PORT || 3306),
+    user: DB_USER,
+    password: DB_PASSWORD,
+    database: DB_NAME,
+    connectionLimit: 5,
+    allowPublicKeyRetrieval: local,
+    // Encrypted, but not verified: the host publishes no CA bundle or hostname to check against
+    ...(local ? {} : { ssl: { rejectUnauthorized: false } }),
+  });
+}
+
 /** Connects Prisma to MySQL or MariaDB. Also used by the seed and the scripts, so it must not import "server-only". */
 export function dbAdapter(connection = process.env.DATABASE_URL) {
-  if (!connection) throw new Error("DATABASE_URL is not set");
+  if (!connection) return hostedAdapter();
   const url = new URL(connection);
   if (!/^(mysql|mariadb):$/.test(url.protocol)) throw new Error("DATABASE_URL must start with mysql://");
   return new PrismaMariaDb({
@@ -14,6 +34,6 @@ export function dbAdapter(connection = process.env.DATABASE_URL) {
     // Shared hosting allows few connections per user. Raise it with ?connection_limit=10
     connectionLimit: Number(url.searchParams.get("connection_limit") || 5),
     // MySQL 8 logs in with a public key when the connection is not encrypted; only asked for on this machine
-    allowPublicKeyRetrieval: /^(localhost|127\.0\.0\.1)$/.test(url.hostname),
+    allowPublicKeyRetrieval: isLocal(url.hostname),
   });
 }
