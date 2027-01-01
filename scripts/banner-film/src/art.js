@@ -44,7 +44,6 @@ export function led(g, w, h, s, mode, say = ["Your brand.", "Live."]) {
   for (let i = 0; i < 40; i++) { const x = ((i * 137.5) % 100) / 100, y = (((i * 61.8) % 100) / 100 + s * 0.05 * (1 + (i % 3))) % 1; g.globalAlpha = 0.5; g.fillStyle = i % 2 ? LIME : "#7ff0e0"; g.beginPath(); g.arc(x * w, (1 - y) * h, 2 + (i % 4), 0, 7); g.fill(); }
   g.globalAlpha = 1; const u = clamp01(s * 0.55), e = (a) => 1 - Math.pow(1 - clamp01((u - a) / 0.45), 3); // the lines slide up, one after another
   [[say[0], 0.44, "#fff", 0], [say[1], 0.66, LIME, 0.25]].forEach(([line, y, col, a]) => { const p = e(a); g.globalAlpha = p; txt(g, line, w / 2, h * (y + 0.12 * (1 - p)), h * 0.215, col, 800, "center"); });
-  g.globalAlpha = 0.9 * e(0.5); lock(g, w / 2, h * 0.86, h * 0.045, "#fff", "#2ed6cf");
   g.restore();
 }
 const clamp01 = (x) => Math.min(1, Math.max(0, x));

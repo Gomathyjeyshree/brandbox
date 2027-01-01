@@ -5,7 +5,7 @@ import fs from "node:fs";
 import path from "node:path";
 
 const [src, ffmpeg = "ffmpeg"] = process.argv.slice(2);
-const OUT = "public/film/home-2", FPS = 24, FADE = 0.6, SOCIAL = 5;
+const OUT = "public/film/home-3", FPS = 24, FADE = 0.6, SOCIAL = 5;
 fs.mkdirSync(OUT, { recursive: true });
 const run = (...args) => {
   const r = spawnSync(ffmpeg, ["-v", "error", "-y", ...args], { encoding: "utf8" });
@@ -27,7 +27,7 @@ for (const [from, to, size, crop] of [
     `[1:v]${crop}scale=${size},format=yuv420p,settb=AVTB,trim=0:${SOCIAL},setpts=PTS-STARTPTS[social];` +
     `[f][social]xfade=duration=${FADE}:offset=${a}[x];[x][again]xfade=duration=${FADE}:offset=${b},trim=${FADE}:${b + FADE},setpts=PTS-STARTPTS[v]`;
   run("-framerate", `${FPS}`, "-i", path.join(dir, "%04d.jpg"), "-framerate", `${FPS}`, "-i", path.join(src, "social/%04d.jpg"), "-filter_complex", graph, "-map", "[v]", "-an",
-    "-c:v", "libx264", "-preset", "slow", "-crf", to === "wide" ? "24" : "25", "-g", "48", "-threads", "4", "-movflags", "+faststart", file);
+    "-c:v", "libx264", "-pix_fmt", "yuv420p", "-preset", "slow", "-crf", to === "wide" ? "24" : "25", "-g", "48", "-threads", "4", "-movflags", "+faststart", file);
   run("-i", file, "-frames:v", "1", "-q:v", "4", path.join(OUT, `${to}.jpg`));
   console.log(to, n, "frames", (film + SOCIAL - 2 * FADE).toFixed(1) + "s", (fs.statSync(file).size / 1e6).toFixed(1) + "MB");
 }

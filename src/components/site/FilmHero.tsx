@@ -11,7 +11,7 @@ import { cn } from "@/lib/utils";
  * The film: a 3D scene rendered to video (scripts/banner-film). `wide` is for landscape screens, `tall` for phones.
  * A new film needs a new folder name, because browsers keep these files for a year.
  */
-const DIR = "/film/home-2";
+const DIR = "/film/home-3";
 
 /** What the film shows, and from which second. Each chapter carries the name of the service it shows. */
 const CHAPTERS = [
