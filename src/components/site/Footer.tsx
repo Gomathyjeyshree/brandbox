@@ -1,6 +1,5 @@
 import Link from "next/link";
 import {
-  ArrowUpRight,
   CalendarDays,
   Clock,
   MapPin,
@@ -31,7 +30,6 @@ const SERVICE_ICON: Record<string, LucideIcon> = {
   branding: Palette,
 };
 
-/** Four columns from tablets up; on phones a short, centred footer: logo, text, social icons, pages, addresses, copyright. */
 export async function Footer() {
   const [s, services, year] = await Promise.all([getSettings(), getServices(), currentYear()]);
   if (!s) return null;
@@ -42,35 +40,9 @@ export async function Footer() {
       <div className="pattern-hex pointer-events-none absolute inset-0 -z-10 opacity-60 [mask-image:radial-gradient(70%_60%_at_85%_35%,#000,transparent)]" aria-hidden />
       <div className="pointer-events-none absolute inset-x-0 bottom-0 -z-10 h-[520px] bg-[radial-gradient(60%_100%_at_50%_100%,rgb(var(--g-a6ec3b)/.2),transparent)]" aria-hidden />
       <div className="logo-bar h-1.5" aria-hidden />
-      {/* The logo's navy lettering needs a light ground: a green stage light behind it, as at the start of the header */}
-      <div className="footer-light pointer-events-none absolute inset-x-0 top-1.5 -z-10 h-[300px] light:hidden" aria-hidden />
-
-      {/* Phones */}
-      <div className="wrap flex flex-col items-center pb-7 pt-10 text-center md:hidden">
-        <Logo title={s.companyName} className="h-13" />
-        <p className="mt-14 max-w-[34ch] text-[17px] leading-relaxed light:mt-6">{s.footerText}</p>
-        <SocialIcons links={s.socialLinks} />
-        <nav aria-label="Footer" className="mt-7">
-          <ul className="flex flex-wrap justify-center gap-x-8 gap-y-1">
-            {explore.map(([h, l]) => (
-              <li key={h} className={h === "/contact" ? "foot-contact" : undefined}>
-                <Link href={h} className="inline-flex min-h-11 items-center gap-1.5 text-[18px] font-bold text-white hover:text-coral">{l} <ArrowUpRight className="size-[18px] text-coral" aria-hidden /></Link>
-              </li>
-            ))}
-          </ul>
-        </nav>
-        <ul className="foot-contact mt-6 grid gap-2.5 text-[15px] leading-relaxed">
-          {offices.map((o) => (
-            <li key={o.name}>
-              <address className="not-italic"><span className="font-bold text-white">{o.name}:</span> {o.map ? <a href={o.map} target="_blank" rel="noopener noreferrer">{o.address}</a> : o.address}</address>
-            </li>
-          ))}
-        </ul>
-        <p className="mt-7 w-full border-t border-line px-16 pt-5 text-[15px] text-white/80">{s.companyName} © {year}. All rights reserved.</p>
-      </div>
 
       {/* Four columns that start on one line: brand, offices, pages, services */}
-      <div className="foot-cols wrap hidden md:grid gap-x-10 gap-y-10 pb-10 pt-12 md:grid-cols-2 xl:grid-cols-[1.05fr_1.1fr_auto_auto] xl:gap-x-14">
+      <div className="foot-cols wrap grid gap-x-10 gap-y-10 pb-10 pt-12 sm:grid-cols-2 xl:grid-cols-[1.05fr_1.1fr_auto_auto] xl:gap-x-14">
         <div>
           <Logo title={s.companyName} className="h-12" />
           <p className="mt-4 max-w-[34ch] text-[16px] leading-relaxed">{s.footerText}</p>
@@ -130,7 +102,7 @@ export async function Footer() {
         </div>
       </div>
 
-      <div className="wrap max-md:hidden">
+      <div className="wrap">
         <div className="grid items-center justify-items-center gap-5 border-t border-line py-6 text-[15px] text-white/85 md:grid-cols-[1fr_auto_1fr]">
           <span className="text-center md:justify-self-start md:text-left">© {year} {s.companyName}. {s.tagline}</span>
           <FooterMark />
