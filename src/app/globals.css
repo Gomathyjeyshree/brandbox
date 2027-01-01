@@ -531,8 +531,19 @@ html[data-theme="light"] .site .pattern-hex {
 
 /* The contact page shows the addresses itself, so its footer leaves them out */
 .site:has(.contact-page) .foot-contact { display: none; }
+@media (min-width: 1280px) {
+  .site:has(.contact-page) .foot-cols { grid-template-columns: 1fr auto auto; column-gap: 7rem; }
+}
 
-/* The light behind the footer logo in the dark theme */
+/* The green light behind the footer logo in the dark theme: over the first column, or from the middle on phones */
 .footer-light {
-  background: radial-gradient(min(430px, 92vw) 205px at 50% 0, #fbfdf6 0 52%, #e6f6c0 64%, #a0d422 78%, rgb(160 212 34 / 0.28) 90%, transparent);
+  --fx: 50%;
+  --fw: 250px;
+  background: radial-gradient(var(--fw) 112px at var(--fx) 46px, #f4fbe2 0 30%, #dcf1a8 46%, rgb(160 212 34 / 0.75) 66%, rgb(160 212 34 / 0.2) 86%, transparent);
+}
+@media (min-width: 768px) {
+  .footer-light {
+    --fx: calc(max(0px, (100vw - 1680px) / 2) + 11.5vw);
+    --fw: 300px;
+  }
 }
