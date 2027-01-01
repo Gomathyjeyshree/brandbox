@@ -41,11 +41,11 @@ export async function Footer() {
       <div className="pointer-events-none absolute inset-x-0 bottom-0 -z-10 h-[520px] bg-[radial-gradient(60%_100%_at_50%_100%,rgb(var(--g-a6ec3b)/.2),transparent)]" aria-hidden />
       <div className="logo-bar h-1.5" aria-hidden />
 
-      {/* Four columns that start on one line: brand, offices, pages, services */}
-      <div className="foot-cols wrap grid gap-x-10 gap-y-10 pb-10 pt-12 sm:grid-cols-2 xl:grid-cols-[1.05fr_1.1fr_auto_auto] xl:gap-x-14">
+      {/* Four columns that start on one line, with equal gaps: brand, offices, pages, services */}
+      <div className="foot-cols wrap grid gap-x-10 gap-y-10 pb-10 pt-12 sm:grid-cols-2 xl:grid-cols-[repeat(4,auto)] xl:justify-between">
         <div>
           <Logo title={s.companyName} className="h-12" />
-          <p className="mt-4 max-w-[34ch] text-[16px] leading-relaxed">{s.footerText}</p>
+          <p className="mt-4 max-w-[292px] text-[16px] leading-relaxed">{s.footerText}</p>
           <SocialIcons links={s.socialLinks} />
         </div>
 
@@ -104,7 +104,7 @@ export async function Footer() {
 
       <div className="wrap">
         <div className="grid items-center justify-items-center gap-5 border-t border-line py-6 text-[15px] text-white/85 md:grid-cols-[1fr_auto_1fr]">
-          <span className="text-center md:justify-self-start md:text-left">© {year} {s.companyName}. {s.tagline}</span>
+          <span className="text-balance text-center md:justify-self-start md:text-left xl:whitespace-nowrap xl:text-[14px] 2xl:text-[15px]">© {year} {s.companyName}. {s.tagline}</span>
           <FooterMark />
           <BackToTop />
         </div>

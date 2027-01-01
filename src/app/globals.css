@@ -531,6 +531,9 @@ html[data-theme="light"] .site .pattern-hex {
 
 /* The contact page shows the phone, email and addresses itself, so its footer leaves them out */
 .site:has(.contact-page) .foot-contact { display: none; }
-@media (min-width: 1280px) {
-  .site:has(.contact-page) .foot-cols { grid-template-columns: 1fr auto auto; column-gap: 7rem; }
+@media (min-width: 768px) {
+  .site:has(.contact-page) .foot-cols { grid-template-columns: repeat(3, auto); justify-content: space-between; }
+}
+@media (min-width: 768px) and (max-width: 1279px) {
+  .site:has(.contact-page) .foot-cols ul { --h: 84px; }
 }
