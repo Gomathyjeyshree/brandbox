@@ -2,7 +2,6 @@ import "server-only";
 import { cacheLife, cacheTag } from "next/cache";
 import { connection } from "next/server";
 import { db } from "@/lib/db";
-import { checkDb } from "@/lib/db-check";
 import { resolveSeo } from "@/lib/seo";
 import type { ProjectCategory } from "@/generated/prisma/enums";
 
@@ -12,12 +11,7 @@ import type { ProjectCategory } from "@/generated/prisma/enums";
  */
 async function atRequest<T>(read: () => Promise<T>): Promise<T> {
   await connection();
-  try {
-    return await read();
-  } catch (e) {
-    await checkDb();
-    throw e;
-  }
+  return read();
 }
 
 /** Cache tags. Admin mutations call updateTag() with these. */
