@@ -13,6 +13,22 @@ let lenis: Lenis | null = null;
 export function SmoothScroll() {
   const pathname = usePathname();
 
+  // A link to the page that is already open (the logo on the home page, "About" on the about page) goes back to its top.
+  useEffect(() => {
+    const onClick = (e: MouseEvent) => {
+      if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+      const a = (e.target as Element).closest?.<HTMLAnchorElement>("a[href]");
+      if (!a || a.target === "_blank" || a.hasAttribute("data-enquire") || a.hasAttribute("download") || a.getAttribute("href")!.includes("#")) return;
+      if (a.origin !== location.origin || a.pathname !== location.pathname || a.search !== location.search) return;
+      e.preventDefault();
+      if (location.hash) history.replaceState(null, "", location.pathname + location.search);
+      if (matchMedia("(prefers-reduced-motion: reduce)").matches) window.scrollTo(0, 0);
+      else scrollToY(0);
+    };
+    document.addEventListener("click", onClick, true);
+    return () => document.removeEventListener("click", onClick, true);
+  }, []);
+
   useEffect(() => {
     if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     lenis = new Lenis({ duration: 1.25, smoothWheel: true });

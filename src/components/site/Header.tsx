@@ -136,7 +136,7 @@ function HeaderBar({ phone, showPortfolio, pathname }: HeaderProps & { pathname:
               <ul className="grid gap-1">
                 {nav.map((n, i) => (
                   <motion.li key={n.href} initial={{ opacity: 0, y: 30 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.25 + i * 0.06, duration: 0.5 }}>
-                    <Link href={n.href} className={cn("block py-2 font-display text-4xl font-extrabold tracking-tight", active(n.href) ? "text-coral" : "text-heading")}>
+                    <Link href={n.href} onClick={() => setOpen(false)} className={cn("block py-2 font-display text-4xl font-extrabold tracking-tight", active(n.href) ? "text-coral" : "text-heading")}>
                       {n.label}
                     </Link>
                   </motion.li>
