@@ -79,7 +79,7 @@ export const ABOUT = {
     "Every BrandBox story has one thing in common: a room full of people, united by a moment they won’t stop talking about.\n\n" +
     "Our journey began with an entrepreneurial dream and 12+ years of hands-on experience in live events and brand promotions. The smiles we created, the experiences we brought to life, and the impact we made for our clients gradually transformed a profession into a passion — and ultimately, a calling.\n\n" +
     "In 2022, that passion found its identity in BrandBox Ads & Events. Guided by a simple belief — our clients’ success is our success. From stages and exhibition stalls to on-ground brand experiences, we bring every idea to life with creativity, meticulous planning and personal commitment.",
-  imageUrl: "/portfolio/workday-unwind-stage.jpg",
+  imageUrl: "/gallery/about-stage-wide.jpg",
   secondImageUrl: "/portfolio/btl-insta-pickup.jpg",
   mission: "Turn bold ideas into powerful campaigns and memorable experiences.",
   vision: "Become the trusted creative partner behind lasting audience loyalty.",

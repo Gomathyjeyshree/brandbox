@@ -1,7 +1,7 @@
 <!-- The phone feed: the Digital Marketing service clip, and the closing scene of the banner film. The account is a neutral "Your Brand". R(u) draws moment u (0 to 1, loops). -->
 <!doctype html><meta charset=utf8><style>
 *{box-sizing:border-box;margin:0}body{width:1600px;height:900px;overflow:hidden;background:#080c04;font-family:"Segoe UI",Arial;color:#fff;position:relative}
-.bg{position:absolute;inset:-40px;background:url(../../../public/portfolio/workday-unwind-stage.jpg) center/cover;filter:blur(14px) brightness(.42) saturate(1.1)}
+.bg{position:absolute;inset:-40px;background:url(../../../public/gallery/ev-mufg-dance.jpg) center/cover;filter:blur(14px) brightness(.42) saturate(1.1)}
 .sh{position:absolute;inset:0;background:radial-gradient(620px 520px at 50% 48%,rgba(160,212,34,.38),transparent 70%),linear-gradient(180deg,rgba(8,12,4,.15),rgba(8,12,4,.6))}
 .phone{position:absolute;left:610px;top:30px;width:390px;height:830px;border-radius:58px;background:#0a0f10;padding:13px;box-shadow:0 0 0 2px #43504f,0 0 90px rgba(160,212,34,.45),0 50px 90px rgba(0,0,0,.7)}
 .scr{position:relative;width:100%;height:100%;border-radius:46px;overflow:hidden;background:#fff;color:#0b2238}
@@ -19,8 +19,8 @@
 <div class=card id=c4 style="left:235px;top:430px;width:330px;padding:17px 22px;border-radius:50px;display:flex;gap:15px;align-items:center;font-size:23px;font-weight:600"><svg width=30 height=30 fill=none stroke=#a0d422 stroke-width=3.4><circle cx=12 cy=12 r=9 /><path d="M19 19l9 9"/></svg><span id=ty></span></div>
 <div class=phone><div class=scr><div class=isl></div><div class=top>Your Brand</div><div class=feed id=feed></div></div></div><div id=fls></div>
 <script>
-const imgs=['workday-unwind-stage','brides-of-india-arch','shruti-stall','live-band-night'],heart='M12 21C5 15 2 12 2 8a5 5 0 0 1 10-2 5 5 0 0 1 10 2c0 4-3 7-10 13z',ic=(d,f)=>`<svg width=30 height=30 viewBox="0 0 24 24" fill="${f||'none'}" stroke="${f||'#0b2238'}" stroke-width=2>${d}</svg>`;
-feed.innerHTML=[...imgs,...imgs].map((n,i)=>`<div class=post><div class=h><span class=av>Y</span>Your Brand</div><div class=im style="background-image:url(../../../public/portfolio/${n}.jpg)"></div><div class=a><span data-h>${ic('<path d="'+heart+'"/>','#ef4a40')}</span>${ic('<path d="M21 12a8 8 0 0 1-12 7l-5 1 1-5a8 8 0 1 1 16-3z"/>')}${ic('<path d="M22 3L11 14M22 3l-7 18-4-7-8-4z"/>')}</div></div>`).join('');
+const imgs=['gallery/ev-mufg-awards','portfolio/brides-of-india-arch','portfolio/shruti-stall','gallery/ev-crif-gala'],heart='M12 21C5 15 2 12 2 8a5 5 0 0 1 10-2 5 5 0 0 1 10 2c0 4-3 7-10 13z',ic=(d,f)=>`<svg width=30 height=30 viewBox="0 0 24 24" fill="${f||'none'}" stroke="${f||'#0b2238'}" stroke-width=2>${d}</svg>`;
+feed.innerHTML=[...imgs,...imgs].map((n,i)=>`<div class=post><div class=h><span class=av>Y</span>Your Brand</div><div class=im style="background-image:url(../../../public/${n}.jpg)"></div><div class=a><span data-h>${ic('<path d="'+heart+'"/>','#ef4a40')}</span>${ic('<path d="M21 12a8 8 0 0 1-12 7l-5 1 1-5a8 8 0 1 1 16-3z"/>')}${ic('<path d="M22 3L11 14M22 3l-7 18-4-7-8-4z"/>')}</div></div>`).join('');
 bars.innerHTML='<div class=bar></div>'.repeat(6);
 fls.innerHTML=Array.from({length:9},(_,i)=>`<svg class=fl width=${34+i%3*13} height=${34+i%3*13} viewBox="0 0 24 24"><path fill="${['#ef4a40','#a0d422','#fec951'][i%3]}" d="${heart}"/></svg>`).join('');
 const e=t=>t<0?0:t>1?1:t*t*(3-2*t),W=Math.PI*2;

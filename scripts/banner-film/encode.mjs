@@ -5,7 +5,7 @@ import fs from "node:fs";
 import path from "node:path";
 
 const [src, ffmpeg = "ffmpeg"] = process.argv.slice(2);
-const OUT = "public/film/home-4", FPS = 24, FADE = 0.6, SOCIAL = 5;
+const OUT = "public/film/home-5", FPS = 24, FADE = 0.6, SOCIAL = 5;
 fs.mkdirSync(OUT, { recursive: true });
 const run = (...args) => {
   const r = spawnSync(ffmpeg, ["-v", "error", "-y", ...args], { encoding: "utf8" });

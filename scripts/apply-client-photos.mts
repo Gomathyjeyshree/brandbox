@@ -64,11 +64,11 @@ const NEW: P[] = [
 ];
 /** More photos of projects that were already there; the first becomes the cover. */
 const MORE: Record<string, string[]> = {
-  "karur-vysya-bank-stall": ["st-kvb-front", "st-kvb-square", "st-kvb-centre", "st-kvb-angle", "st-kvb-corner", "st-kvb-side"],
+  "karur-vysya-bank-stall": ["st-kvb-front", "st-kvb-square", "st-kvb-centre", "st-kvb-angle", "st-kvb-corner", "st-kvb-side", "st-kvb-open-side"],
   "kajaria-eternity-showroom": ["br-eternity-facade", "br-eternity-letters"],
   "uni-terra-kajaria-interiors": ["br-uni-terra", "br-kajaria-screen", "br-kajaria-studio"],
   "brides-of-india": ["ev-brides-stage", "ev-brides-audience", "ev-brides-screening", "ev-brides-standee", "ev-brides-standee-outdoor"],
-  "malabar-express-avenue": ["br-malabar-bridge", "br-malabar-bridge-close", "br-malabar-tower-close", "br-malabar-tower", "br-malabar-arch", "br-malabar-mall", "br-malabar-atrium", "ev-malabar-opening", "ev-malabar-entrance", "ev-malabar-csr"],
+  "malabar-express-avenue": ["br-malabar-bridge", "br-malabar-bridge-close", "br-malabar-tower-close", "br-malabar-tower", "br-malabar-arch", "br-malabar-mall", "br-malabar-escalators", "br-malabar-atrium", "ev-malabar-opening", "ev-malabar-entrance", "ev-malabar-csr"],
 };
 
 const images = (photos: string[], alt: string) =>

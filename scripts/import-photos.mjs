@@ -1,10 +1,10 @@
 // Brings the client's own photos into public/gallery: clear names, turned upright, web size, and cropped where a phone
-// or GPS camera printed its stamp. Run: node scripts/import-photos.mjs "<folder with About Us, Branding, Events ...>"
+// or GPS camera printed its stamp. Run: node scripts/import-photos.mjs "<folder with About Us, Branding, Events ...>" [photo name ...]
 import { mkdirSync } from "node:fs";
 import { join } from "node:path";
 import sharp from "sharp";
 
-const [from] = process.argv.slice(2);
+const [from, ...only] = process.argv.slice(2);
 const WA = "WhatsApp Image 2026-12-31 at ";
 /** name: [file, [left, top, right, bottom] kept, as parts of the photo] */
 const PHOTOS = {
@@ -44,6 +44,7 @@ const PHOTOS = {
   "br-malabar-tower-close": ["Branding/uy.jpeg"],
   "br-malabar-bridge": ["Branding/fdsf.jpeg", [0, 0, 1, 0.88]],
   "br-malabar-bridge-close": ["Branding/fasdfas.jpeg"],
+  "br-malabar-escalators": ["Branding/zzz.jpeg", [0, 0, 1, 0.88]],
   "br-malabar-mall": ["Branding/hgh.jpeg"],
   "br-malabar-atrium": ["Branding/sddd.jpeg"],
   "br-malabar-arch": ["Branding/jkjk.jpeg"],
@@ -114,10 +115,11 @@ const PHOTOS = {
   "st-kvb-angle": ["Stalls/gff.jpeg"],
   "st-kvb-corner": ["Stalls/dff.jpeg"],
   "st-kvb-side": ["Stalls/lklkk.jpeg"],
+  "st-kvb-open-side": ["Stalls/ffg.jpeg"],
 };
 
 mkdirSync("public/gallery", { recursive: true });
-const list = Object.entries(PHOTOS);
+const list = Object.entries(PHOTOS).filter(([name]) => !only.length || only.includes(name));
 await Promise.all([0, 1, 2, 3].map(async (lane) => {
   for (let i = lane; i < list.length; i += 4) {
     const [name, [file, keep = [0, 0, 1, 1]]] = list[i];

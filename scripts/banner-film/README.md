@@ -1,7 +1,7 @@
 # Home banner film
 
 The home page banner is a 3D scene rendered to frames and joined into one looping video per screen shape
-(`public/film/home-4/`, played by `src/components/site/FilmHero.tsx`); nothing here runs on the site.
+(`public/film/home-5/`, played by `src/components/site/FilmHero.tsx`); nothing here runs on the site.
 
 | File | What it holds |
 | --- | --- |
@@ -27,7 +27,7 @@ Work in this folder. It needs Chrome, Node and a graphics card; all frames take 
 4. `node render.cjs desk` and `node render.cjs phone`. Frames that exist are skipped; delete the ones you want again.
 5. `node social.cjs` renders the phone feed.
 6. From the project root: `node scripts/banner-film/encode.mjs scripts/banner-film/out <path to ffmpeg>`. Browsers keep the
-   videos for a year, so use a new folder name (`home-5`) there and in `FilmHero.tsx` when the film changes.
+   videos for a year, so use a new folder name (`home-6`) there and in `FilmHero.tsx` when the film changes.
 
 ## Credits and licences
 
