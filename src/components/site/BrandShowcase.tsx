@@ -2,8 +2,7 @@
 
 import { useRef } from "react";
 import Image from "next/image";
-import Link from "next/link";
-import { ArrowUpRight, CalendarDays, Gift, Leaf, Megaphone, Play, Wand2 } from "lucide-react";
+import { CalendarDays, Gift, Leaf, Megaphone, Play, Wand2 } from "lucide-react";
 import { LoopVideo } from "@/components/motion/LoopVideo";
 import { SplitText } from "@/components/motion/SplitText";
 import { FilmDialog, type FilmHandle } from "@/components/site/FilmDialog";
@@ -42,10 +41,6 @@ export function BrandShowcase({ eyebrow, heading, items }: { eyebrow?: string; h
             {eyebrow && <p className="eyebrow">{eyebrow}</p>}
             <SplitText text={heading} className="mt-2 text-[clamp(30px,3.1vw,46px)] font-extrabold leading-[1.1] text-heading" accentClass="text-coral" />
           </div>
-          <Link href="/services" className="group inline-flex items-center gap-3 text-[17px] font-semibold text-white hover:text-coral">
-            Explore our services
-            <span className="grid size-11 place-items-center rounded-full text-coral ring-2 ring-coral transition duration-500 group-hover:rotate-45 group-hover:bg-coral group-hover:text-on-accent"><ArrowUpRight className="size-5" aria-hidden /></span>
-          </Link>
         </div>
 
         <div className="mt-8 grid items-start gap-8 lg:mt-6 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-12" {...hold}>

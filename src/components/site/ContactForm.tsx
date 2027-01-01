@@ -8,7 +8,7 @@ import type { ActionState } from "@/lib/validation";
 import { cn } from "@/lib/utils";
 import { btnClass } from "@/components/ui/Button";
 
-export const EVENT_TYPES = ["Corporate event", "Live event", "Brand activation", "Exhibition stall", "Branding", "Production & setup", "Digital marketing"];
+export const EVENT_TYPES = ["Corporate Event", "Live Event", "Brand Activation", "Exhibition Stall", "Branding", "Production & Setup", "Digital Marketing"];
 const BUDGETS = ["Not decided yet", "Under ₹1 lakh", "₹1–5 lakh", "₹5–15 lakh", "₹15 lakh+"];
 
 export const fieldClass =
