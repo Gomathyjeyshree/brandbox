@@ -32,8 +32,8 @@ export default async function AboutPage() {
           {/* A stage photo with a second one tucked into its corner */}
           <div className="relative pb-16 pr-8 sm:pb-20 sm:pr-16">
             <span className="hex absolute -left-6 -top-7 -z-10 size-32 bg-coral/25" aria-hidden />
-            <ParallaxImage src={about.imageUrl} alt="A stage built and lit by Brandbox" priority className="aspect-[4/3] rounded-[30px] ring-1 ring-coral/50" sizes="(max-width: 1024px) 90vw, 46vw" strength={5} />
-            {about.secondImageUrl && <ParallaxImage src={about.secondImageUrl} alt="The Brandbox team with visitors at an activation" from="right" className="!absolute bottom-0 right-0 aspect-square w-[46%] rounded-[26px] shadow-[0_24px_50px_-18px_rgba(0,0,0,.6)] ring-4 ring-[var(--color-paper)]" sizes="(max-width: 1024px) 45vw, 22vw" strength={5} />}
+            <ParallaxImage src={about.imageUrl} alt="A Brandbox team member facing a stage lit for a gala evening" priority className="aspect-[4/3] rounded-[30px] ring-1 ring-coral/50" sizes="(max-width: 1024px) 90vw, 46vw" strength={5} />
+            {about.secondImageUrl && <ParallaxImage src={about.secondImageUrl} alt="Checking the stage and lights before the guests arrive" from="right" className="!absolute bottom-0 right-0 aspect-square w-[46%] rounded-[26px] shadow-[0_24px_50px_-18px_rgba(0,0,0,.6)] ring-4 ring-[var(--color-paper)]" sizes="(max-width: 1024px) 45vw, 22vw" strength={5} />}
             <span className="hex absolute bottom-3 left-[6%] grid h-[112px] w-[98px] place-items-center bg-coral sm:h-[130px] sm:w-[113px]" aria-hidden><span className="hex grid h-[104px] w-[91px] place-items-center bg-[rgb(var(--g-041514))] light:bg-snow sm:h-[121px] sm:w-[105px]"><LogoMark className="size-14 sm:size-16" /></span></span>
           </div>
           <div>

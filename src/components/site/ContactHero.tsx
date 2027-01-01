@@ -10,9 +10,9 @@ type Props = { phone: string; whatsapp: string; email: string | null; hours: str
 /** Contact hero: three one-tap ways to reach the team, beside a photo with opening hours and the office addresses. */
 export function ContactHero({ phone, whatsapp, email, hours, offices }: Props) {
   const actions = [
-    { icon: Phone, label: "Call us", value: phone, href: telHref(phone), tone: "bg-sun text-ink" },
-    { icon: MessageCircle, label: "WhatsApp", value: "Chat with the team", href: waHref(whatsapp, "Hi Brandbox, I'd like to plan an event."), tone: "bg-aqua text-white" },
-    ...(email ? [{ icon: Mail, label: "Email", value: email, href: `mailto:${email}`, tone: "bg-coral text-on-accent" }] : []),
+    { icon: Phone, label: "Call us", value: phone, href: telHref(phone), tone: "bg-[#fec951] text-ink" },
+    { icon: MessageCircle, label: "WhatsApp", value: "Chat with the team", href: waHref(whatsapp, "Hi Brandbox, I'd like to plan an event."), tone: "bg-aqua text-ink" },
+    ...(email ? [{ icon: Mail, label: "Email", value: email, href: `mailto:${email}`, tone: "bg-[#f58342] text-ink" }] : []),
   ];
 
   return (
@@ -45,13 +45,13 @@ export function ContactHero({ phone, whatsapp, email, hours, offices }: Props) {
 
         <Rise delay={0.2} y={30} className="relative">
           <div className="keep-dark relative aspect-[4/5] overflow-hidden rounded-[30px] shadow-[0_40px_80px_-40px_rgba(0,0,0,.6)] ring-1 ring-white/15 lg:aspect-auto lg:h-[560px]">
-            <Image src="/showcase/btl-kiosk.jpg" alt="" fill priority sizes="(min-width:1024px) 40vw, 100vw" className="object-cover" />
+            <Image src="/gallery/act-polycab-desk.jpg" alt="" fill priority sizes="(min-width:1024px) 40vw, 100vw" className="object-cover" />
             <div className="absolute inset-0 bg-gradient-to-t from-navy-deep/85 via-navy-deep/10 to-transparent" />
             <div className="logo-bar absolute inset-x-0 top-0 h-1.5" aria-hidden />
             <div className="absolute inset-x-4 bottom-4 grid gap-2.5 md:inset-x-5 md:bottom-5">
               {hours && (
                 <p className="flex items-center gap-3 rounded-2xl bg-white/12 px-4 py-3 text-white ring-1 ring-white/20 backdrop-blur-md">
-                  <Clock className="size-5 shrink-0 text-sun" aria-hidden />
+                  <Clock className="size-5 shrink-0 text-[#fec951]" aria-hidden />
                   <span><span className="block text-[12.5px] font-extrabold uppercase tracking-[0.14em] text-white/90">Business hours</span><span className="text-[17px] font-bold">{hours}</span></span>
                 </p>
               )}

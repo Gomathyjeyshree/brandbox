@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import { ArrowUp } from "lucide-react";
 import { scrollToY } from "@/components/motion/SmoothScroll";
 
-const PHOTO = "/_next/image?url=%2Fai%2Fabout-moment.jpg&w=1920&q=70";
+const PHOTO = "/_next/image?url=%2Fgallery%2Fev-mufg-dance.jpg&w=1920&q=70";
 
 /** The BRANDBOX name, centred and kept small: an outline that fills with a live-event photo when it comes into view. */
 export function FooterMark() {
@@ -30,7 +30,7 @@ export function FooterMark() {
           <g className="transition-[clip-path] duration-[1700ms] ease-[cubic-bezier(.16,1,.3,1)]" style={{ clipPath: on ? "inset(0 0% 0 0)" : "inset(0 100% 0 0)" }}>
             <rect width="1440" height="236" fill="rgb(var(--g-a6ec3b))" />
             {seen && <image href={PHOTO} x="0" y="-300" width="1440" height="820" preserveAspectRatio="xMidYMid slice" />}
-            <rect width="1440" height="236" fill="rgb(var(--g-a6ec3b))" opacity=".12" />
+            <rect width="1440" height="236" fill="rgb(var(--g-a6ec3b))" opacity=".6" />
           </g>
         </g>
       </svg>

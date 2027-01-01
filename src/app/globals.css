@@ -161,7 +161,7 @@ p {
 }
 
 /* Public site, two themes. The colour names are re-pointed here, inside .site only, so the admin panel keeps its own look.
-   "coral" is the primary accent (teal). "white" is the foreground colour: white on dark, deep green on light.
+   "coral" is the primary accent (green). "white" is the foreground colour: white on dark, near-black on light.
    .keep-dark holds the dark colours in either theme, for anything that sits on a photo; so does anything with an ink background. */
 html:has(.site) {
   background: rgb(var(--g-020d0d));
@@ -218,7 +218,7 @@ html:has(.site) {
   }
 }
 /* Header background. The logo keeps its original navy and teal, which only read on a light ground, so in the dark theme
-   the bar is light up to the end of the logo and then runs through teal into the page's dark. */
+   the bar is light up to the end of the logo and then runs through green into the page's black. */
 .site-header {
   --logo: 154px; /* the logo's width: its height in Header.tsx x 30/7 */
   --run: 0.55; /* length of the fade */
@@ -227,8 +227,8 @@ html:has(.site) {
     90deg,
     rgb(var(--g-f7fbf2)) 0,
     rgb(var(--g-dcf4ea)) var(--end),
-    #8fd8d2 calc(var(--end) + 70px * var(--run)),
-    #1f8d88 calc(var(--end) + 160px * var(--run)),
+    #c6e784 calc(var(--end) + 70px * var(--run)),
+    #6f9a14 calc(var(--end) + 160px * var(--run)),
     rgb(var(--g-0a3b35)) calc(var(--end) + 270px * var(--run)),
     rgb(var(--g-041312)) calc(var(--end) + 400px * var(--run))
   );
@@ -279,7 +279,7 @@ html[data-theme="light"] .site {
   --sheen: 0.7;
   --tint: rgb(var(--g-f3faec));
   --tint-a: rgb(var(--g-a6ec3b) / 0.38);
-  --tint-b: rgb(63 191 174 / 0.26);
+  --tint-b: rgb(var(--g-35c9b5) / 0.2);
   color: rgb(var(--g-17362f));
   --sweep-1: rgb(var(--g-c9f774));
   --sweep-2: rgb(var(--g-8fe0b4));
@@ -292,6 +292,13 @@ html[data-theme="light"] .site .tone-card {
 }
 html[data-theme="light"] .site .tone-wash {
   background: radial-gradient(48% 49% at var(--at) 50%, color-mix(in srgb, var(--tone) 42%, transparent), transparent);
+}
+/* Small icons carry a BrandBox logo colour, set as --tone on the icon or anything around it */
+.site .ic {
+  color: var(--tone, var(--color-coral));
+}
+html[data-theme="light"] .site .ic:not(.keep-dark *) {
+  color: color-mix(in oklab, var(--tone, var(--color-coral)) 74%, #10180a);
 }
 /* Theme switch: the new theme opens as a circle from the button */
 @keyframes theme-open {

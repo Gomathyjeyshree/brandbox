@@ -55,7 +55,7 @@ export async function Footer() {
         {reach.map((r, i) => (
           <li key={r.label} className={cn("min-w-0", i === 2 && "md:col-span-2 xl:col-span-1")}>
             <a href={r.href} {...("out" in r ? { target: "_blank", rel: "noopener noreferrer" } : {})} className={cn("cube-cut group flex min-h-[88px] items-center gap-2.5 px-4 py-4 sm:min-h-[104px] sm:gap-4 sm:px-6 xl:gap-3 xl:px-5 2xl:gap-4 2xl:px-6 transition-colors duration-500 [--cut:36px]", i === 0 ? "bg-coral text-on-accent hover:bg-snow hover:text-ink" : "bg-[rgb(var(--g-0d3833))] text-white light:bg-[rgb(var(--g-c3ebdf))] hover:bg-coral hover:text-on-accent")}>
-              <span className={cn("hex grid h-[52px] w-[45px] shrink-0 sm:h-[68px] sm:w-[59px] place-items-center transition-transform duration-700 group-hover:rotate-[60deg]", i === 0 ? "bg-ink text-coral" : "bg-coral text-on-accent group-hover:bg-ink group-hover:text-coral")}><r.icon className="size-6 transition-transform duration-700 group-hover:-rotate-[60deg]" aria-hidden /></span>
+              <span className={cn("hex grid h-[52px] w-[45px] shrink-0 sm:h-[68px] sm:w-[59px] place-items-center transition-transform duration-700 group-hover:rotate-[60deg]", i === 0 ? "bg-ink text-coral" : "text-ink")} style={i ? { background: TONE[i] } : undefined}><r.icon className="size-6 transition-transform duration-700 group-hover:-rotate-[60deg]" aria-hidden /></span>
               <span className="min-w-0 flex-1">
                 <span className="block text-[15px] font-semibold opacity-80">{r.label}</span>
                 <span className={cn("block font-display font-extrabold whitespace-nowrap leading-tight", r.text.includes("@") ? "text-[clamp(11px,3.25vw,20px)] xl:text-[clamp(15px,1.2vw,20px)]" : "text-[clamp(17px,1.35vw,22px)]")}>{r.text}</span>
@@ -87,16 +87,16 @@ export async function Footer() {
         <div>
           <h2 className={HEAD}>Visit us</h2>
           <ul className="mt-4 grid gap-4 text-[16px] leading-relaxed">
-            {offices.map((o) => (
+            {offices.map((o, i) => (
               <li key={o.name} className="flex items-start gap-3">
-                <MapPin className="mt-1 size-[18px] shrink-0 text-coral" aria-hidden />
+                <MapPin className="ic mt-1 size-[18px] shrink-0" style={{ ["--tone" as string]: TONE[i % TONE.length] }} aria-hidden />
                 <address className="max-w-[36ch] not-italic">
                   <span className="block font-bold text-white">{o.name}</span>
                   {o.map ? <a href={o.map} target="_blank" rel="noopener noreferrer" className="hover:text-coral hover:underline">{o.address}</a> : o.address}
                 </address>
               </li>
             ))}
-            {s.hours && <li className="flex items-start gap-3"><Clock className="mt-1 size-[18px] shrink-0 text-coral" aria-hidden />{s.hours}</li>}
+            {s.hours && <li className="flex items-start gap-3"><Clock className="ic mt-1 size-[18px] shrink-0" style={{ ["--tone" as string]: TONE[2] }} aria-hidden />{s.hours}</li>}
           </ul>
         </div>
 

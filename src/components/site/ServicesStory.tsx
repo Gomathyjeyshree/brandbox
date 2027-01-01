@@ -17,7 +17,7 @@ gsap.registerPlugin(ScrollTrigger);
 
 export type StoryService = { id: string; slug: string; title: string; description: string; points: string[]; imageUrl: string; videoUrl: string | null; category: string };
 
-/** One logo colour per row, washed behind it in the light theme. */
+/** One logo colour per row: its icon, and a wash behind it in the light theme. */
 const TONE = ["#fec951", "#3fbfae", "#f58342", "#ef4a40", "#33a6a2", "#5b9bd5"];
 
 /** Text column padding that lines up with the site's `wrap` while the photos run off the edge of the screen. */
@@ -68,8 +68,7 @@ export function ServicesStory({ services, portfolio }: { services: StoryService[
       {/* Hero */}
       <section data-hero aria-label="Services" className="relative isolate flex min-h-[max(620px,88svh)] items-center overflow-hidden">
         <div data-hero-photo className="absolute inset-0 -z-10">
-          <Image src="/ai/stage-4.jpg" alt="" fill priority sizes="100vw" className="object-cover object-[60%_50%]" />
-          <div className="absolute inset-0 bg-[#0a5f8a] mix-blend-color opacity-60" />
+          <Image src="/gallery/ev-mufg-dance.jpg" alt="" fill priority sizes="100vw" className="object-cover" />
         </div>
         <div className="absolute inset-0 -z-10 bg-[linear-gradient(90deg,var(--color-navy-deep)_8%,rgb(var(--sc)/.72)_42%,rgb(var(--sc)/.1)_75%),linear-gradient(0deg,var(--color-navy-deep)_0%,transparent_32%),linear-gradient(180deg,rgb(var(--sc)/.7),transparent_20%)] light:bg-[linear-gradient(90deg,rgb(var(--sc)/.97)_12%,rgb(var(--sc)/.82)_42%,transparent_76%),linear-gradient(0deg,var(--color-navy-deep)_0%,transparent_32%)]" aria-hidden />
         <div className="absolute inset-0 -z-10 hidden bg-[rgb(var(--sc)/.62)] light:max-md:block" aria-hidden />
@@ -88,7 +87,7 @@ export function ServicesStory({ services, portfolio }: { services: StoryService[
             <span className="block animate-[rise_.9s_.28s_cubic-bezier(.16,1,.3,1)_both] text-coral">for Every Occasion</span>
           </h1>
           <p className="mt-6 max-w-[40ch] animate-[rise_.9s_.4s_cubic-bezier(.16,1,.3,1)_both] text-[clamp(18px,1.6vw,23px)] leading-relaxed text-white/90">From grand events to powerful brand experiences, we bring your vision to life.</p>
-          <button type="button" onClick={() => film.current?.open("/video/events-film.mp4", "Brandbox events film")} className="group mt-9 flex animate-[rise_.9s_.52s_cubic-bezier(.16,1,.3,1)_both] items-center gap-4 text-[18px] font-bold">
+          <button type="button" onClick={() => film.current?.open("/reels/events-film.mp4", "Brandbox events film")} className="group mt-9 flex animate-[rise_.9s_.52s_cubic-bezier(.16,1,.3,1)_both] items-center gap-4 text-[18px] font-bold">
             <span className="relative grid size-16 place-items-center rounded-full text-coral ring-2 ring-coral transition-colors duration-500 group-hover:bg-coral group-hover:text-on-accent">
               <span className="absolute inset-0 animate-ping rounded-full ring-1 ring-coral [animation-duration:2.4s]" aria-hidden />
               <Play className="ml-0.5 size-6 fill-current" aria-hidden />
@@ -149,7 +148,7 @@ export function ServicesStory({ services, portfolio }: { services: StoryService[
                 <Watermark className={cn("top-4 lg:top-6 lg:size-12", left ? "right-[10%] lg:right-[11%]" : "right-4 lg:right-8")} />
                 {/* Glass label */}
                 <div data-label className={cn("pointer-events-none absolute bottom-4 flex max-w-[86%] items-center gap-4 rounded-l-[22px] rounded-r-full bg-[rgb(var(--g-071f22))]/85 py-2.5 pl-3 pr-9 backdrop-blur-md lg:bottom-6 lg:gap-5 lg:py-3.5 lg:pr-14", left ? "left-3 lg:left-8" : "left-[10%] lg:left-[12%]")}>
-                  <span className="hex grid h-[58px] w-[52px] shrink-0 place-items-center bg-coral lg:h-[74px] lg:w-[66px]"><span className="hex grid h-[52px] w-[46px] place-items-center bg-[rgb(var(--g-0a2a2c))] lg:h-[67px] lg:w-[59px]"><Icon className="size-6 lg:size-8" strokeWidth={1.7} aria-hidden /></span></span>
+                  <span className="hex grid h-[58px] w-[52px] shrink-0 place-items-center bg-coral lg:h-[74px] lg:w-[66px]"><span className="hex grid h-[52px] w-[46px] place-items-center bg-[rgb(var(--g-0a2a2c))] lg:h-[67px] lg:w-[59px]"><Icon className="ic size-6 lg:size-8" strokeWidth={1.7} aria-hidden /></span></span>
                   <span className="h-10 w-px bg-white/60 lg:h-12" aria-hidden />
                   <span className="min-w-0">
                     <span className="block font-display text-[clamp(18px,1.9vw,29px)] font-extrabold leading-tight">{first} <span className="text-coral">{rest.join(" ")}</span></span>
@@ -165,15 +164,15 @@ export function ServicesStory({ services, portfolio }: { services: StoryService[
                     {services.map((n, k) => {
                       const NIcon = serviceLook(n).icon;
                       return (
-                        <a key={n.id} href={`#${n.slug}`} className={cn("flex min-h-[76px] items-center gap-4 px-6 text-[17px] font-semibold transition-all duration-500", k === 0 ? "bg-coral text-on-accent shadow-[0_0_30px_rgb(var(--g-a6ec3b)/.5)]" : "border-t border-white/8 hover:bg-coral hover:pl-8 hover:text-on-accent")}>
-                          <NIcon className="size-7 shrink-0" strokeWidth={1.7} aria-hidden /> {n.title}
+                        <a key={n.id} href={`#${n.slug}`} style={{ ["--tone" as string]: TONE[k % TONE.length] }} className={cn("group/nav flex min-h-[76px] items-center gap-4 px-6 text-[17px] font-semibold transition-all duration-500", k === 0 ? "bg-coral text-on-accent shadow-[0_0_30px_rgb(var(--g-a6ec3b)/.5)]" : "border-t border-white/8 hover:bg-coral hover:pl-8 hover:text-on-accent")}>
+                          <NIcon className={cn("size-7 shrink-0", k > 0 && "ic group-hover/nav:!text-on-accent")} strokeWidth={1.7} aria-hidden /> {n.title}
                         </a>
                       );
                     })}
                   </nav>
                 )}
                 <div className="min-w-0 flex-1">
-                  <p className="flex items-center gap-3 text-[18px] font-bold text-coral"><span data-dash className="h-0.5 w-10 origin-left bg-coral" aria-hidden /><Icon className="size-5" aria-hidden /> {s.title}</p>
+                  <p className="flex items-center gap-3 text-[18px] font-bold text-coral"><span data-dash className="h-0.5 w-10 origin-left bg-coral" aria-hidden /><Icon className="ic size-5" aria-hidden /> {s.title}</p>
                   <h2 id={`${s.slug}-title`} data-rise className="mt-4 text-[clamp(34px,3.7vw,58px)] font-extrabold leading-[1.06]"><Accent text={line ?? s.title} /></h2>
                   <p data-rise className="mt-5 max-w-[42ch] text-[clamp(17px,1.3vw,20px)] leading-relaxed text-white/85">{s.description}</p>
                   <ul className="mt-6 grid gap-3">

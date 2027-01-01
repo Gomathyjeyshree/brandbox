@@ -11,7 +11,7 @@ import { cn } from "@/lib/utils";
 
 type Service = { id: string; slug: string; title: string; shortDescription: string; imageUrl: string; videoUrl: string | null; category: string };
 
-/** One logo colour per panel, used for the light theme's tints. */
+/** One logo colour per panel, for its icon and the light theme's tints. */
 const TONE = ["#fec951", "#3fbfae", "#f58342", "#ef4a40", "#33a6a2", "#5b9bd5"];
 
 const PROMISES = [
@@ -71,7 +71,7 @@ export function ServicePanels({ services, intro }: { services: Service[]; intro:
                 <Watermark className="right-4 top-4" />
               </Link>
               <Reveal delay={i * 0.08} className="relative -mt-14 flex flex-1 flex-col px-6 pb-10 xl:px-5 2xl:px-8">
-                <Icon className="size-16 text-coral drop-shadow-[0_2px_10px_rgba(0,0,0,.6)] light:drop-shadow-none" strokeWidth={1.5} aria-hidden />
+                <Icon className="ic size-16 drop-shadow-[0_2px_10px_rgba(0,0,0,.6)] light:drop-shadow-none" strokeWidth={1.5} aria-hidden />
                 <h3 className="mt-4 text-[clamp(24px,1.8vw,31px)] font-extrabold">{s.title}</h3>
                 <p className="mb-7 mt-3 text-[17px] leading-relaxed text-white/85">{s.shortDescription}</p>
                 <Link href={`/services#${s.slug}`} aria-label={`Explore ${s.title}`} className={btnClass("outline", "mt-auto self-start after:absolute after:inset-0")}>
@@ -85,9 +85,9 @@ export function ServicePanels({ services, intro }: { services: Service[]; intro:
 
       <div className="wrap flex justify-center pb-24 pt-9">
         <ul className="flex flex-col gap-4 sm:flex-row sm:flex-wrap sm:justify-center sm:gap-x-10">
-          {PROMISES.map((p) => (
+          {PROMISES.map((p, i) => (
             <li key={p.label} className="flex items-center gap-3 text-[17px] font-medium">
-              <p.icon className="size-7 text-coral" strokeWidth={1.6} aria-hidden /> {p.label}
+              <p.icon className="ic size-7" style={{ ["--tone" as string]: TONE[i] }} strokeWidth={1.6} aria-hidden /> {p.label}
             </li>
           ))}
         </ul>

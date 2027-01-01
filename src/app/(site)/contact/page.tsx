@@ -35,9 +35,9 @@ export default async function ContactPage() {
                 <div className="logo-bar h-1.5" aria-hidden />
                 <iframe title={`Map: ${s.address}`} src={mapsEmbed(s.address, s.mapsEmbedUrl)} className="h-[340px] w-full border-0" loading="lazy" referrerPolicy="no-referrer-when-downgrade" />
                 <ul className="divide-y divide-line">
-                  {offices.map((o) => (
+                  {offices.map((o, i) => (
                     <li key={o.name} className="flex items-start gap-3 p-5">
-                      <span className="hex grid size-10 shrink-0 place-items-center bg-navy text-white"><MapPin className="size-4" aria-hidden /></span>
+                      <span className="hex grid size-10 shrink-0 place-items-center text-ink" style={{ background: i ? "#3fbfae" : "#fec951" }}><MapPin className="size-4" aria-hidden /></span>
                       <div className="min-w-0">
                         <p className="text-[14px] font-extrabold uppercase tracking-[0.12em] text-mute">{o.name}</p>
                         <p className="mt-0.5 text-[17px] font-bold leading-snug text-heading">{o.address}</p>

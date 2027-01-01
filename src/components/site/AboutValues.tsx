@@ -8,7 +8,7 @@ import { cn } from "@/lib/utils";
 
 const SEG = ["#fec951", "#3fbfae", "#33a6a2", "#2f7fc0", "#ef4a40", "#f58342"]; // the logo's six segments, clockwise
 const ICONS = [Sparkles, Layers, Lightbulb, HeartHandshake, Users, Gem];
-const PHOTOS = ["/showcase/events-hall.jpg", "/showcase/branding-billboard.jpg", "/showcase/btl-booth.jpg", "/showcase/btl-kiosk.jpg", "/showcase/crew-camera.jpg", "/showcase/branding-lobby.jpg"];
+const PHOTOS = ["ev-snowflake-audience", "ev-snowflake-build-booth", "st-essrl", "act-prince-boards", "act-utt-team", "br-uni-terra"].map((f) => `/gallery/${f}.jpg`);
 const STEP = 4500;
 const R = 47, r = 41.5;
 

@@ -28,8 +28,8 @@ export function AboutPurpose({ mission, vision }: { mission: string; vision: str
   }, []);
 
   const halves = [
-    { side: "l", label: "Mission", text: mission, icon: Target, img: "/showcase/events-gala.jpg", box: "bg-navy lg:[clip-path:polygon(0_0,100%_0,calc(100%-90px)_100%,0_100%)]", copy: "lg:pr-36", shade: "bg-[linear-gradient(100deg,rgb(var(--g-072825)/.95)_30%,rgb(var(--g-072825)/.6))] light:bg-[linear-gradient(100deg,rgb(var(--g-cdf68f)/.97)_35%,rgb(var(--g-cdf68f)/.6))]", tone: "text-coral" },
-    { side: "r", label: "Vision", text: vision, icon: Compass, img: "/showcase/exhibitions-hall.jpg", box: "bg-[rgb(var(--g-0b5c50))] light:bg-[rgb(var(--g-b0e8dc))] lg:-ml-[78px] lg:[clip-path:polygon(90px_0,100%_0,100%_100%,0_100%)]", copy: "pt-16 lg:pl-40 lg:pt-14", shade: "bg-[linear-gradient(260deg,rgb(var(--g-084a41)/.97)_35%,rgb(var(--g-084a41)/.72))] light:bg-[linear-gradient(260deg,rgb(var(--g-b0e8dc)/.97)_40%,rgb(var(--g-b0e8dc)/.65))]", tone: "text-white" },
+    { side: "l", label: "Mission", text: mission, icon: Target, img: "/gallery/ev-mufg-awards.jpg", box: "bg-navy lg:[clip-path:polygon(0_0,100%_0,calc(100%-90px)_100%,0_100%)]", copy: "lg:pr-36", shade: "bg-[linear-gradient(100deg,rgb(var(--g-072825)/.95)_30%,rgb(var(--g-072825)/.6))] light:bg-[linear-gradient(100deg,rgb(var(--g-cdf68f)/.97)_35%,rgb(var(--g-cdf68f)/.6))]", tone: "text-coral" },
+    { side: "r", label: "Vision", text: vision, icon: Compass, img: "/gallery/st-3m.jpg", box: "bg-[rgb(var(--g-0b5c50))] light:bg-[rgb(var(--g-b0e8dc))] lg:-ml-[78px] lg:[clip-path:polygon(90px_0,100%_0,100%_100%,0_100%)]", copy: "pt-16 lg:pl-40 lg:pt-14", shade: "bg-[linear-gradient(260deg,rgb(var(--g-084a41)/.97)_35%,rgb(var(--g-084a41)/.72))] light:bg-[linear-gradient(260deg,rgb(var(--g-b0e8dc)/.97)_40%,rgb(var(--g-b0e8dc)/.65))]", tone: "text-white" },
   ];
 
   return (
@@ -41,7 +41,7 @@ export function AboutPurpose({ mission, vision }: { mission: string; vision: str
               <Image src={h.img} alt="" fill sizes="(min-width:1024px) 620px, 100vw" className="object-cover will-change-transform" />
               <div className={`absolute inset-0 ${h.shade}`} aria-hidden />
               <div className={`relative flex min-h-[300px] flex-col justify-center p-8 pb-14 text-white md:p-14 lg:min-h-[400px] ${h.copy}`}>
-                <p className={`flex items-center gap-3 text-[17px] font-extrabold uppercase tracking-[0.14em] ${h.tone}`}><h.icon className="size-9" strokeWidth={1.7} aria-hidden /> {h.label}</p>
+                <p className={`flex items-center gap-3 text-[17px] font-extrabold uppercase tracking-[0.14em] ${h.tone}`}><h.icon className="ic size-9" style={{ ["--tone" as string]: h.side === "l" ? "#fec951" : "#3fbfae" }} strokeWidth={1.7} aria-hidden /> {h.label}</p>
                 <h2 className="mt-5 text-[clamp(25px,2.5vw,36px)] font-extrabold leading-tight">{h.text}</h2>
               </div>
             </div>

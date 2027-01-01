@@ -4,6 +4,8 @@ import { useEffect, useState } from "react";
 import { ChevronRight, type LucideIcon } from "lucide-react";
 import { cn } from "@/lib/utils";
 
+const TONE = ["#fec951", "#3fbfae", "#f58342", "#ef4a40", "#33a6a2", "#5b9bd5"];
+
 /** Steps through `count` items on a timer. Paused while `paused` is set, and off for reduced motion. */
 export function useAutoStep(count: number, ms: number) {
   const [active, setActive] = useState(0);
@@ -34,7 +36,7 @@ export function HexRail({ items, icons, active, onPick, ms, paused, compact, den
           const on = i === active;
           const Icon = icons[i % icons.length];
           return (
-            <li key={i} className="relative">
+            <li key={i} className="relative" style={{ ["--tone" as string]: TONE[i % TONE.length] }}>
               <button
                 type="button"
                 onClick={() => onPick(i)}
@@ -48,7 +50,7 @@ export function HexRail({ items, icons, active, onPick, ms, paused, compact, den
                 <span className={cn("hex grid shrink-0 place-items-center transition-transform duration-500 group-hover:scale-105", dense ? "h-[44px] w-[40px]" : "h-[60px] w-[54px]", on ? "bg-ink" : "bg-gradient-to-b from-[rgb(var(--g-a9d978))] to-[rgb(var(--g-4f8f3c))]")}>
                   <span className={cn("hex grid place-items-center font-display font-extrabold", dense ? "h-[39px] w-[35px] text-[14px]" : "h-[54px] w-12 text-[17px]", on ? "bg-ink text-coral" : "keep-dark bg-[rgb(var(--g-071a19))] text-white")}>{String(i + 1).padStart(2, "0")}</span>
                 </span>
-                <Icon className={cn("shrink-0", dense ? "size-6" : "size-7")} strokeWidth={1.8} aria-hidden />
+                <Icon className={cn("shrink-0", !on && "ic", dense ? "size-6" : "size-7")} strokeWidth={1.8} aria-hidden />
                 <span className="flex-1 text-[clamp(16px,1.35vw,19px)] font-bold leading-tight">{it.title}</span>
                 <ChevronRight className={cn("size-6 shrink-0 transition-transform duration-500", on ? "translate-x-1" : "group-hover:translate-x-1")} aria-hidden />
               </button>

@@ -55,7 +55,7 @@ export type Seo = {
   pages: Record<SeoPageKey, SeoPage>;
 };
 
-export const SEO_DEFAULTS = { siteName: "Brandbox Ads & Events", shareImage: "/ai/hero-show.jpg" };
+export const SEO_DEFAULTS = { siteName: "Brandbox Ads & Events", shareImage: "/gallery/ev-mufg-dance.jpg" };
 
 /** What Google usually shows before cutting text off. */
 export const TITLE_MAX = 60;

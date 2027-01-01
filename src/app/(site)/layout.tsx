@@ -8,7 +8,7 @@ import type { Viewport } from "next";
 import { JsonLd } from "@/components/site/JsonLd";
 import { getSeo, getServices, getSettings } from "@/lib/data/public";
 
-export const viewport: Viewport = { themeColor: "#020d0d" };
+export const viewport: Viewport = { themeColor: "#0a0b08" };
 
 export default async function SiteLayout({ children }: { children: React.ReactNode }) {
   const [settings, seo, services] = await Promise.all([getSettings(), getSeo(), getServices()]);

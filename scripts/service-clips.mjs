@@ -1,8 +1,9 @@
-// Makes the short looping clips and photos of the services from real client work in public/portfolio.
+// Makes the short looping clips and photos of the services from the client photos in public/gallery (scripts/import-photos.mjs).
 // Slow camera moves over the photos, dissolving into each other, and the last one back into the first.
 // Run: node scripts/service-clips.mjs <path to ffmpeg> [clip name ...]
 import { spawn } from "node:child_process";
 import { once } from "node:events";
+import { mkdirSync, renameSync } from "node:fs";
 import sharp from "sharp";
 
 const [ffmpeg = "ffmpeg", ...only] = process.argv.slice(2);
@@ -12,46 +13,36 @@ const FPS = 30, HOLD = 2.6, FADE = 0.7; // seconds each photo stays, and how lon
 // zoom 1 fills the frame.
 const one = (img, from, to) => [{ img, from, to }];
 const row = (...imgs) => imgs.map((img, i) => ({ img, from: [0.5, i % 2 ? 0.42 : 0.56, 1.1], to: [0.5, i % 2 ? 0.56 : 0.42, 1.1] }));
+// The three plain moves, for photos whose subject sits at height y
+const near = (img, y = 0.5) => one(img, [0.5, y, 1], [0.5, y, 1.13]);
+const back = (img, y = 0.5) => one(img, [0.5, y, 1.13], [0.5, y, 1]);
+const pan = (img, y = 0.5) => one(img, [0.44, y, 1.12], [0.56, y, 1.12]);
+
+/**
+ * `big` clips play on the service cards and rows and also get a small version; the "-film" ones open from the play button;
+ * the rest belong to the brand touchpoints on the home page. Shot names for the first kind are in serviceMedia.ts.
+ */
 const CLIPS = {
-  "work-events": [
-    one("workday-unwind-stage", [0.5, 0.5, 1], [0.5, 0.52, 1.13]),
-    one("soft-suave-13-years", [0.42, 0.42, 1.12], [0.58, 0.42, 1.12]),
-    one("live-band-night", [0.62, 0.5, 1.16], [0.5, 0.5, 1]),
-    one("leap-conference", [0.5, 0.48, 1], [0.5, 0.46, 1.14]),
-    one("colgate-ballroom-2", [0.56, 0.5, 1.12], [0.44, 0.5, 1.12]),
-  ],
-  "work-branding": [
-    one("kajaria-eternity-facade", [0.5, 0.5, 1], [0.48, 0.45, 1.14]),
-    one("uni-terra-wall", [0.5, 0.44, 1.16], [0.5, 0.44, 1]),
-    one("vista-heights-letters", [0.44, 0.5, 1.06], [0.56, 0.5, 1.06]),
-    row("brides-of-india-standee", "visala-pylon", "yale-digital-safe"),
-    one("kajaria-prima-reception", [0.58, 0.45, 1.12], [0.48, 0.45, 1]),
-  ],
-  "work-exhibitions": [
-    one("psg-stall-front", [0.5, 0.45, 1], [0.54, 0.45, 1.13]),
-    one("shruti-stall", [0.5, 0.36, 1.1], [0.5, 0.58, 1.1]),
-    one("praj-stall", [0.42, 0.52, 1.12], [0.56, 0.52, 1.12]),
-    one("beadco-stall", [0.5, 0.3, 1.1], [0.5, 0.3, 1]),
-    one("kvb-stall", [0.5, 0.5, 1], [0.5, 0.48, 1.14]),
-  ],
-  "work-activation": [
-    one("home-fest-walking-boards", [0.44, 0.55, 1.08], [0.56, 0.55, 1.08]),
-    one("btl-mall-kiosk", [0.62, 0.5, 1], [0.66, 0.5, 1.12]),
-    row("btl-value-month", "btl-qr-stand", "btl-car-display"),
-    one("btl-insta-pickup", [0.5, 0.4, 1], [0.5, 0.38, 1.1]),
-  ],
-  "promotional-collateral": [
-    row("brides-of-india-standee", "btl-value-month", "btl-whiskas"),
-    one("yale-digital-safe", [0.5, 0.5, 1], [0.5, 0.42, 1.12]),
-    one("home-fest-walking-boards", [0.34, 0.5, 1.35], [0.46, 0.5, 1.35]),
-  ],
+  events: { big: true, shots: [near("ev-mufg-awards", 0.45), pan("ev-kirloskar-wide"), near("ev-snowflake-audience", 0.48), back("ev-crif-gala", 0.5), pan("ev-mufg-dance", 0.45), near("ev-baazar-festive-meet")] },
+  branding: { big: true, shots: [near("br-eternity-facade", 0.45), pan("br-viveks-facade"), row("br-uni-terra", "br-kajaria-screen", "br-kajaria-studio"), back("br-crocs-facade", 0.4), near("br-malabar-bridge", 0.6)] },
+  exhibitions: { big: true, shots: [near("st-3m", 0.42), pan("st-elcon"), back("st-holard", 0.48), pan("st-essrl", 0.42), near("st-campa-bison", 0.52), back("st-kvb-front", 0.52)] },
+  activation: { big: true, shots: [near("act-prince-boards", 0.5), pan("act-taco-bell-van", 0.5), back("act-utt-team", 0.5), row("act-milkshake-kiosk", "act-polycab-desk", "act-indusind-promo"), near("act-madhavaram-boards", 0.55)] },
+
+  "campaign-identity": { shots: [near("br-malabar-bridge-close", 0.4), back("br-malabar-tower-close", 0.45), row("br-malabar-arch", "br-malabar-atrium", "br-malabar-mall")] },
+  "environmental-graphics": { shots: [near("br-crocs-counter-side", 0.6), row("br-crocs-checkout", "br-uni-terra", "br-kajaria-vitronite-pillar"), pan("br-kajaria-vitronite-wall"), back("ev-snowflake-build-booth", 0.55)] },
+  "promotional-collateral": { shots: [row("ev-brides-standee-outdoor", "ev-brides-standee", "act-milkshake-kiosk"), near("act-tata-backdrop", 0.6), pan("act-madhavaram-boards-close", 0.6)] },
+  "creative-direction": { shots: [near("about-stage-wide", 0.5), pan("ev-rigging", 0.45), back("ev-mufg-hall", 0.5), near("ev-kirloskar-purple", 0.55)] },
+
+  "branding-film": { shots: [near("br-eternity-facade", 0.45), back("br-eternity-letters", 0.45), row("br-kajaria-screen", "br-uni-terra", "br-kajaria-studio"), pan("br-kajaria-vitronite-wall"), near("br-kajaria-vitronite-slabs"), pan("br-kajaria-vitronite-outdoor"), back("br-crocs-facade", 0.4), near("br-crocs-counter", 0.55), pan("br-viveks-facade"), near("br-viveks-building", 0.55), back("br-malabar-bridge", 0.6), row("br-malabar-arch", "br-malabar-mall", "br-malabar-atrium"), near("br-malabar-tower", 0.45), pan("ev-malabar-opening", 0.55), near("br-provident-hoarding", 0.55), pan("br-provident-wall", 0.4), back("br-site-hoardings", 0.4)] },
+  "exhibitions-film": { shots: [near("st-3m", 0.42), pan("st-elcon"), pan("st-tenco"), back("st-holard", 0.48), near("st-essrl", 0.42), pan("st-hpl", 0.5), near("st-tricolite", 0.55), back("st-u-flex", 0.4), pan("st-remedies", 0.55), near("st-dr-reddys", 0.55), back("st-campa-bison", 0.52), near("st-kvb-front", 0.52), pan("st-kvb-corner", 0.55), near("st-home-fest-desk", 0.6)] },
+  "activation-film": { shots: [near("act-prince-boards"), pan("act-madhavaram-boards", 0.55), near("act-taco-bell-van"), back("act-taco-bell-highway", 0.62), pan("act-taco-bell-street", 0.5), near("act-utt-team"), row("act-milkshake-kiosk", "act-polycab-desk", "act-indusind-promo"), pan("act-campa-team", 0.55), near("act-reebok-store", 0.45), back("act-timeless-homes-team", 0.5), near("act-tata-backdrop-side", 0.5)] },
 };
 
 async function load(img, w, h) {
   // One and a third times the frame, so the moves stay sharp
-  const { width, height } = await sharp(`public/portfolio/${img}.jpg`).metadata();
+  const { width, height } = await sharp(`public/gallery/${img}.jpg`).metadata();
   const k = Math.max(w / width, h / height), up = Math.min(1.35, Math.max(1.1, 1 / k));
-  const { data, info } = await sharp(`public/portfolio/${img}.jpg`).resize(Math.ceil(width * k * up), Math.ceil(height * k * up), { fit: "fill", kernel: "lanczos3" })
+  const { data, info } = await sharp(`public/gallery/${img}.jpg`).resize(Math.ceil(width * k * up), Math.ceil(height * k * up), { fit: "fill", kernel: "lanczos3" })
     .sharpen({ sigma: 0.8, m1: 0.4, m2: 1.4 }).modulate({ saturation: 1.05 }).removeAlpha().raw().toBuffer({ resolveWithObject: true });
   return { data, W: info.width, H: info.height, up };
 }
@@ -79,7 +70,7 @@ async function clip(name, shots, w, h, crf, file) {
   const GAP = Math.round(w / 240) * 2, LEN = HOLD + FADE;
   const total = Math.round(shots.length * HOLD * FPS);
   const enc = spawn(ffmpeg, ["-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", `${w}x${h}`, "-r", `${FPS}`, "-i", "-", "-an", "-vf", "scale=out_color_matrix=bt709:out_range=tv,format=yuv420p", "-colorspace", "bt709", "-color_primaries", "bt709", "-color_trc", "bt709",
-    "-c:v", "libx264", "-preset", "slow", "-crf", `${crf}`, "-g", "60", "-threads", "3", "-movflags", "+faststart", file], { stdio: ["pipe", "inherit", "inherit"] });
+    "-c:v", "libx264", "-preset", "slow", "-crf", `${crf}`, "-g", "60", "-threads", "2", "-movflags", "+faststart", `${file}.part.mp4`], { stdio: ["pipe", "inherit", "inherit"] });
   const photos = new Map();
   const shot = async (i, t) => {
     // Upright photos: three to a wide frame, two to a narrow one
@@ -101,6 +92,7 @@ async function clip(name, shots, w, h, crf, file) {
   enc.stdin.end();
   const [code] = await once(enc, "close");
   if (code) throw new Error(`${name}: ffmpeg stopped with ${code}`);
+  renameSync(`${file}.part.mp4`, file); // a half-made clip never reaches the site
 }
 
 /** The photo shown before the clip starts: its first photo on its own. */
@@ -112,11 +104,12 @@ async function still(shots, w, h, file) {
   return p.img;
 }
 
-for (const [name, shots] of Object.entries(CLIPS)) {
-  if (only.length && !only.includes(name)) continue;
-  const work = name.startsWith("work-");
-  await clip(name, shots, work ? 1920 : 1280, work ? 1080 : 720, 24, `public/video/${name}.mp4`);
-  if (work) await clip(name, shots, 960, 720, 27, `public/video/${name}-sm.mp4`);
-  await still(shots, 1920, 1080, work ? `public/showcase/${name}.jpg` : `public/video/${name}.jpg`);
+mkdirSync("public/reels", { recursive: true });
+const wanted = Object.entries(CLIPS).filter(([name]) => !only.length || only.includes(name));
+for (const [name, { shots }] of wanted) await still(shots, 1920, 1080, `public/reels/${name}.jpg`);
+for (const [name, { shots, big }] of wanted) {
+  const [w, h] = big ? [1920, 1080] : [1280, 720]; // the film window is 1100 wide
+  await clip(name, shots, w, h, 25, `public/reels/${name}.mp4`);
+  if (big) await clip(name, shots, 960, 720, 28, `public/reels/${name}-sm.mp4`);
   console.log(name);
 }

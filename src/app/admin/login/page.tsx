@@ -10,7 +10,7 @@ export default function LoginPage() {
   return (
     <main className="grid min-h-svh lg:grid-cols-2">
       <div className="relative hidden overflow-hidden bg-charcoal lg:block">
-        <Image src="/portfolio/workday-unwind-stage.jpg" alt="" fill priority sizes="50vw" className="object-cover opacity-50" />
+        <Image src="/gallery/ev-kirloskar-purple.jpg" alt="" fill priority sizes="50vw" className="object-cover opacity-50" />
         <div className="absolute inset-0 bg-gradient-to-t from-charcoal via-charcoal/40 to-transparent" />
         <div className="absolute bottom-12 left-12 right-12 text-white">
           <p className="text-sm font-semibold uppercase tracking-[0.2em] text-lime">BrandBox CMS</p>
