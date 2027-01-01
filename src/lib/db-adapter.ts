@@ -18,6 +18,7 @@ function hostedAdapter() {
     password: DB_PASSWORD,
     database: DB_NAME,
     connectionLimit: 5,
+    connectTimeout: 10000, // the default of one second is short for a database on another machine
     allowPublicKeyRetrieval: local,
     // Encrypted, but not verified: the host publishes no CA bundle or hostname to check against
     ...(local ? {} : { ssl: { rejectUnauthorized: false } }),
@@ -26,7 +27,7 @@ function hostedAdapter() {
 
 /** Connects Prisma to MySQL or MariaDB. Also used by the seed and the scripts, so it must not import "server-only". */
 export function dbAdapter(connection = process.env.DATABASE_URL) {
-  if (!connection) return hostedAdapter();
+  if (process.env.DB_HOST || !connection) return hostedAdapter(); // the host's own settings win
   const url = new URL(connection);
   if (!/^(mysql|mariadb):$/.test(url.protocol)) throw new Error("DATABASE_URL must start with mysql://");
   return new PrismaMariaDb({

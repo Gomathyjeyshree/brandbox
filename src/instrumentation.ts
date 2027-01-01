@@ -1,10 +1,12 @@
 /** Temporary: says in the log why the hosted database refuses a connection. Logs no credentials. */
 export async function register() {
   const { DATABASE_URL, DB_HOST, DB_PORT, DB_NAME, DB_USER, DB_PASSWORD } = process.env;
-  if (process.env.NEXT_RUNTIME !== "nodejs" || DATABASE_URL || !DB_HOST) return;
+  if (process.env.NEXT_RUNTIME !== "nodejs") return;
+  console.error(`[db-check] DATABASE_URL=${!!DATABASE_URL} DB_HOST=${!!DB_HOST} NEXT_PHASE=${process.env.NEXT_PHASE}`);
+  if (!DB_HOST) return;
   const { createConnection } = await import("mariadb");
   const kind = /^(localhost|127\.|::1)/.test(DB_HOST) ? "local" : /^[\d.]+$/.test(DB_HOST) ? "ip" : DB_HOST.startsWith("/") ? "socket" : "name";
-  console.log(`[db-check] host=${kind} port=${DB_PORT} name=${!!DB_NAME} user=${!!DB_USER} password=${!!DB_PASSWORD}`);
+  console.error(`[db-check] host=${kind} port=${DB_PORT} name=${!!DB_NAME} user=${!!DB_USER} password=${!!DB_PASSWORD}`);
   const base = { host: DB_HOST, port: Number(DB_PORT || 3306), user: DB_USER, password: DB_PASSWORD, database: DB_NAME, connectTimeout: 10000 };
   const ways = { plain: {}, "plain+key": { allowPublicKeyRetrieval: true }, tls: { ssl: { rejectUnauthorized: false } }, "tls verified": { ssl: true } };
   for (const [name, extra] of Object.entries(ways)) {
@@ -12,11 +14,11 @@ export async function register() {
     try {
       const c = await createConnection({ ...base, ...extra });
       const rows = await c.query("SELECT VERSION() v, (SELECT COUNT(*) FROM information_schema.tables WHERE table_schema = DATABASE()) t");
-      console.log(`[db-check] ${name}: ok in ${Date.now() - start}ms, ${rows[0].v}, ${rows[0].t} tables`);
+      console.error(`[db-check] ${name}: ok in ${Date.now() - start}ms, ${rows[0].v}, ${rows[0].t} tables`);
       await c.end();
     } catch (e) {
       const err = e as { code?: string; sqlMessage?: string; message?: string; cause?: { code?: string; message?: string } };
-      console.log(`[db-check] ${name}: ${err.code} after ${Date.now() - start}ms: ${String(err.sqlMessage ?? err.message).replaceAll(DB_HOST, "<host>").replaceAll(DB_USER ?? "\0", "<user>").slice(0, 200)} ${err.cause?.code ?? ""}`);
+      console.error(`[db-check] ${name}: ${err.code} after ${Date.now() - start}ms: ${String(err.sqlMessage ?? err.message).replaceAll(DB_HOST, "<host>").replaceAll(DB_USER ?? "\0", "<user>").slice(0, 200)} ${err.cause?.code ?? ""}`);
     }
   }
 }
