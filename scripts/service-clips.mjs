@@ -29,7 +29,7 @@ const CLIPS = {
   activation: { big: true, shots: [near("act-prince-boards", 0.5), pan("act-taco-bell-van", 0.5), back("act-utt-team", 0.5), row("act-milkshake-kiosk", "act-polycab-desk", "act-indusind-promo"), near("act-madhavaram-boards", 0.55)] },
 
   "campaign-identity": { shots: [near("br-malabar-bridge-close", 0.4), back("br-malabar-tower-close", 0.45), row("br-malabar-arch", "br-malabar-atrium", "br-malabar-mall")] },
-  "environmental-graphics": { shots: [near("br-crocs-counter-side", 0.6), row("br-crocs-checkout", "br-uni-terra", "br-kajaria-vitronite-pillar"), pan("br-kajaria-vitronite-wall"), back("ev-snowflake-build-booth", 0.55)] },
+  "environmental-graphics": { shots: [row("br-crocs-checkout", "br-uni-terra", "br-kajaria-vitronite-pillar"), pan("br-kajaria-vitronite-wall"), back("ev-snowflake-build-booth", 0.55), near("br-crocs-counter-side", 0.6)] },
   "promotional-collateral": { shots: [row("ev-brides-standee-outdoor", "ev-brides-standee", "act-milkshake-kiosk"), near("act-tata-backdrop", 0.6), pan("act-madhavaram-boards-close", 0.6)] },
   "creative-direction": { shots: [near("about-stage-wide", 0.5), pan("ev-rigging", 0.45), back("ev-mufg-hall", 0.5), near("ev-kirloskar-purple", 0.55)] },
 

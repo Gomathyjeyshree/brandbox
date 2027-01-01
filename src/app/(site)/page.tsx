@@ -76,7 +76,7 @@ export default async function HomePage() {
         <section className="section-y tint-coral relative isolate overflow-hidden">
           <div className="wrap">
             <SectionHead eyebrow="The Brandbox way" title={home.whyHeading} action={<ButtonLink href="/services" variant="outline">Our services</ButtonLink>} />
-            <ProcessSteps steps={steps} images={["/gallery/ev-melbourne-seminar.jpg", "/gallery/ev-led-stage.jpg", "/gallery/ev-rigging.jpg", "/gallery/ev-mufg-awards.jpg"]} className="mt-14" />
+            <ProcessSteps steps={steps} images={["/steps/listen.jpg", "/steps/concept.jpg", "/steps/production.jpg", "/steps/deliver.jpg"]} className="mt-14" />
           </div>
         </section>
       )}

@@ -15,5 +15,7 @@ for (const [order, [name, file]] of CLIENTS.entries()) {
   if (had) await db.client.update({ where: { id: had.id }, data: { order } });
   else await db.client.create({ data: { name, logoUrl, order } });
 }
+// Taken off the wall at the client's request; still in the admin as hidden
+await db.client.updateMany({ where: { logoUrl: "/clients/lubi.png" }, data: { published: false } });
 console.log(await db.client.count(), "clients");
 await db.$disconnect();

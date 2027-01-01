@@ -56,9 +56,9 @@ export const HOME = {
     { value: "Pan India", label: "Events nationwide" },
     { value: "02", label: "Office locations" },
   ],
-  formatsHeading: "Find the right *event format.*",
+  formatsHeading: "You imagine it. *We make it happen.*",
   coreServices: ["Corporate Events", "Branding Solutions", "Brand Activation", "Award Nights & Gala Dinners", "Exhibitions & Trade Shows", "Social Experiences", "Hybrid & Virtual Events", "Sports & CSR Events"],
-  eventFormats: ["Corporate Conferences", "Dealer Meets", "Family Day & Annual Day", "Rewards & Recognition", "Corporate Offsite Trips", "Product Launch Events"],
+  eventFormats: ["Corporate Conferences", "Dealer Meets", "Family Day & Annual Day", "Rewards & Recognition", "Product Launch Events"],
   featuredHeading: "Built to shine in the real world.",
   whyHeading: "One clear path from idea to applause.",
   whyItems: STEPS,
@@ -151,9 +151,8 @@ export const SERVICES: { slug: string; title: string; category: ProjectCategory;
 
 /** Client wall: name and logo file in public/clients. */
 export const CLIENTS: [string, string][] = [
-  ["Kajaria", "kajaria"],
-  ["Provident", "provident"],
   ["Malabar Gold & Diamonds", "malabar"],
+  ["Provident", "provident"],
   ["Puravankara", "puravankara"],
   ["Lakshmi Ceraamics", "lakshmi-ceraamics"],
   ["Tata Realty and Infrastructure (TRIL Infopark)", "tata-realty"],
@@ -170,5 +169,5 @@ export const CLIENTS: [string, string][] = [
   ["Karur Vysya Bank", "kvb"],
   ["Metro Brands", "metro-brands"],
   ["Yale", "yale"],
-  ["Lubi", "lubi"],
+  ["Kajaria", "kajaria"],
 ];

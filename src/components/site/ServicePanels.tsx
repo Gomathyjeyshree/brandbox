@@ -5,7 +5,7 @@ import { Reveal } from "@/components/motion/Reveal";
 import { LoopVideo } from "@/components/motion/LoopVideo";
 import { Logo } from "@/components/ui/Logo";
 import { btnClass } from "@/components/ui/Button";
-import { ClipCaption, Watermark } from "@/components/site/ClipOverlay";
+import { ClipCaption } from "@/components/site/ClipOverlay";
 import { clipShots, panelClip, serviceLook } from "@/components/site/serviceMedia";
 import { cn } from "@/lib/utils";
 
@@ -68,7 +68,6 @@ export function ServicePanels({ services, intro }: { services: Service[]; intro:
                 {s.videoUrl && <LoopVideo src={panelClip(s.videoUrl)} calm />}
                 <div className="absolute inset-x-0 bottom-0 h-1/3 bg-gradient-to-t from-[rgb(var(--g-041b1a))] to-transparent light:from-snow" />
                 <ClipCaption shots={clipShots(s.videoUrl)} className="left-4 top-4" />
-                <Watermark className="right-4 top-4" />
               </Link>
               <Reveal delay={i * 0.08} className="relative -mt-14 flex flex-1 flex-col px-6 pb-10 xl:px-5 2xl:px-8">
                 <Icon className="ic size-16 drop-shadow-[0_2px_10px_rgba(0,0,0,.6)] light:drop-shadow-none" strokeWidth={1.5} aria-hidden />

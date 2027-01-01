@@ -17,7 +17,7 @@ export function EventFormats({ heading, core }: { heading: string; core: string[
   return (
     <section className="section-y tint-sky relative isolate overflow-hidden" aria-label="Event formats">
       <div className="wrap">
-        <SectionHead eyebrow="What we organise" title={heading || "Find the right *event format.*"} text="Pick the one closest to your plan and tell us about it. We’ll shape the rest with you." />
+        <SectionHead className="[&>div]:max-w-none" eyebrow="What we organise" title={heading || "You imagine it. *We make it happen.*"} text="From corporate conferences to grand celebrations, tell us what you’re planning. Our team will take care of everything else." />
 
         <Reveal className="mt-10">
           <h3 className="text-[17px] font-bold text-coral">Core capabilities</h3>
