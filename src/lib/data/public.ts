@@ -3,15 +3,30 @@ import { cacheLife, cacheTag } from "next/cache";
 import { connection } from "next/server";
 import { db } from "@/lib/db";
 import { resolveSeo } from "@/lib/seo";
+import { starter } from "@/lib/data/starter";
 import type { ProjectCategory } from "@/generated/prisma/enums";
 
 /**
  * GoDaddy gives the app its database only when it runs, not while it builds, so public pages are
  * rendered on request. The queries stay cached (see the "use cache" functions), so this costs little.
  */
-async function atRequest<T>(read: () => Promise<T>): Promise<T> {
+async function atRequest<T>(read: () => Promise<T>, starterContent: T): Promise<T> {
   await connection();
-  return read();
+  return (await imported()) ? read() : starterContent;
+}
+
+/** False until the database has its tables. Asked outside "use cache", so an import shows at once. */
+let ready = false;
+async function imported() {
+  if (!ready) {
+    try {
+      await db.siteSettings.count();
+      ready = true;
+    } catch (e) {
+      if ((e as { code?: string }).code !== "P2021") throw e; // P2021: the table does not exist
+    }
+  }
+  return ready;
 }
 
 /** Cache tags. Admin mutations call updateTag() with these. */
@@ -25,7 +40,7 @@ export const TAG = {
   seo: "seo",
 } as const;
 
-export const getSettings = () => atRequest(readSettings);
+export const getSettings = () => atRequest(readSettings, starter.settings);
 async function readSettings() {
   "use cache";
   cacheLife("hours");
@@ -36,7 +51,7 @@ async function readSettings() {
   });
 }
 
-export const getSeo = () => atRequest(readSeo);
+export const getSeo = () => atRequest(readSeo, resolveSeo(null, process.env.NEXT_PUBLIC_SITE_URL));
 async function readSeo() {
   "use cache";
   cacheLife("hours");
@@ -44,7 +59,7 @@ async function readSeo() {
   return resolveSeo(await db.seoSettings.findUnique({ where: { id: 1 } }), process.env.NEXT_PUBLIC_SITE_URL);
 }
 
-export const getHome = () => atRequest(readHome);
+export const getHome = () => atRequest(readHome, starter.home);
 async function readHome() {
   "use cache";
   cacheLife("hours");
@@ -52,7 +67,7 @@ async function readHome() {
   return db.homeContent.findUnique({ where: { id: 1 } });
 }
 
-export const getAbout = () => atRequest(readAbout);
+export const getAbout = () => atRequest(readAbout, starter.about);
 async function readAbout() {
   "use cache";
   cacheLife("hours");
@@ -60,7 +75,7 @@ async function readAbout() {
   return db.aboutContent.findUnique({ where: { id: 1 } });
 }
 
-export const getServices = () => atRequest(readServices);
+export const getServices = () => atRequest(readServices, starter.services);
 async function readServices() {
   "use cache";
   cacheLife("hours");
@@ -70,7 +85,7 @@ async function readServices() {
 
 const cover = { images: { orderBy: { order: "asc" as const }, take: 1 } };
 
-export const getProjects = (category?: ProjectCategory) => atRequest(() => readProjects(category));
+export const getProjects = (category?: ProjectCategory) => atRequest(() => readProjects(category), []);
 async function readProjects(category?: ProjectCategory) {
   "use cache";
   cacheLife("hours");
@@ -82,7 +97,7 @@ async function readProjects(category?: ProjectCategory) {
   });
 }
 
-export const getFeaturedProjects = () => atRequest(readFeaturedProjects);
+export const getFeaturedProjects = () => atRequest(readFeaturedProjects, []);
 async function readFeaturedProjects() {
   "use cache";
   cacheLife("hours");
@@ -95,7 +110,7 @@ async function readFeaturedProjects() {
   });
 }
 
-export const getProject = (slug: string) => atRequest(() => readProject(slug));
+export const getProject = (slug: string) => atRequest(() => readProject(slug), null);
 async function readProject(slug: string) {
   "use cache";
   cacheLife("hours");
@@ -106,7 +121,7 @@ async function readProject(slug: string) {
   });
 }
 
-export const getRelatedProjects = (category: ProjectCategory, exceptSlug: string) => atRequest(() => readRelatedProjects(category, exceptSlug));
+export const getRelatedProjects = (category: ProjectCategory, exceptSlug: string) => atRequest(() => readRelatedProjects(category, exceptSlug), []);
 async function readRelatedProjects(category: ProjectCategory, exceptSlug: string) {
   "use cache";
   cacheLife("hours");
@@ -119,7 +134,7 @@ async function readRelatedProjects(category: ProjectCategory, exceptSlug: string
   });
 }
 
-export const getClients = () => atRequest(readClients);
+export const getClients = () => atRequest(readClients, starter.clients);
 async function readClients() {
   "use cache";
   cacheLife("hours");
