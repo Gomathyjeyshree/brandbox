@@ -8,7 +8,7 @@ import type { ProjectCategory } from "../src/generated/prisma/client";
 export const SETTINGS = {
   companyName: "Brandbox Ads & Events",
   tagline: "Built for memorable moments.",
-  email: "contactus@brandboxadsandevents.com",
+  email: "contact@brandboxadsandevents.com",
   phone: "+91 99940 82714",
   whatsapp: "+91 99940 82714",
   hours: "Monday–Saturday, 10 AM–6 PM",
