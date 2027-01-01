@@ -5,6 +5,9 @@ import { saveSettings } from "@/lib/actions/content";
 import { Checkbox, useAdminForm, FormMessage, Panel, SubmitButton, TextArea, TextInput } from "@/components/admin/fields";
 import { ListEditor } from "@/components/admin/ListEditor";
 
+/** Always offered in the list, ready for a link. */
+const USUAL = ["Instagram", "Facebook", "LinkedIn", "YouTube"];
+
 export function SettingsForm({ s }: { s: (SiteSettings & { socialLinks: SocialLink[] }) | null }) {
   const { state, pending, onSubmit } = useAdminForm(saveSettings);
   return (
@@ -32,12 +35,15 @@ export function SettingsForm({ s }: { s: (SiteSettings & { socialLinks: SocialLi
         <TextArea label="Branch office address" name="branchAddress" defaultValue={s?.branchAddress ?? ""} state={state} rows={2} hint="Optional. Leave empty to show one office only." />
         <TextInput label="Branch office Google Maps link" name="branchMapsUrl" type="url" defaultValue={s?.branchMapsUrl ?? ""} state={state} />
       </Panel>
-      <Panel title="Social links" description="Shown in the footer. Use full https:// links.">
+      <Panel title="Social links" description="Shown as icons in the footer. Paste the full https:// link of each profile; rows without a link are not shown.">
         <ListEditor
           label="Profiles"
           name="socialLinks"
           columns={[{ key: "platform", label: "Platform", placeholder: "Instagram" }, { key: "url", label: "Link", placeholder: "https://instagram.com/…" }]}
-          initial={(s?.socialLinks ?? []).map((l) => ({ platform: l.platform, url: l.url }))}
+          initial={[
+            ...(s?.socialLinks ?? []).map((l) => ({ platform: l.platform, url: l.url })),
+            ...USUAL.filter((p) => !s?.socialLinks.some((l) => l.platform.toLowerCase() === p.toLowerCase())).map((platform) => ({ platform, url: "" })),
+          ].slice(0, 12)}
           max={12}
           state={state}
           addLabel="Add social link"

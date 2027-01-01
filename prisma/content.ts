@@ -146,3 +146,27 @@ export const SERVICES: { slug: string; title: string; category: ProjectCategory;
     video: "/video/work-digital.mp4",
   },
 ];
+
+/** Client wall: name and logo file in public/clients. */
+export const CLIENTS: [string, string][] = [
+  ["Kajaria", "kajaria"],
+  ["Provident", "provident"],
+  ["Malabar Gold & Diamonds", "malabar"],
+  ["Puravankara", "puravankara"],
+  ["Lakshmi Ceraamics", "lakshmi-ceraamics"],
+  ["Tata Realty and Infrastructure (TRIL Infopark)", "tata-realty"],
+  ["Adroit Urban Developers", "adroit"],
+  ["Tata Value Homes", "tata-value-homes"],
+  ["Tata Housing (Promont Hilltop)", "tata-housing"],
+  ["Olam Agri", "olam-agri"],
+  ["Lifestyle Housing", "lifestyle-housing"],
+  ["Chennaiyin FC", "chennaiyin-fc"],
+  ["Tint Tone & Shade", "tint-tone-shade"],
+  ["Vummidi Bangaru Jewellers", "vummidi-bangaru"],
+  ["Nhance India Insurance Broking", "nhance"],
+  ["Accenture", "accenture"],
+  ["Karur Vysya Bank", "kvb"],
+  ["Metro Brands", "metro-brands"],
+  ["Yale", "yale"],
+  ["Lubi", "lubi"],
+];

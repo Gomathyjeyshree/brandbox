@@ -1,22 +1,18 @@
 import Link from "next/link";
 import {
-  ArrowUpRight,
   CalendarDays,
   Clock,
-  Mail,
   MapPin,
   Megaphone,
-  MessageCircle,
   Palette,
-  Phone,
   Smartphone,
   Store,
   Sparkles,
   type LucideIcon,
 } from "lucide-react";
 import { currentYear, getServices, getSettings } from "@/lib/data/public";
-import { cn, telHref, waHref } from "@/lib/utils";
 import { Logo } from "@/components/ui/Logo";
+import { SocialIcons } from "@/components/site/SocialIcons";
 import { BackToTop, FooterMark } from "@/components/site/FooterMark";
 
 const TONE = ["#fec951", "#3fbfae", "#f58342", "#ef4a40", "#33a6a2", "#5b9bd5"];
@@ -39,52 +35,21 @@ export async function Footer() {
   if (!s) return null;
   const explore = EXPLORE.filter(([h]) => s.showPortfolio || h !== "/portfolio");
   const offices = [{ name: "Head office", address: s.address, map: s.mapsUrl }, ...(s.branchAddress ? [{ name: "Branch office", address: s.branchAddress, map: s.branchMapsUrl }] : [])];
-  const reach = [
-    { icon: Phone, label: "Call us", text: s.phone, href: telHref(s.phone) },
-    { icon: MessageCircle, label: "WhatsApp", text: "Chat with the team", href: waHref(s.whatsapp), out: true },
-    ...(s.email ? [{ icon: Mail, label: "Email", text: s.email, href: `mailto:${s.email}` }] : []),
-  ];
   return (
     <footer className="relative isolate overflow-hidden bg-[linear-gradient(180deg,rgb(var(--g-062a26))_0%,rgb(var(--g-04191a))_45%,rgb(var(--g-020d0d))_100%)] light:bg-[linear-gradient(180deg,rgb(var(--g-e2f6ee))_0%,rgb(var(--g-f7fbf2))_45%,rgb(var(--g-dff6b9))_100%)] text-white/90">
       <div className="pattern-hex pointer-events-none absolute inset-0 -z-10 opacity-60 [mask-image:radial-gradient(70%_60%_at_85%_35%,#000,transparent)]" aria-hidden />
       <div className="pointer-events-none absolute inset-x-0 bottom-0 -z-10 h-[520px] bg-[radial-gradient(60%_100%_at_50%_100%,rgb(var(--g-a6ec3b)/.2),transparent)]" aria-hidden />
       <div className="logo-bar h-1.5" aria-hidden />
 
-      {/* The three ways to reach the team */}
-      <ul className="wrap grid gap-4 pt-12 md:grid-cols-2 xl:grid-cols-[1fr_1fr_1.55fr]">
-        {reach.map((r, i) => (
-          <li key={r.label} className={cn("min-w-0", i === 2 && "md:col-span-2 xl:col-span-1")}>
-            <a href={r.href} {...("out" in r ? { target: "_blank", rel: "noopener noreferrer" } : {})} className={cn("cube-cut group flex min-h-[88px] items-center gap-2.5 px-4 py-4 sm:min-h-[104px] sm:gap-4 sm:px-6 xl:gap-3 xl:px-5 2xl:gap-4 2xl:px-6 transition-colors duration-500 [--cut:36px]", i === 0 ? "bg-coral text-on-accent hover:bg-snow hover:text-ink" : "bg-[rgb(var(--g-0d3833))] text-white light:bg-[rgb(var(--g-c3ebdf))] hover:bg-coral hover:text-on-accent")}>
-              <span className={cn("hex grid h-[52px] w-[45px] shrink-0 sm:h-[68px] sm:w-[59px] place-items-center transition-transform duration-700 group-hover:rotate-[60deg]", i === 0 ? "bg-ink text-coral" : "text-ink")} style={i ? { background: TONE[i] } : undefined}><r.icon className="size-6 transition-transform duration-700 group-hover:-rotate-[60deg]" aria-hidden /></span>
-              <span className="min-w-0 flex-1">
-                <span className="block text-[15px] font-semibold opacity-80">{r.label}</span>
-                <span className={cn("block font-display font-extrabold whitespace-nowrap leading-tight", r.text.includes("@") ? "text-[clamp(11px,3.25vw,20px)] xl:text-[clamp(15px,1.2vw,20px)]" : "text-[clamp(17px,1.35vw,22px)]")}>{r.text}</span>
-              </span>
-              <ArrowUpRight className="size-6 shrink-0 max-sm:hidden transition-transform duration-500 group-hover:rotate-45" aria-hidden />
-            </a>
-          </li>
-        ))}
-      </ul>
-
       {/* Four columns that start on one line: brand, offices, pages, services */}
-      <div className="wrap grid gap-x-10 gap-y-10 pb-10 pt-12 sm:grid-cols-2 xl:grid-cols-[1.05fr_1.1fr_auto_auto] xl:gap-x-14">
+      <div className="foot-cols wrap grid gap-x-10 gap-y-10 pb-10 pt-12 sm:grid-cols-2 xl:grid-cols-[1.05fr_1.1fr_auto_auto] xl:gap-x-14">
         <div>
           <Logo title={s.companyName} className="h-12" />
           <p className="mt-4 max-w-[34ch] text-[16px] leading-relaxed">{s.footerText}</p>
-          {s.socialLinks.length > 0 && (
-            <ul className="mt-5 flex flex-wrap gap-2">
-              {s.socialLinks.map((l) => (
-                <li key={l.id}>
-                  <a href={l.url} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center gap-1.5 rounded-full px-4 text-[15px] font-semibold text-white ring-1 ring-coral/70 transition-colors hover:bg-coral hover:text-on-accent">
-                    {l.platform} <ArrowUpRight className="size-3.5" aria-hidden />
-                  </a>
-                </li>
-              ))}
-            </ul>
-          )}
+          <SocialIcons links={s.socialLinks} />
         </div>
 
-        <div>
+        <div className="foot-contact">
           <h2 className={HEAD}>Visit us</h2>
           <ul className="mt-4 grid gap-4 text-[16px] leading-relaxed">
             {offices.map((o, i) => (
@@ -104,7 +69,7 @@ export async function Footer() {
           <h2 className={HEAD}>Explore</h2>
           <ul className="mt-2.5 max-sm:flex max-sm:flex-wrap max-sm:gap-x-7">
             {explore.map(([h, l], i) => (
-              <li key={h}>
+              <li key={h} className={h === "/contact" ? "foot-contact" : undefined}>
                 <Link href={h} className="group flex min-h-11 items-center font-display text-[20px] font-extrabold leading-none text-white transition-colors hover:text-coral">
                   <span className="hex h-4 w-0 shrink-0 transition-all duration-500 group-hover:mr-2.5 group-hover:w-3.5 group-focus-visible:mr-2.5 group-focus-visible:w-3.5" style={{ background: TONE[i % TONE.length] }} aria-hidden />
                   {l}

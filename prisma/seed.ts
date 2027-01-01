@@ -6,7 +6,7 @@ import "dotenv/config";
 import bcrypt from "bcryptjs";
 import { dbAdapter } from "../src/lib/db-adapter";
 import { PrismaClient, type ProjectCategory } from "../src/generated/prisma/client";
-import { ABOUT, HOME, SERVICES, SETTINGS } from "./content";
+import { ABOUT, CLIENTS, HOME, SERVICES, SETTINGS } from "./content";
 
 const db = new PrismaClient({ adapter: dbAdapter() });
 const P = (f: string) => `/portfolio/${f}.jpg`;
@@ -39,11 +39,6 @@ const projects: Seed[] = [
   { slug: "sobha-palacia-hoardings", title: "Sobha Palacia site branding", cat: "BRANDING", client: "Sobha", imgs: ["sobha-palacia-hoardings"], desc: "Site hoardings and flags along a project boundary." },
   { slug: "yale-digital-safe", title: "Yale Digital Safe display", cat: "BRANDING", client: "Yale", imgs: ["yale-digital-safe"], desc: "Large-format window graphic for Yale digital safes." },
 ];
-
-const clients = [
-  ["Lubi", "lubi"], ["Malabar Gold & Diamonds", "malabar"], ["Karur Vysya Bank", "kvb"], ["Puravankara", "puravankara"], ["Provident", "provident"],
-  ["Yale", "yale"], ["Tata Value Homes", "tata-value-homes"], ["Metro Brands", "metro-brands"], ["Kajaria", "kajaria"],
-] as const;
 
 async function main() {
   const email = process.env.SEED_ADMIN_EMAIL, password = process.env.SEED_ADMIN_PASSWORD;
@@ -93,7 +88,7 @@ async function main() {
   }
 
   if ((await db.client.count()) === 0) {
-    for (const [i, [name, file]] of clients.entries()) await db.client.create({ data: { name, logoUrl: `/clients/${file}.png`, order: i } });
+    for (const [i, [name, file]] of CLIENTS.entries()) await db.client.create({ data: { name, logoUrl: `/clients/${file}.png`, order: i } });
   }
 
   if ((await db.socialLink.count()) === 0) {

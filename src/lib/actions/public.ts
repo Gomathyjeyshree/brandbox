@@ -1,6 +1,8 @@
 "use server";
 
+import { after } from "next/server";
 import { db } from "@/lib/db";
+import { sendEnquiryMail } from "@/lib/mail";
 import { clientIp, rateLimit } from "@/lib/rate-limit";
 import { enquirySchema, type ActionState } from "@/lib/validation";
 import { fail, parseForm } from "./helpers";
@@ -15,8 +17,17 @@ export async function submitEnquiry(_: ActionState, fd: FormData): Promise<Actio
   if (!rl.ok) return fail("You've sent several enquiries already. Please call or WhatsApp us instead.");
 
   const { website: _w, ...data } = p.data;
-  await db.enquiry.create({
+  const enquiry = await db.enquiry.create({
     data: { ...data, ip, history: { create: { toStatus: "NEW", note: "Enquiry received from the website" } } },
+  });
+  // The enquiry is already safe in the admin; the email goes out after the visitor has their answer.
+  after(async () => {
+    try {
+      await sendEnquiryMail(enquiry);
+    } catch (e) {
+      console.error("Enquiry email failed:", e instanceof Error ? e.message : e);
+      await db.enquiryHistory.create({ data: { enquiryId: enquiry.id, note: "The email to the team could not be sent. Check the SMTP details." } }).catch(() => {});
+    }
   });
   return { ok: true, message: "Thanks! Your enquiry has reached our team. We'll call you back shortly." };
 }

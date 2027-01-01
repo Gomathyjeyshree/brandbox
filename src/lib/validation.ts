@@ -160,7 +160,7 @@ export const settingsSchema = z.object({
   branchAddress: optText(400),
   branchMapsUrl: z.string().trim().max(1000).optional().transform((v) => (v ? v : null)).pipe(z.url({ protocol: /^https$/ }).nullable()),
   showPortfolio: bool,
-  socialLinks: json(z.array(z.object({ platform: text(40), url: z.url({ protocol: /^https$/ }) })).max(12)),
+  socialLinks: json(z.preprocess((v) => (Array.isArray(v) ? v.filter((l) => l?.url?.trim()) : v), z.array(z.object({ platform: text(40), url: z.string().trim().pipe(z.url({ protocol: /^https$/, error: "Use the full https:// link" })) })).max(12))),
 });
 
 /** Accepts a bare verification code or the whole <meta ... content="code"> tag. */

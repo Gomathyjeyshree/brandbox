@@ -1,39 +1,40 @@
 import { ButtonLink } from "@/components/ui/Button";
 import { BigTitle } from "@/components/site/BigTitle";
-import { PhotoWall } from "@/components/site/PhotoWall";
+import { LedWall } from "@/components/site/LedWall";
 import { Rise } from "@/components/site/Banner";
 import { Crumb } from "@/components/site/Crumb";
-import { CATEGORIES, CATEGORY_COLOR, cn } from "@/lib/utils";
+import { CATEGORIES, CATEGORY_COLOR } from "@/lib/utils";
 
 type Props = { title: string; lead: string; photos: string[]; stats: { value: number; label: string }[] };
 
-/** Portfolio banner: the real project photos roll past on a leaning wall, in three lanes that run against each other. */
+const TONE = ["#fec951", "#3fbfae", "#f58342"];
+
+/** Portfolio banner: the headline over a curved LED wall of real project photos that turns slowly, like the screen at a show. */
 export function WorkHero({ title, lead, photos, stats }: Props) {
   return (
-    <section aria-label="Portfolio" className="relative isolate overflow-hidden bg-[linear-gradient(120deg,rgb(var(--g-020d0d))_20%,rgb(var(--g-0a3b35)))] light:bg-[radial-gradient(700px_500px_at_0%_100%,rgb(var(--g-d8f7a6)),transparent),linear-gradient(120deg,rgb(var(--g-f7fbf2))_25%,rgb(var(--g-bfeedd)))] text-white lg:min-h-[max(700px,100svh)]">
-      <div className="wrap relative z-10 pt-28 md:pt-36 lg:flex lg:min-h-[max(700px,100svh)] lg:items-center lg:pb-20 lg:pt-28">
-        <div className="lg:w-[46%]">
-          <Crumb label="Portfolio" />
-          <p className="eyebrow mt-8">Our portfolio</p>
-          <BigTitle text={title} className="mt-4 lg:text-[clamp(38px,4.2vw,64px)]" />
-          <Rise delay={0.6}><p className="mt-7 max-w-[40ch] border-l-[3px] border-coral pl-5 text-[clamp(18px,1.45vw,21px)] font-medium leading-relaxed text-white/90">{lead}</p></Rise>
-          {stats[0]?.value > 0 && (
-            <Rise delay={0.75} className="mt-8 flex gap-2.5">
-              {stats.map((s, i) => (
-                <div key={s.label} className={cn("hex grid h-[128px] w-[111px] place-items-center", i === 0 ? "bg-coral text-on-accent" : "bg-coral/60")}>
-                  <div className={cn("hex grid h-[122px] w-[106px] content-center justify-items-center", i === 0 ? "bg-coral" : "keep-dark bg-[rgb(var(--g-06201b))] text-white")}>
-                    <span className={cn("font-display text-[36px] font-extrabold leading-none", i > 0 && "text-coral")}>{s.value}</span>
-                    <span className="mt-1 text-[14px] font-semibold">{s.label}</span>
-                  </div>
-                </div>
-              ))}
-            </Rise>
-          )}
-          <Rise delay={0.9} className="mt-8"><ButtonLink href="#projects">See the projects</ButtonLink></Rise>
-        </div>
+    <section aria-label="Portfolio" className="relative isolate flex min-h-[max(640px,100svh)] flex-col overflow-hidden bg-[radial-gradient(70%_60%_at_50%_62%,rgb(var(--g-0a3b35)),transparent),linear-gradient(180deg,rgb(var(--g-020d0d)),rgb(var(--g-041514)))] light:bg-[radial-gradient(70%_60%_at_50%_62%,rgb(var(--g-d8f7a6)),transparent),linear-gradient(180deg,rgb(var(--g-f7fbf2)),rgb(var(--g-e2f6ee)))] text-white">
+      <div className="wrap relative z-10 flex flex-col items-center pt-24 text-center md:pt-28">
+        <Crumb label="Portfolio" />
+        <BigTitle text={title} className="mt-5 text-[clamp(32px,9vw,60px)] lg:text-[clamp(40px,4.2vw,76px)] lg:[&>span+span]:ml-[0.24em] lg:[&>span]:inline-block" />
+        <Rise delay={0.5}><p className="mt-3 max-w-[90ch] text-[clamp(17px,1.3vw,20px)] font-medium leading-relaxed text-white/90">{lead}</p></Rise>
       </div>
 
-      <PhotoWall photos={photos} />
+      <div className="relative mt-4 min-h-[300px] flex-1"><LedWall photos={photos} /></div>
+
+      <Rise delay={0.8} className="wrap relative z-10 flex flex-wrap items-center justify-center gap-x-9 gap-y-4 pb-9 pt-3 lg:justify-between">
+        {stats[0]?.value > 0 && (
+          <ul className="flex flex-wrap justify-center gap-x-7 gap-y-2 md:gap-x-10">
+            {stats.map((s, i) => (
+              <li key={s.label} className="flex items-center gap-2.5">
+                <span className="hex h-5 w-[17px]" style={{ background: TONE[i % TONE.length] }} aria-hidden />
+                <span className="font-display text-[clamp(26px,2.4vw,38px)] font-extrabold leading-none">{s.value}</span>
+                <span className="text-[16px] font-semibold text-white/85">{s.label}</span>
+              </li>
+            ))}
+          </ul>
+        )}
+        <span className="lg:mr-16 min-[1800px]:mr-0"><ButtonLink href="#projects">See the projects</ButtonLink></span>
+      </Rise>
 
       {/* One colour per category; the page's lines start here */}
       <div className="absolute inset-x-0 bottom-0 z-10 flex h-1.5" aria-hidden>{CATEGORIES.map((c) => <span key={c.value} className="flex-1" style={{ background: CATEGORY_COLOR[c.value] }} />)}</div>
