@@ -17,7 +17,7 @@ export function ProjectForm({ project: p }: { project: (Project & { images: Proj
       <div className="grid gap-6 lg:grid-cols-[1.3fr_1fr]">
         <Panel title="Details">
           <TextInput label="Title" name="title" defaultValue={p?.title} state={state} required />
-          <TextInput label="URL slug" name="slug" defaultValue={p?.slug} state={state} hint="Leave empty to generate from the title. Used in /work/slug." />
+          <TextInput label="URL slug" name="slug" defaultValue={p?.slug} state={state} hint="Leave empty to generate from the title. Used in /portfolio/slug." />
           <TextArea label="Description" name="description" defaultValue={p?.description} state={state} rows={6} required />
         </Panel>
         <Panel title="Information">

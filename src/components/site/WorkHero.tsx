@@ -14,7 +14,7 @@ export function WorkHero({ title, lead, photos, stats }: Props) {
       <div className="wrap relative z-10 pt-28 md:pt-36 lg:flex lg:min-h-[max(700px,100svh)] lg:items-center lg:pb-20 lg:pt-28">
         <div className="lg:w-[46%]">
           <Crumb label="Portfolio" />
-          <p className="eyebrow mt-8">Selected work</p>
+          <p className="eyebrow mt-8">Our portfolio</p>
           <BigTitle text={title} className="mt-4 lg:text-[clamp(38px,4.2vw,64px)]" />
           <Rise delay={0.6}><p className="mt-7 max-w-[40ch] border-l-[3px] border-coral pl-5 text-[clamp(18px,1.45vw,21px)] font-medium leading-relaxed text-white/90">{lead}</p></Rise>
           {stats[0]?.value > 0 && (

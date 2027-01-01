@@ -37,5 +37,5 @@ export function ProjectCard({ p, className, sizes = "(max-width: 768px) 90vw, 33
       </div>
     </>
   );
-  return link ? <Link href={`/work/${p.slug}`} tabIndex={tabIndex} className={cn("group block", className)} data-cursor="View">{card}</Link> : <div className={cn("group", className)}>{card}</div>;
+  return link ? <Link href={`/portfolio/${p.slug}`} tabIndex={tabIndex} className={cn("group block", className)} data-cursor="View">{card}</Link> : <div className={cn("group", className)}>{card}</div>;
 }

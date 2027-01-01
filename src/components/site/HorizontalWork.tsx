@@ -91,18 +91,18 @@ export function HorizontalWork({ projects, heading, link }: { projects: CardProj
   if (projects.length === 0) return null;
 
   return (
-    <section className="section-y tint-mint relative isolate overflow-hidden" aria-label="Selected work">
+    <section className="section-y tint-mint relative isolate overflow-hidden" aria-label="Our portfolio">
       <div className="wrap mb-10 flex flex-wrap items-end justify-between gap-6">
         <div>
-          <p className="eyebrow">Selected work</p>
+          <p className="eyebrow">Our portfolio</p>
           <h2 className="mt-4 max-w-[16ch] text-[clamp(32px,4vw,58px)] font-extrabold leading-[1.1] text-heading">{heading}</h2>
         </div>
         <div className="flex items-center gap-5">
           <button type="button" onClick={() => setChoice(!stopped)} aria-label={stopped ? "Play the moving photos" : "Pause the moving photos"} className="grid size-11 place-items-center rounded-full text-heading ring-2 ring-coral/70 transition-colors hover:bg-coral hover:text-on-accent">
             {stopped ? <Play className="ml-0.5 size-4 fill-current" aria-hidden /> : <Pause className="size-4 fill-current" aria-hidden />}
           </button>
-          <Link href={link ? "/work" : "/services"} className="group inline-flex items-center gap-3 font-bold text-heading">
-            {link ? "Explore our work" : "Explore our services"}
+          <Link href={link ? "/portfolio" : "/services"} className="group inline-flex items-center gap-3 font-bold text-heading">
+            {link ? "View our portfolio" : "Explore our services"}
             <span className="grid size-11 place-items-center rounded-full bg-coral text-on-accent transition-transform group-hover:translate-x-1"><ArrowRight className="size-5" aria-hidden /></span>
           </Link>
         </div>

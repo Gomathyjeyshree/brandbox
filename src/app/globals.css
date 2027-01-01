@@ -281,10 +281,6 @@ html[data-theme="light"] .site {
   --tint-a: rgb(var(--g-a6ec3b) / 0.38);
   --tint-b: rgb(var(--g-35c9b5) / 0.2);
   color: rgb(var(--g-17362f));
-  --sweep-1: rgb(var(--g-c9f774));
-  --sweep-2: rgb(var(--g-8fe0b4));
-  --sweep-3: rgb(var(--g-d3f2e8));
-  --sweep-4: rgb(var(--g-f7fbf2));
 }
 /* Light theme: each card and row carries a wash of its own logo colour */
 html[data-theme="light"] .site .tone-card {
@@ -337,7 +333,7 @@ html[data-theme="light"] .site .ic:not(.keep-dark *) {
   box-shadow: 0 14px 34px -14px rgb(var(--g-a6ec3b) / 0.5);
 }
 
-/* Page transition (template.tsx) */
+/* Opening screen of the home page (HomeLoader.tsx), then the quick fade of every page (template.tsx) */
 @keyframes panel-out {
   to { transform: scaleY(0); }
 }
@@ -346,14 +342,20 @@ html[data-theme="light"] .site .ic:not(.keep-dark *) {
 @keyframes page-in {
   from { opacity: 0; }
 }
-.page-panel {
-  animation: panel-out 0.7s cubic-bezier(0.76, 0, 0.24, 1) both;
+.home-loader {
+  display: none;
+}
+html[data-opening] .home-loader {
+  display: flex;
+}
+.home-loader > div {
+  animation: panel-out 0.8s cubic-bezier(0.76, 0, 0.24, 1) both;
 }
 .page-in {
-  animation: page-in 0.6s 0.2s ease-out backwards;
+  animation: page-in 0.3s ease-out backwards;
 }
 @media (prefers-reduced-motion: reduce) {
-  .page-panels { display: none; }
+  html[data-opening] .home-loader { display: none; }
   .page-in { animation: none; }
 }
 

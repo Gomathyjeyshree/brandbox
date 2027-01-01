@@ -160,7 +160,7 @@ export function StoryScroll({ chapters, intro }: { chapters: StoryChapter[]; int
                 <p className="font-display text-[15px] font-bold text-sun">{String(i + 1).padStart(2, "0")}</p>
                 <h3 className="mt-2 text-4xl font-extrabold">{c.title}</h3>
                 <p className="mt-3 text-white/90">{c.shortDescription}</p>
-                <Link href={`/work?category=${categorySlug(c.category)}`} className="mt-5 inline-flex items-center gap-2 font-semibold text-sun">View projects <ArrowRight className="size-4" aria-hidden /></Link>
+                <Link href={`/portfolio?category=${categorySlug(c.category)}`} className="mt-5 inline-flex items-center gap-2 font-semibold text-sun">View projects <ArrowRight className="size-4" aria-hidden /></Link>
               </div>
             </article>
           ))}
@@ -213,7 +213,7 @@ export function StoryScroll({ chapters, intro }: { chapters: StoryChapter[]; int
               </h3>
               <p className="mt-5 max-w-xl text-[clamp(18px,1.5vw,22px)] leading-relaxed text-white/90">{c.shortDescription}</p>
               <div className="mt-7 flex flex-wrap gap-3">
-                <Link href={`/work?category=${categorySlug(c.category)}`} className={btnClass("coral")}>
+                <Link href={`/portfolio?category=${categorySlug(c.category)}`} className={btnClass("coral")}>
                   View projects <ArrowRight className="size-4" aria-hidden />
                 </Link>
                 <Link href={`/services#${c.slug}`} className={btnClass("ghost")}>

@@ -22,7 +22,7 @@ export function ServicesHero({ services }: { services: S[] }) {
           <BannerLead>We shape, build and run every part of the experience—so your audience only sees the magic.</BannerLead>
           <Rise delay={0.5} y={18} className="mt-8 flex flex-wrap items-center gap-3">
             <Magnetic><ButtonLink href="/contact">Tell us your brief</ButtonLink></Magnetic>
-            <Magnetic><ButtonLink href="/work" variant="ghost">See our portfolio</ButtonLink></Magnetic>
+            <Magnetic><ButtonLink href="/portfolio" variant="ghost">See our portfolio</ButtonLink></Magnetic>
           </Rise>
           <Rise delay={0.6} y={12} className="mt-9 flex items-center gap-3">
             <span className="flex -space-x-1.5" aria-hidden>

@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { Inter, Plus_Jakarta_Sans } from "next/font/google";
+import { HOME_LOADER_SCRIPT } from "@/components/site/HomeLoader";
 import { THEME_SCRIPT } from "@/components/site/theme";
 import "./globals.css";
 import "./accents.css";
@@ -22,6 +23,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     <html lang="en" className={`${body.variable} ${display.variable}`} suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: THEME_SCRIPT }} />
+        <script dangerouslySetInnerHTML={{ __html: HOME_LOADER_SCRIPT }} />
       </head>
       <body>{children}</body>
     </html>

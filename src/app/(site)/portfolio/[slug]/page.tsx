@@ -19,15 +19,15 @@ export async function generateStaticParams() {
   return slugs.length ? slugs : [{ slug: "__none__" }];
 }
 
-export async function generateMetadata({ params }: PageProps<"/work/[slug]">): Promise<Metadata> {
+export async function generateMetadata({ params }: PageProps<"/portfolio/[slug]">): Promise<Metadata> {
   const p = await getProject((await params).slug);
   if (!p) return { title: "Project not found", robots: { index: false } };
   const seo = await getSeo();
   const cover = p.images.find((i) => i.kind === "IMAGE")?.url;
-  return buildMetadata(seo, { path: `/work/${p.slug}`, type: "article", image: cover, ...projectSeo(p, categoryLabel(p.category), seo.siteName) });
+  return buildMetadata(seo, { path: `/portfolio/${p.slug}`, type: "article", image: cover, ...projectSeo(p, categoryLabel(p.category), seo.siteName) });
 }
 
-export default async function ProjectPage({ params }: PageProps<"/work/[slug]">) {
+export default async function ProjectPage({ params }: PageProps<"/portfolio/[slug]">) {
   if (!(await getSettings())?.showPortfolio) redirect("/services");
   return (
     <Suspense fallback={<div className="wrap min-h-screen pt-40"><div className="h-20 w-2/3 animate-pulse rounded-2xl bg-card" /></div>}>
@@ -53,12 +53,12 @@ async function Project({ params }: { params: Promise<{ slug: string }> }) {
       <JsonLd
         data={{
           "@type": "BreadcrumbList",
-          itemListElement: [["Home", ""], ["Portfolio", "/work"], [p.title, `/work/${p.slug}`]].map(([name, path], i) => ({ "@type": "ListItem", position: i + 1, name, item: seo.siteUrl + path })),
+          itemListElement: [["Home", ""], ["Portfolio", "/portfolio"], [p.title, `/portfolio/${p.slug}`]].map(([name, path], i) => ({ "@type": "ListItem", position: i + 1, name, item: seo.siteUrl + path })),
         }}
       />
       <section className="pb-12 pt-36 md:pt-44">
         <div className="wrap">
-          <Link href={`/work?category=${categorySlug(p.category)}`} className="inline-flex items-center gap-2 text-[17px] font-semibold text-mute hover:text-teal">
+          <Link href={`/portfolio?category=${categorySlug(p.category)}`} className="inline-flex items-center gap-2 text-[17px] font-semibold text-mute hover:text-teal">
             <ArrowLeft className="size-4" aria-hidden /> Back to {categoryLabel(p.category)}
           </Link>
           <SplitText as="h1" onLoad delay={0.45} text={p.title} className="mt-6 max-w-[18ch] text-[clamp(38px,5.4vw,80px)] font-extrabold leading-[1.08] text-heading" />
@@ -89,7 +89,7 @@ async function Project({ params }: { params: Promise<{ slug: string }> }) {
           <div className="wrap">
             <div className="mb-10 flex flex-wrap items-end justify-between gap-6">
               <h2 className="text-[clamp(30px,3.4vw,48px)] font-extrabold leading-tight text-heading">More {categoryLabel(p.category).toLowerCase()}</h2>
-              <ButtonLink href={`/work?category=${categorySlug(p.category)}`} variant="outline">See all</ButtonLink>
+              <ButtonLink href={`/portfolio?category=${categorySlug(p.category)}`} variant="outline">See all</ButtonLink>
             </div>
             <ul className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
               {related.map((r) => (

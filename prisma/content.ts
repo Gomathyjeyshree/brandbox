@@ -38,7 +38,7 @@ const BRANDING = [
 
 export const HOME = {
   heroEyebrow: "Ideas, built live",
-  heroHeading: "We build moments *brands live in.*",
+  heroHeading: "Moments We Create. *Brands They Remember.*",
   heroDescription: "Brand strategy meets sharp event execution. One team, from the first idea to the final spotlight.",
   heroTags: ["Live experiences", "Corporate events", "Exhibitions", "Branding", "Brand activation", "Digital marketing", "Production"],
   heroMediaUrl: "/ai/stage-4.jpg",
@@ -46,8 +46,8 @@ export const HOME = {
   heroPosterUrl: null,
   primaryCtaText: "Plan your event",
   primaryCtaHref: "/contact",
-  secondaryCtaText: "Explore our work",
-  secondaryCtaHref: "/work",
+  secondaryCtaText: "View our portfolio",
+  secondaryCtaHref: "/portfolio",
   aboutHeading: "Big energy. Zero loose ends.",
   aboutText: "We combine creative thinking, practical planning and hands-on production to create experiences people remember.",
   stats: [
@@ -55,7 +55,7 @@ export const HOME = {
     { value: "01", label: "Team, end to end" },
   ],
   formatsHeading: "Find the right *event format.*",
-  coreServices: ["Corporate events", "MICE solutions", "Brand experiences", "Award nights & gala dinners", "Exhibitions & trade shows", "Social experiences", "Hybrid & virtual events", "Sports & CSR events"],
+  coreServices: ["Corporate events", "Branding solutions", "Brand experiences", "Award nights & gala dinners", "Exhibitions & trade shows", "Social experiences", "Hybrid & virtual events", "Sports & CSR events"],
   eventFormats: ["Corporate conferences", "Dealer meets", "Family Day & Annual Day", "Rewards & Recognition", "Christmas & Pongal celebrations", "Corporate offsite trips", "Product launch events"],
   featuredHeading: "Built to shine in the real world.",
   whyHeading: "One clear path from idea to applause.",
@@ -63,7 +63,7 @@ export const HOME = {
   storyIntro: "Creative Solutions for Unforgettable Experiences",
   brandingEyebrow: "Branding",
   brandingHeading: "Your brand, *everywhere* it matters.",
-  brandingText: "We shape how people see, feel and remember your brand: on the stage, at the stall, across the showroom and out on the street.",
+  brandingText: "From events and exhibitions to retail spaces and outdoor branding, we create experiences that make brands stand out.",
   brandingItems: BRANDING,
   ctaHeading: "Let’s make it unforgettable.",
   ctaText: "Have an idea in mind?",
@@ -72,11 +72,11 @@ export const HOME = {
 
 export const ABOUT = {
   heading: "A childhood dream. *A calling found live.*",
-  intro: "We found our purpose in the moment a client said: “This worked because you made an impact.”",
+  intro: "It started with a simple appreciation from a client: “This worked because you made an impact.” Those words defined our purpose and continue to inspire everything we create.",
   body:
-    "Every Brandbox story ends the same way: a room full of people, and one moment they can’t stop talking about.\n\n" +
-    "Ours began with an entrepreneurial dream and years of hands-on work in brand promotion and live events. The joy on people’s faces, and the results it brought our clients, turned a job into a calling.\n\n" +
-    "In 2022 that calling became Brandbox Ads & Events. We believe one simple thing: when our clients grow, we grow. So every stage, stall and street we take on gets big ideas, careful planning and our own hands.",
+    "Every BrandBox story has one thing in common: a room full of people, united by a moment they won’t stop talking about.\n\n" +
+    "Our journey began with an entrepreneurial dream and 12+ years of hands-on experience in live events and brand promotions. The smiles we created, the experiences we brought to life, and the impact we made for our clients gradually transformed a profession into a passion — and ultimately, a calling.\n\n" +
+    "In 2022, that passion found its identity in BrandBox Ads & Events. Guided by a simple belief — our clients’ success is our success. From stages and exhibition stalls to on-ground brand experiences, we bring every idea to life with creativity, meticulous planning and personal commitment.",
   imageUrl: "/portfolio/workday-unwind-stage.jpg",
   secondImageUrl: "/portfolio/btl-insta-pickup.jpg",
   mission: "Turn bold ideas into powerful campaigns and memorable experiences.",
@@ -99,7 +99,7 @@ export const SERVICES: { slug: string; title: string; category: ProjectCategory;
     slug: "event-planning",
     title: "Event Planning",
     category: "EVENTS",
-    short: "We create amazing occasions and entertainment events through extraordinary event design, planning and production.",
+    short: "We design extraordinary experiences, create unforgettable moments, and bring every occasion to life through creativity, planning, and flawless execution.",
     description: "We plan and execute extraordinary events that inspire, engage and leave a lasting impact.",
     points: ["Corporate Events & Conferences", "Entertainment & Live Events", "Brand Activation & Promotions", "Event Production & Setup"],
     img: "/showcase/work-events.jpg",
@@ -109,7 +109,7 @@ export const SERVICES: { slug: string; title: string; category: ProjectCategory;
     slug: "branding",
     title: "Branding",
     category: "BRANDING",
-    short: "We do all kinds of ACP, acrylic, in-shop and customised branding works.",
+    short: "Creating powerful brand identities that leave lasting impressions.",
     description: "Stand out with innovative branding solutions that connect and create impact.",
     points: ["ACP Branding", "Acrylic Branding", "In-shop Branding", "Customised Branding"],
     img: "/showcase/work-branding.jpg",
@@ -129,7 +129,7 @@ export const SERVICES: { slug: string; title: string; category: ProjectCategory;
     slug: "brand-activation",
     title: "Brand Activation",
     category: "BTL",
-    short: "Our ONE ON ONE campaigns take your product right to where your customers are, with friendly promoters, demos and street-level outreach.",
+    short: "Transforming Brand Ideas into Real Experiences.",
     description: "Engage your customers with impactful on-ground activations and promotions.",
     points: ["One-on-One Campaigns", "Retail & Outdoor Activations", "Promotional Activities", "Consumer Engagement"],
     img: "/showcase/work-activation.jpg",

@@ -78,7 +78,7 @@ Wrap words in `*asterisks*` in headings to colour them with the accent colour.
 
 Public pages are rendered on the server and cached with `"use cache"` and tags (`settings`, `home`, `about`, `services`, `projects`, `clients`). Every admin save calls `updateTag(...)` for the affected tag, so changes show on the site immediately while unchanged pages stay cached. Cached entries also refresh hourly.
 
-Unknown `/work/<slug>` URLs show the custom 404 page with a `noindex` tag. Slugs that were prerendered at build time return HTTP 404. With Cache Components, slugs checked at request time keep a 200 status because the page shell has already been sent. Search engines treat these as soft 404s and don't index them. This is standard Next.js behaviour.
+Unknown `/portfolio/<slug>` URLs show the custom 404 page with a `noindex` tag. Slugs that were prerendered at build time return HTTP 404. With Cache Components, slugs checked at request time keep a 200 status because the page shell has already been sent. Search engines treat these as soft 404s and don't index them. This is standard Next.js behaviour.
 
 ---
 

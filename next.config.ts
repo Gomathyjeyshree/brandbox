@@ -21,6 +21,7 @@ const nextConfig: NextConfig = {
   async redirects() {
     return [
       { source: "/events", destination: "/", permanent: true },
+      { source: "/work/:path*", destination: "/portfolio/:path*", permanent: true }, // the portfolio's old address
       { source: "/clients", destination: "/#clients", permanent: false }, // the logos now sit on the home page
     ];
   },

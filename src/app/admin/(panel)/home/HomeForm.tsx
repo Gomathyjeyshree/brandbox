@@ -31,7 +31,7 @@ export function HomeForm({ home, projects }: { home: HomeContent | null; project
         {mediaType === "VIDEO" && <MediaInput label="Video poster (shown while the video loads)" name="heroPosterUrl" defaultValue={h?.heroPosterUrl} optional state={state} />}
         <div className="grid gap-4 md:grid-cols-2">
           <TextInput label="Primary button text" name="primaryCtaText" defaultValue={h?.primaryCtaText} state={state} required />
-          <TextInput label="Primary button link" name="primaryCtaHref" defaultValue={h?.primaryCtaHref} state={state} hint="e.g. /work or /contact" required />
+          <TextInput label="Primary button link" name="primaryCtaHref" defaultValue={h?.primaryCtaHref} state={state} hint="e.g. /portfolio or /contact" required />
           <TextInput label="Secondary button text" name="secondaryCtaText" defaultValue={h?.secondaryCtaText} state={state} required />
           <TextInput label="Secondary button link" name="secondaryCtaHref" defaultValue={h?.secondaryCtaHref} state={state} required />
         </div>

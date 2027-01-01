@@ -27,7 +27,7 @@ export const SEO_PAGES = [
   },
   {
     key: "work",
-    path: "/work",
+    path: "/portfolio",
     label: "Portfolio",
     title: "Portfolio: Events, Stalls & Branding | Brandbox Chennai",
     description: "See corporate events, exhibition stalls, mall activations, showroom signage and outdoor branding delivered by Brandbox Ads & Events, Chennai.",

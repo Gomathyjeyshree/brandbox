@@ -15,14 +15,14 @@ const NAV = [
   { href: "/", label: "Home" },
   { href: "/about", label: "About" },
   { href: "/services", label: "Services" },
-  { href: "/work", label: "Portfolio" },
+  { href: "/portfolio", label: "Portfolio" },
   { href: "/contact", label: "Contact" },
 ];
 
 type HeaderProps = { phone: string; showPortfolio: boolean };
 
 /**
- * Pages rebuilt on request (/work/[slug] after an admin save) have no URL yet while their shell renders,
+ * Pages rebuilt on request (/portfolio/[slug] after an admin save) have no URL yet while their shell renders,
  * so reading it must sit inside Suspense. The fallback is the same header with nothing highlighted.
  */
 export function Header(props: HeaderProps) {
@@ -38,7 +38,7 @@ function HeaderWithPath(props: HeaderProps) {
 }
 
 function HeaderBar({ phone, showPortfolio, pathname }: HeaderProps & { pathname: string }) {
-  const nav = NAV.filter((n) => showPortfolio || n.href !== "/work");
+  const nav = NAV.filter((n) => showPortfolio || n.href !== "/portfolio");
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
 

@@ -185,7 +185,7 @@ export function ServicesStory({ services, portfolio }: { services: StoryService[
                   <div data-rise className="mt-8">{link || !portfolio ? (
                     <Link href="/contact" data-enquire={s.title} className={btnClass("outline")}>{link?.text ?? "Enquire Now"} <ArrowRight className="size-4" aria-hidden /></Link>
                   ) : (
-                    <Link href={`/work?category=${categorySlug(s.category)}`} className={btnClass("outline")}>Explore {s.title} <ArrowRight className="size-4" aria-hidden /></Link>
+                    <Link href={`/portfolio?category=${categorySlug(s.category)}`} className={btnClass("outline")}>Explore {s.title} <ArrowRight className="size-4" aria-hidden /></Link>
                   )}</div>
                 </div>
               </div>

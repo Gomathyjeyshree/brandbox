@@ -27,7 +27,7 @@ const href = z
   .string()
   .trim()
   .max(300)
-  .refine((v) => /^\/[\w\-/#?=&]*$/.test(v) || /^https?:\/\//.test(v) || /^(tel|mailto):/.test(v), "Use a path like /work or a full link");
+  .refine((v) => /^\/[\w\-/#?=&]*$/.test(v) || /^https?:\/\//.test(v) || /^(tel|mailto):/.test(v), "Use a path like /portfolio or a full link");
 const bool = z.preprocess((v) => v === "on" || v === "true" || v === true, z.boolean());
 const json = <T extends z.ZodTypeAny>(schema: T) =>
   z.string().transform((s, ctx) => {

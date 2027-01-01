@@ -26,7 +26,7 @@ function WorkTile({ p, big }: { p: CardProject; big: boolean }) {
   const img = p.images[0];
   const color = CATEGORY_COLOR[p.category] ?? "#fec951";
   return (
-    <Link href={`/work/${p.slug}`} data-cursor="View" className="cube-cut group relative block size-full bg-white/20 transition-colors duration-500 hover:bg-coral focus-visible:bg-coral">
+    <Link href={`/portfolio/${p.slug}`} data-cursor="View" className="cube-cut group relative block size-full bg-white/20 transition-colors duration-500 hover:bg-coral focus-visible:bg-coral">
       <div className="keep-dark cube-cut absolute inset-[2px] overflow-hidden bg-navy-deep">
       {img &&
         (isVideo(img.url) ? (

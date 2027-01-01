@@ -15,14 +15,14 @@ const DIR = "/film/home-2";
 
 /** What the film shows, and from which second. Each chapter carries the name of the service it shows. */
 const CHAPTERS = [
-  { from: 0, name: "Event Planning", line: "From bare ground to a full house: planned, built and run by one team.", tone: "#a0d422", find: /event/i },
+  { from: 0, name: "Event Planning", line: "We design extraordinary experiences and create unforgettable moments.", tone: "#a0d422", find: /event/i },
   { from: 15.4, name: "Exhibitions", line: "Stalls designed and built to stop people and start conversations.", tone: "#f58342", find: /exhib/i },
-  { from: 23.9, name: "Branding", line: "Arches, flags and signs that make your brand impossible to miss.", tone: "#35b6e6", find: /^(?!.*(vehicle|digital)).*brand(?!.*activ)/i },
-  { from: 28.4, name: "Brand Activation", line: "Board walkers and promoters who bring your brand face to face with people.", tone: "#fec951", find: /activation/i },
+  { from: 23.9, name: "Branding", line: "Creating powerful brand identities that leave lasting impressions.", tone: "#35b6e6", find: /^(?!.*(vehicle|digital)).*brand(?!.*activ)/i },
+  { from: 28.4, name: "Brand Activation", line: "Transforming Brand Ideas into Real Experiences.", tone: "#fec951", find: /activation/i },
   { from: 34.5, name: "Digital Marketing", line: "Posts, reels and campaigns that keep the buzz going online.", tone: "#ff8a7d", find: /digital/i },
 ];
 
-/** "We build moments *brands live in.*" → ["We build moments", "brands live in."]: always two lines. */
+/** "Moments We Create. *Brands They Remember.*" → ["Moments We Create.", "Brands They Remember."]: always two lines. */
 function twoLines(text: string) {
   const m = text.match(/^(.*?)\*([^*]+)\*(.*)$/);
   if (m) return [m[1].trim(), (m[2] + m[3]).trim()];
@@ -131,7 +131,7 @@ export function FilmHero({ eyebrow, heading, description, tags, services, primar
         {/* ── Headline ── */}
         <div className="wrap flex w-full flex-1 flex-col justify-end pb-6 pt-24 md:justify-center md:pb-0">
           {eyebrow && <p className="film-glow eyebrow animate-[rise_.9s_.1s_cubic-bezier(.16,1,.3,1)_both]">{eyebrow}</p>}
-          <h1 className="film-glow mt-4 font-display text-[clamp(33px,4.7vw,78px)] font-bold leading-[1.08] tracking-[-0.02em]">
+          <h1 className="film-glow mt-4 font-display text-[clamp(22px,7.4vw,44px)] md:text-[clamp(33px,4.7vw,78px)] font-bold leading-[1.08] tracking-[-0.02em]">
             {[l1, l2].map((line, li) => (
               <span key={li} className="block whitespace-nowrap">
                 {line.split(" ").map((w, wi) => (

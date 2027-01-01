@@ -21,7 +21,7 @@ import { BackToTop, FooterMark } from "@/components/site/FooterMark";
 
 const TONE = ["#fec951", "#3fbfae", "#f58342", "#ef4a40", "#33a6a2", "#5b9bd5"];
 
-const EXPLORE = [["/about", "About"], ["/services", "Services"], ["/work", "Portfolio"], ["/contact", "Contact"]];
+const EXPLORE = [["/about", "About"], ["/services", "Services"], ["/portfolio", "Portfolio"], ["/contact", "Contact"]];
 
 const HEAD = "text-[16px] font-bold leading-6 text-coral";
 
@@ -37,7 +37,7 @@ const SERVICE_ICON: Record<string, LucideIcon> = {
 export async function Footer() {
   const [s, services, year] = await Promise.all([getSettings(), getServices(), currentYear()]);
   if (!s) return null;
-  const explore = EXPLORE.filter(([h]) => s.showPortfolio || h !== "/work");
+  const explore = EXPLORE.filter(([h]) => s.showPortfolio || h !== "/portfolio");
   const offices = [{ name: "Head office", address: s.address, map: s.mapsUrl }, ...(s.branchAddress ? [{ name: "Branch office", address: s.branchAddress, map: s.branchMapsUrl }] : [])];
   const reach = [
     { icon: Phone, label: "Call us", text: s.phone, href: telHref(s.phone) },

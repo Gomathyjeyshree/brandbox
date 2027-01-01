@@ -8,6 +8,6 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const portfolio = settings?.showPortfolio ?? false;
   return [
     ...SEO_PAGES.filter((p) => !seo.pages[p.key].noindex && (portfolio || p.key !== "work")).map((p) => ({ url: p.path === "/" ? seo.siteUrl : seo.siteUrl + p.path })),
-    ...(portfolio ? projects : []).map((p) => ({ url: `${seo.siteUrl}/work/${p.slug}`, lastModified: p.updatedAt })),
+    ...(portfolio ? projects : []).map((p) => ({ url: `${seo.siteUrl}/portfolio/${p.slug}`, lastModified: p.updatedAt })),
   ];
 }

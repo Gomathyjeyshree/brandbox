@@ -22,7 +22,7 @@ export default async function EditProject({ params, searchParams }: PageProps<"/
         back={{ href: "/admin/projects", label: "Projects" }}
         actions={
           <>
-            {project.published && settings?.showPortfolio && <a href={`/work/${project.slug}`} target="_blank" className="rounded-full border border-line px-4 py-2 text-sm font-semibold hover:border-teal">View on site</a>}
+            {project.published && settings?.showPortfolio && <a href={`/portfolio/${project.slug}`} target="_blank" className="rounded-full border border-line px-4 py-2 text-sm font-semibold hover:border-teal">View on site</a>}
             <DeleteProject id={project.id} title={project.title} />
           </>
         }

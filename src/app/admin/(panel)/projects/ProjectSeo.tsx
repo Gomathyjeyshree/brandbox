@@ -28,7 +28,7 @@ export function ProjectSeo({ project: p, siteName = SEO_DEFAULTS.siteName, state
           </div>
           <TextInput label="Keywords" name="metaKeywords" defaultValue={p?.metaKeywords ?? ""} placeholder={auto?.keywords} maxLength={500} state={state} hint="Separate with commas." />
         </div>
-        {p && <SearchPreview url={`/work/${p.slug}`} siteName={siteName} title={shownTitle} description={shownDescription} />}
+        {p && <SearchPreview url={`/portfolio/${p.slug}`} siteName={siteName} title={shownTitle} description={shownDescription} />}
       </div>
     </Panel>
   );
