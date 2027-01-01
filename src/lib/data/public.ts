@@ -3,6 +3,7 @@ import { cacheLife, cacheTag } from "next/cache";
 import { connection } from "next/server";
 import { db } from "@/lib/db";
 import { resolveSeo } from "@/lib/seo";
+import { imported } from "@/lib/data/ready";
 import { starter } from "@/lib/data/starter";
 import type { ProjectCategory } from "@/generated/prisma/enums";
 
@@ -13,20 +14,6 @@ import type { ProjectCategory } from "@/generated/prisma/enums";
 async function atRequest<T>(read: () => Promise<T>, starterContent: T): Promise<T> {
   await connection();
   return (await imported()) ? read() : starterContent;
-}
-
-/** False until the database has its tables. Asked outside "use cache", so an import shows at once. */
-let ready = false;
-async function imported() {
-  if (!ready) {
-    try {
-      await db.siteSettings.count();
-      ready = true;
-    } catch (e) {
-      if ((e as { code?: string }).code !== "P2021") throw e; // P2021: the table does not exist
-    }
-  }
-  return ready;
 }
 
 /** Cache tags. Admin mutations call updateTag() with these. */
