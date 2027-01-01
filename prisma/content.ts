@@ -40,7 +40,7 @@ export const HOME = {
   heroEyebrow: "Ideas, built live",
   heroHeading: "Moments We Create. *Brands They Remember.*",
   heroDescription: "Brand strategy meets sharp event execution. One team, from the first idea to the final spotlight.",
-  heroTags: ["Live Experiences", "Corporate Events", "Conference", "Exhibitions", "Branding", "Brand Activation", "Digital Marketing", "Event Production", "Christmas & Pongal Celebrations"],
+  heroTags: ["Live Experiences", "Corporate Events", "Exhibitions", "Branding", "Brand Activation", "Digital Marketing", "Event Production"],
   heroMediaUrl: "/ai/stage-4.jpg",
   heroMediaType: "IMAGE" as const,
   heroPosterUrl: null,
@@ -53,6 +53,8 @@ export const HOME = {
   stats: [
     { value: "4+", label: "Years creating impact" },
     { value: "01", label: "Team, end to end" },
+    { value: "Pan India", label: "Events nationwide" },
+    { value: "02", label: "Office locations" },
   ],
   formatsHeading: "Find the right *event format.*",
   coreServices: ["Corporate Events", "Branding Solutions", "Brand Activation", "Award Nights & Gala Dinners", "Exhibitions & Trade Shows", "Social Experiences", "Hybrid & Virtual Events", "Sports & CSR Events"],

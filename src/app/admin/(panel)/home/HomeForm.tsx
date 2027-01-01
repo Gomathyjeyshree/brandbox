@@ -52,7 +52,7 @@ export function HomeForm({ home, projects }: { home: HomeContent | null; project
         />
       </Panel>
 
-      <Panel title="Event formats" description="The two lists under the introduction. Choosing one opens the enquiry popup with it filled in. Empty lists are hidden.">
+      <Panel title="Event formats" description="Core capabilities are the cards under the introduction; choosing one opens the enquiry popup with it filled in. Specialist formats run in the scrolling strip under the banner, after the scrolling tags.">
         <TextInput label="Heading" name="formatsHeading" defaultValue={h?.formatsHeading} state={state} hint="Wrap words in *stars* to colour them" />
         <div className="grid gap-4 md:grid-cols-2">
           <TextArea label="Core capabilities" name="coreServices" defaultValue={asList<string>(h?.coreServices).join("\n")} state={state} rows={8} hint="One per line" />

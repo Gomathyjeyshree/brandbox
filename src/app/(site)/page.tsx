@@ -34,7 +34,7 @@ export default async function HomePage() {
         eyebrow={home.heroEyebrow}
         heading={home.heroHeading}
         description={home.heroDescription}
-        tags={asList<string>(home.heroTags)}
+        tags={[...new Set([...asList<string>(home.heroTags), ...asList<string>(home.eventFormats)])]}
         services={services.map(({ slug, title }) => ({ slug, title }))}
         primary={{ text: home.primaryCtaText, href: home.primaryCtaHref }}
         secondary={settings.showPortfolio || !home.secondaryCtaHref.startsWith("/portfolio") ? { text: home.secondaryCtaText, href: home.secondaryCtaHref } : { text: "Explore our services", href: "/services" }}
@@ -47,19 +47,22 @@ export default async function HomePage() {
           <SectionHead eyebrow="What we make possible" title={home.aboutHeading} text={home.aboutText} />
           {stats.length > 0 && (
             <Stagger className="grid grid-cols-2 gap-4">
-              {stats.map((s, i) => (
-                <StaggerItem key={i} className={`relative overflow-hidden rounded-[24px] p-6 shadow-[0_24px_50px_-24px_rgba(0,0,0,.6)] light:shadow-soft md:p-8 ${i % 2 ? "bg-navy text-white" : "bg-coral text-on-accent"}`}>
-                  <Counter value={s.value} className={`block font-display text-[clamp(48px,5vw,76px)] font-bold leading-none tracking-tight ${i % 2 ? "text-sun" : "text-on-accent"}`} />
+              {stats.map((s, i) => {
+                const green = i % 4 === 0 || i % 4 === 3; // a chequerboard, two to a row
+                return (
+                <StaggerItem key={i} className={`relative overflow-hidden rounded-[24px] p-6 shadow-[0_24px_50px_-24px_rgba(0,0,0,.6)] light:shadow-soft md:p-8 ${green ? "bg-coral text-on-accent" : "bg-navy text-white"}`}>
+                  <Counter value={s.value} className={`block font-display font-bold leading-[clamp(48px,5vw,76px)] tracking-tight ${/\d/.test(s.value) ? "text-[clamp(48px,5vw,76px)]" : "whitespace-nowrap text-[clamp(27px,2.9vw,46px)]"} ${green ? "text-on-accent" : "text-sun"}`} />
                   <span className="mt-3 block text-[17px] font-semibold opacity-90">{s.label}</span>
                   <span className="hex absolute -bottom-6 -right-6 size-24 bg-white/10" aria-hidden />
                 </StaggerItem>
-              ))}
+                );
+              })}
             </Stagger>
           )}
         </div>
       </section>
 
-      <EventFormats heading={home.formatsHeading} core={asList<string>(home.coreServices)} formats={asList<string>(home.eventFormats)} />
+      <EventFormats heading={home.formatsHeading} core={asList<string>(home.coreServices)} />
 
       {/* Services: photo panels */}
       <ServicePanels services={services} intro={home.storyIntro} />
