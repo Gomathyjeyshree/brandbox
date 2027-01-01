@@ -1,4 +1,4 @@
-// Brand artwork drawn on canvases: logo, LED wall, stall graphics, arch panels, walker board.
+// Brand artwork drawn on canvases: LED wall, stall graphics, arch panels, walker boards.
 import * as THREE from "three";
 export const SEG = ["#fec951", "#3fbfae", "#33a6a2", "#245d8b", "#ef4a40", "#f58342"];
 export const INK = "#0b1f22", LIME = "#a6ec3b", TEAL = "#009592";
@@ -23,11 +23,27 @@ export function lock(g, cx, cy, s, c1, c2) { // mark + wordmark centred
 export function txt(g, s, x, y, size, col = "#fff", w = 700, align = "left") { g.font = `${w} ${size}px ${F}`; g.fillStyle = col; g.textAlign = align; g.textBaseline = "alphabetic"; g.fillText(s, x, y); g.textAlign = "left"; }
 export function poly(g, col, ...p) { g.fillStyle = col; g.beginPath(); p.forEach((q, i) => (i ? g.lineTo(...q) : g.moveTo(...q))); g.closePath(); g.fill(); }
 export function tick(g, x, y, r) { g.fillStyle = LIME; g.beginPath(); g.arc(x, y, r, 0, 7); g.fill(); g.strokeStyle = INK; g.lineWidth = r * 0.28; g.lineCap = "round"; g.lineJoin = "round"; g.beginPath(); g.moveTo(x - r * 0.42, y + r * 0.02); g.lineTo(x - r * 0.1, y + r * 0.36); g.lineTo(x + r * 0.46, y - r * 0.34); g.stroke(); }
-export const board = () => canvas(1024, 1640, (g, w, h) => {
-  const b = g.createLinearGradient(0, 0, w, h); b.addColorStop(0, "#0c262a"); b.addColorStop(1, "#081518"); g.fillStyle = b; g.fillRect(0, 0, w, h);
-  poly(g, "#0e8f88", [0, h * 0.95], [w, h * 0.72], [w, h], [0, h]); poly(g, LIME, [w * 0.05, h], [w, h * 0.79], [w, h]);
-  txt(g, "Meet", 100, 330, 200, "#fff", 700); txt(g, "your next", 100, 530, 180, "#fff", 700); txt(g, "favourite", 100, 725, 200, LIME, 800); txt(g, "brand.", 100, 930, 200, LIME, 800);
-  txt(g, "Try it. Love it.", 104, 1080, 84, "#e8f5f2", 600);
+/** The tall printed boards the walkers carry on their backs: [top colour, bottom colour, accent, big lines, small line, picture] */
+export const BOARDS = [
+  ["#ff2d55", "#c4003a", "#ffd60a", ["Mega", "Sale"], "This weekend only", "burst"],
+  ["#8a2be2", "#4b0fa8", "#ff6ad5", ["Grand", "Opening"], "Come celebrate with us", "balloons"],
+  ["#12b76a", "#04703f", "#ffe14d", ["Fresh", "& New"], "Taste it today", "fruit"],
+  ["#ff8a00", "#e04a00", "#fff1b8", ["Festive", "Offers"], "Gifts for everyone", "gift"],
+  ["#0a9bf5", "#0450b4", "#7dffcf", ["Your", "Dream Home"], "Visit us now", "homes"],
+];
+export const board = ([c1, c2, ac, lines, small, pic]) => canvas(1024, 2800, (g, w, h) => {
+  const b = g.createLinearGradient(0, 0, w * 0.4, h); b.addColorStop(0, c1); b.addColorStop(1, c2); g.fillStyle = b; g.fillRect(0, 0, w, h);
+  const disc = (x, y, r, c) => { g.fillStyle = c; g.beginPath(); g.arc(x, y, r, 0, 7); g.fill(); };
+  const cx = w / 2, cy = 1780; g.save(); g.globalAlpha = 0.13; for (let k = 0; k < 20; k += 2) { const p = (Math.PI * k) / 10, q = p + Math.PI / 10; poly(g, "#fff", [cx, cy], [cx + 2600 * Math.cos(p), cy + 2600 * Math.sin(p)], [cx + 2600 * Math.cos(q), cy + 2600 * Math.sin(q)]); } g.restore(); // rays
+  for (let k = 0; k < 46; k++) { const x = (k * 0.618) % 1, y = (k * 0.7549) % 1; g.save(); g.translate(x * w, 380 + y * 1900); g.rotate(k); g.fillStyle = ["#fff", ac, "#ffd60a", "#ff7ac8"][k % 4]; g.globalAlpha = 0.8; g.fillRect(-14, -7, 28, 14); g.restore(); } // confetti
+  g.fillStyle = "#fff"; g.beginPath(); g.roundRect(182, 130, w - 364, 190, 95); g.fill(); txt(g, "Your Brand", cx, 262, 116, c2, 800, "center");
+  lines.forEach((s, k) => { let z = 330; g.font = `800 ${z}px ${F}`; z = Math.min(z, (z * (w - 130)) / g.measureText(s).width); g.save(); g.shadowColor = "rgba(0,0,0,.3)"; g.shadowBlur = 24; g.shadowOffsetY = 12; txt(g, s, cx, 700 + k * 310, z, k ? ac : "#fff", 800, "center"); g.restore(); });
+  if (pic === "burst") { g.beginPath(); for (let k = 0; k < 36; k++) { const r = k % 2 ? 330 : 420, p = (k * Math.PI) / 18; g[k ? "lineTo" : "moveTo"](cx + r * Math.cos(p), cy + r * Math.sin(p)); } g.fillStyle = ac; g.fill(); txt(g, "50%", cx, cy + 50, 300, c2, 800, "center"); txt(g, "OFF", cx, cy + 205, 150, c2, 800, "center"); }
+  if (pic === "balloons") [[-230, 60, "#ffd60a"], [230, 40, "#35e0c2"], [-110, -190, "#ff6ad5"], [130, -210, "#ff9f1c"], [0, 20, "#fff"]].forEach(([x, y, c]) => { g.strokeStyle = "rgba(255,255,255,.7)"; g.lineWidth = 6; g.beginPath(); g.moveTo(cx + x, cy + y + 150); g.quadraticCurveTo(cx + x * 0.6, cy + 330, cx, cy + 470); g.stroke(); g.fillStyle = c; g.beginPath(); g.ellipse(cx + x, cy + y, 135, 165, 0, 0, 7); g.fill(); g.fillStyle = "rgba(255,255,255,.45)"; g.beginPath(); g.ellipse(cx + x - 48, cy + y - 60, 24, 44, 0.5, 0, 7); g.fill(); });
+  if (pic === "fruit") { disc(cx, cy, 400, ac); disc(cx, cy, 340, "#ff8a00"); disc(cx, cy, 305, "#ffe9b0"); for (let k = 0; k < 10; k++) { const p = (k * Math.PI) / 5, q = 0.25; poly(g, "#ff9d1f", [cx + 40 * Math.cos(p), cy + 40 * Math.sin(p)], [cx + 280 * Math.cos(p - q), cy + 280 * Math.sin(p - q)], [cx + 280 * Math.cos(p + q), cy + 280 * Math.sin(p + q)]); } g.fillStyle = "#0a8f4c"; g.beginPath(); g.ellipse(cx + 250, cy - 330, 170, 72, -0.6, 0, 7); g.fill(); }
+  if (pic === "gift") { g.fillStyle = "#ffe14d"; g.fillRect(cx - 310, cy - 90, 620, 480); g.fillStyle = "#fff6d0"; g.fillRect(cx - 350, cy - 190, 700, 140); g.fillStyle = "#e5114d"; g.fillRect(cx - 60, cy - 190, 120, 580); for (const s of [-1, 1]) { g.beginPath(); g.ellipse(cx + s * 135, cy - 270, 145, 72, s * -0.45, 0, 7); g.fill(); } disc(cx, cy - 215, 58, "#b80a3a"); }
+  if (pic === "homes") [[-400, 520, "#ffffff"], [-150, 720, "#ffd60a"], [130, 600, "#7dffcf"]].forEach(([x, t, c]) => { g.fillStyle = c; g.fillRect(cx + x, cy + 400 - t, 260, t); g.fillStyle = "#0450b4"; for (let r = 0; r < Math.floor((t - 60) / 105); r++) for (let q = 0; q < 3; q++) g.fillRect(cx + x + 32 + q * 72, cy + 450 - t + r * 105, 50, 62); });
+  g.fillStyle = "#fff"; g.fillRect(0, 2400, w, 400); poly(g, ac, [0, 2400], [w, 2345], [w, 2425], [0, 2425]); let z = 110; g.font = `800 ${z}px ${F}`; z = Math.min(z, (z * (w - 120)) / g.measureText(small).width); txt(g, small, cx, 2640, z, c2, 800, "center");
 });
 /** a printed panel in the campaign look, for the arch */
 export const panel = (w0, h0, draw) => canvas(w0, h0, (g, w, h) => { const b = g.createLinearGradient(0, 0, w, h); b.addColorStop(0, "#0c2a2d"); b.addColorStop(1, "#0a1d20"); g.fillStyle = b; g.fillRect(0, 0, w, h); draw(g, w, h); });
