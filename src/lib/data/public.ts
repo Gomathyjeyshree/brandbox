@@ -1,8 +1,18 @@
 import "server-only";
 import { cacheLife, cacheTag } from "next/cache";
+import { connection } from "next/server";
 import { db } from "@/lib/db";
 import { resolveSeo } from "@/lib/seo";
 import type { ProjectCategory } from "@/generated/prisma/enums";
+
+/**
+ * GoDaddy gives the app its database only when it runs, not while it builds, so public pages are
+ * rendered on request. The queries stay cached (see the "use cache" functions), so this costs little.
+ */
+async function atRequest<T>(read: () => Promise<T>): Promise<T> {
+  await connection();
+  return read();
+}
 
 /** Cache tags. Admin mutations call updateTag() with these. */
 export const TAG = {
@@ -15,7 +25,8 @@ export const TAG = {
   seo: "seo",
 } as const;
 
-export async function getSettings() {
+export const getSettings = () => atRequest(readSettings);
+async function readSettings() {
   "use cache";
   cacheLife("hours");
   cacheTag(TAG.settings);
@@ -25,28 +36,32 @@ export async function getSettings() {
   });
 }
 
-export async function getSeo() {
+export const getSeo = () => atRequest(readSeo);
+async function readSeo() {
   "use cache";
   cacheLife("hours");
   cacheTag(TAG.seo);
   return resolveSeo(await db.seoSettings.findUnique({ where: { id: 1 } }), process.env.NEXT_PUBLIC_SITE_URL);
 }
 
-export async function getHome() {
+export const getHome = () => atRequest(readHome);
+async function readHome() {
   "use cache";
   cacheLife("hours");
   cacheTag(TAG.home);
   return db.homeContent.findUnique({ where: { id: 1 } });
 }
 
-export async function getAbout() {
+export const getAbout = () => atRequest(readAbout);
+async function readAbout() {
   "use cache";
   cacheLife("hours");
   cacheTag(TAG.about);
   return db.aboutContent.findUnique({ where: { id: 1 } });
 }
 
-export async function getServices() {
+export const getServices = () => atRequest(readServices);
+async function readServices() {
   "use cache";
   cacheLife("hours");
   cacheTag(TAG.services);
@@ -55,7 +70,8 @@ export async function getServices() {
 
 const cover = { images: { orderBy: { order: "asc" as const }, take: 1 } };
 
-export async function getProjects(category?: ProjectCategory) {
+export const getProjects = (category?: ProjectCategory) => atRequest(() => readProjects(category));
+async function readProjects(category?: ProjectCategory) {
   "use cache";
   cacheLife("hours");
   cacheTag(TAG.projects);
@@ -66,7 +82,8 @@ export async function getProjects(category?: ProjectCategory) {
   });
 }
 
-export async function getFeaturedProjects() {
+export const getFeaturedProjects = () => atRequest(readFeaturedProjects);
+async function readFeaturedProjects() {
   "use cache";
   cacheLife("hours");
   cacheTag(TAG.projects);
@@ -78,7 +95,8 @@ export async function getFeaturedProjects() {
   });
 }
 
-export async function getProject(slug: string) {
+export const getProject = (slug: string) => atRequest(() => readProject(slug));
+async function readProject(slug: string) {
   "use cache";
   cacheLife("hours");
   cacheTag(TAG.projects);
@@ -88,14 +106,8 @@ export async function getProject(slug: string) {
   });
 }
 
-export async function getProjectSlugs() {
-  "use cache";
-  cacheLife("hours");
-  cacheTag(TAG.projects);
-  return db.project.findMany({ where: { published: true }, select: { slug: true } });
-}
-
-export async function getRelatedProjects(category: ProjectCategory, exceptSlug: string) {
+export const getRelatedProjects = (category: ProjectCategory, exceptSlug: string) => atRequest(() => readRelatedProjects(category, exceptSlug));
+async function readRelatedProjects(category: ProjectCategory, exceptSlug: string) {
   "use cache";
   cacheLife("hours");
   cacheTag(TAG.projects);
@@ -107,7 +119,8 @@ export async function getRelatedProjects(category: ProjectCategory, exceptSlug: 
   });
 }
 
-export async function getClients() {
+export const getClients = () => atRequest(readClients);
+async function readClients() {
   "use cache";
   cacheLife("hours");
   cacheTag(TAG.clients);

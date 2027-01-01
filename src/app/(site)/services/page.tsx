@@ -9,6 +9,9 @@ import { Reveal } from "@/components/motion/Reveal";
 import { Magnetic } from "@/components/motion/Magnetic";
 import { ButtonLink } from "@/components/ui/Button";
 
+// Rendered on request: the database is not there while the host builds (lib/data/public.ts)
+export const instant = false;
+
 export const generateMetadata = () => pageMetadata("services");
 
 export default async function ServicesPage() {

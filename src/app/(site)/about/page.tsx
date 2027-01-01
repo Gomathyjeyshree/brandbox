@@ -12,6 +12,9 @@ import { CtaBand } from "@/components/site/CtaBand";
 import { PageFlow } from "@/components/site/PageFlow";
 import { AboutPurpose } from "@/components/site/AboutPurpose";
 
+// Rendered on request: the database is not there while the host builds (lib/data/public.ts)
+export const instant = false;
+
 export const generateMetadata = () => pageMetadata("about");
 
 export default async function AboutPage() {

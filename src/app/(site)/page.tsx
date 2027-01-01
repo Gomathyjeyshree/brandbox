@@ -16,6 +16,9 @@ import { Counter } from "@/components/motion/Counter";
 import { Stagger, StaggerItem } from "@/components/motion/Reveal";
 import { ButtonLink } from "@/components/ui/Button";
 
+// Rendered on request: the database is not there while the host builds (lib/data/public.ts)
+export const instant = false;
+
 export const generateMetadata = () => pageMetadata("home");
 
 export default async function HomePage() {

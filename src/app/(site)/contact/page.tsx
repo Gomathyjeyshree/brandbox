@@ -7,6 +7,9 @@ import { SectionHead } from "@/components/site/SectionHead";
 import { ProcessSteps } from "@/components/site/ProcessTimeline";
 import { Decor } from "@/components/site/Decor";
 
+// Rendered on request: the database is not there while the host builds (lib/data/public.ts)
+export const instant = false;
+
 export const generateMetadata = () => pageMetadata("contact");
 
 export default async function ContactPage() {

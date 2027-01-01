@@ -10,6 +10,9 @@ import { PageFlow } from "@/components/site/PageFlow";
 import { CategoryPanels } from "@/components/site/CategoryPanels";
 import { WorkHero } from "@/components/site/WorkHero";
 
+// Rendered on request: the database is not there while the host builds (lib/data/public.ts)
+export const instant = false;
+
 export const generateMetadata = () => pageMetadata("work");
 
 export default async function WorkPage() {

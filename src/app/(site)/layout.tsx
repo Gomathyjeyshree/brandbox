@@ -9,6 +9,9 @@ import type { Viewport } from "next";
 import { JsonLd } from "@/components/site/JsonLd";
 import { getSeo, getServices, getSettings } from "@/lib/data/public";
 
+// Rendered on request: the database is not there while the host builds (lib/data/public.ts)
+export const instant = false;
+
 export const viewport: Viewport = { themeColor: "#0a0b08" };
 
 export default async function SiteLayout({ children }: { children: React.ReactNode }) {

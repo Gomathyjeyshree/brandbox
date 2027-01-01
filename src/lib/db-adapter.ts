@@ -5,7 +5,11 @@ const isLocal = (host: string) => /^(localhost|127\.0\.0\.1)$/.test(host);
 /** GoDaddy Node.js hosting sets DB_HOST, DB_PORT, DB_NAME, DB_USER and DB_PASSWORD itself. */
 function hostedAdapter() {
   const { DB_HOST, DB_PORT, DB_NAME, DB_USER, DB_PASSWORD } = process.env;
-  if (!DB_HOST || !DB_NAME || !DB_USER) throw new Error("Set DATABASE_URL, or DB_HOST, DB_NAME and DB_USER");
+  if (!DB_HOST || !DB_NAME || !DB_USER) {
+    // They are missing while GoDaddy builds the app; nothing connects then, so the build may go on
+    if (process.env.NEXT_PHASE === "phase-production-build") return new PrismaMariaDb({ host: "127.0.0.1" });
+    throw new Error("Set DATABASE_URL, or DB_HOST, DB_NAME and DB_USER");
+  }
   const local = isLocal(DB_HOST);
   return new PrismaMariaDb({
     host: DB_HOST.replace(/^localhost$/, "127.0.0.1"),

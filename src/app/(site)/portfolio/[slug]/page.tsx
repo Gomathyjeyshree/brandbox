@@ -3,7 +3,7 @@ import Link from "next/link";
 import { notFound, redirect } from "next/navigation";
 import { Suspense } from "react";
 import { ArrowLeft } from "lucide-react";
-import { getProject, getProjectSlugs, getRelatedProjects, getSeo, getSettings } from "@/lib/data/public";
+import { getProject, getRelatedProjects, getSeo, getSettings } from "@/lib/data/public";
 import { projectSeo } from "@/lib/seo";
 import { buildMetadata } from "@/lib/seo-metadata";
 import { categoryLabel, categorySlug } from "@/lib/utils";
@@ -14,10 +14,11 @@ import { JsonLd } from "@/components/site/JsonLd";
 import { ProjectCard } from "@/components/site/ProjectCard";
 import { ButtonLink } from "@/components/ui/Button";
 
-export async function generateStaticParams() {
-  const slugs = await getProjectSlugs();
-  return slugs.length ? slugs : [{ slug: "__none__" }];
-}
+// Rendered on request: the database is not there while the host builds (lib/data/public.ts)
+export const instant = false;
+
+/** No database while building (see lib/data/public.ts), so no project is prerendered. Next.js needs at least one entry. */
+export const generateStaticParams = () => [{ slug: "__none__" }];
 
 export async function generateMetadata({ params }: PageProps<"/portfolio/[slug]">): Promise<Metadata> {
   const p = await getProject((await params).slug);
