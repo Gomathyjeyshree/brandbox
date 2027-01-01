@@ -12,7 +12,7 @@ const TONE = ["#ef4a40", "#33a6a2", "#fec951", "#f58342", "#3fbfae"];
 export function SocialIcons({ links }: { links: { id: string; platform: string; url: string }[] }) {
   if (!links.length) return null;
   return (
-    <ul className="mt-6 flex flex-wrap gap-2.5" aria-label="Social media">
+    <ul className="mt-7 flex flex-wrap justify-center gap-3" aria-label="Social media">
       {links.map((l, i) => {
         const Icon = ICONS.find(([re]) => re.test(l.url.toLowerCase()))?.[1] ?? FaGlobe;
         return (
