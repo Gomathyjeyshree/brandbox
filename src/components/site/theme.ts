@@ -3,25 +3,40 @@
 import { useSyncExternalStore } from "react";
 
 export type Theme = "dark" | "light";
+/** Accent colours: green is the default; the others come from the logo (shades in app/accents.css). */
+export const ACCENTS = [
+  { id: "green", label: "Green", swatch: "#a0d422" },
+  { id: "teal", label: "BrandBox teal", swatch: "#1fa8a4" },
+  { id: "blue", label: "Blue", swatch: "#2f7fc0" },
+] as const;
+export type Accent = (typeof ACCENTS)[number]["id"];
 
 const THEME = "bb-theme";
+// Not "bb-accent": browsers may still hold a choice from the first colour switch, which would hide the green default
+const ACCENT = "bb-colour";
 
-/** Runs in <head> before the first paint, so a saved choice never flashes the other colours. Dark is the default. */
-export const THEME_SCRIPT = `try{if(localStorage.getItem("${THEME}")==="light")document.documentElement.dataset.theme="light"}catch(e){}`;
+/** Runs in <head> before the first paint, so a saved choice never flashes the other colours. Dark and green are the defaults. */
+export const THEME_SCRIPT = `try{var d=document.documentElement.dataset,a=localStorage.getItem("${ACCENT}");if(localStorage.getItem("${THEME}")==="light")d.theme="light";if(a==="teal"||a==="blue")d.accent=a}catch(e){}`;
 
 const readTheme = (): Theme => (document.documentElement.dataset.theme === "light" ? "light" : "dark");
+const readAccent = () => (document.documentElement.dataset.accent ?? "green") as Accent;
 
 function setTheme(t: Theme) {
   if (t === "light") document.documentElement.dataset.theme = t;
   else delete document.documentElement.dataset.theme;
 }
+function setAccent(a: Accent) {
+  if (a === "green") delete document.documentElement.dataset.accent;
+  else document.documentElement.dataset.accent = a;
+}
 
 function subscribe(cb: () => void) {
   const mo = new MutationObserver(cb);
-  mo.observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
+  mo.observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme", "data-accent"] });
   // Keep other open tabs in step
   const other = (e: StorageEvent) => {
     if (e.key === THEME) setTheme(e.newValue === "light" ? "light" : "dark");
+    if (e.key === ACCENT) setAccent(ACCENTS.find((a) => a.id === e.newValue)?.id ?? "green");
   };
   window.addEventListener("storage", other);
   return () => {
@@ -31,15 +46,15 @@ function subscribe(cb: () => void) {
 }
 
 export const useTheme = () => useSyncExternalStore(subscribe, readTheme, () => "dark" as Theme);
+export const useAccent = () => useSyncExternalStore(subscribe, readAccent, () => "green" as Accent);
 
 /** Saves a choice and shows it; where supported, the new colours open as a circle from the button. */
-function change(next: Theme, button: HTMLElement) {
+function change(key: string, value: string, go: () => void, button: HTMLElement) {
   try {
-    localStorage.setItem(THEME, next);
+    localStorage.setItem(key, value);
   } catch {
     // Private mode: the choice lasts for this visit
   }
-  const go = () => setTheme(next);
   if (!document.startViewTransition || matchMedia("(prefers-reduced-motion: reduce)").matches) return go();
   const r = button.getBoundingClientRect();
   const x = r.left + r.width / 2, y = r.top + r.height / 2;
@@ -52,5 +67,10 @@ function change(next: Theme, button: HTMLElement) {
 }
 
 export function switchTheme(button: HTMLElement) {
-  change(readTheme() === "light" ? "dark" : "light", button);
+  const next: Theme = readTheme() === "light" ? "dark" : "light";
+  change(THEME, next, () => setTheme(next), button);
+}
+
+export function switchAccent(next: Accent, button: HTMLElement) {
+  if (next !== readAccent()) change(ACCENT, next, () => setAccent(next), button);
 }

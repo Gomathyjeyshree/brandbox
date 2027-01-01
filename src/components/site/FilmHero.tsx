@@ -15,7 +15,7 @@ const DIR = "/film/home-5";
 
 /** What the film shows, and from which second. Each chapter carries the name of the service it shows. */
 const CHAPTERS = [
-  { from: 0, name: "Event Planning", line: "We design extraordinary experiences and create unforgettable moments.", tone: "#a0d422", find: /event/i },
+  { from: 0, name: "Event Planning", line: "We design extraordinary experiences and create unforgettable moments.", tone: "rgb(var(--accent-text))", find: /event/i },
   { from: 15.4, name: "Exhibitions", line: "Stalls designed and built to stop people and start conversations.", tone: "#f58342", find: /exhib/i },
   { from: 23.9, name: "Branding", line: "Creating powerful brand identities that leave lasting impressions.", tone: "#35b6e6", find: /^(?!.*(vehicle|digital)).*brand(?!.*activ)/i },
   { from: 28.4, name: "Brand Activation", line: "Transforming Brand Ideas into Real Experiences.", tone: "#fec951", find: /activation/i },

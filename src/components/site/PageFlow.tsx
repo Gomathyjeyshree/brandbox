@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { useTheme } from "@/components/site/theme";
+import { useAccent, useTheme } from "@/components/site/theme";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -94,6 +94,7 @@ function buildThread(root: HTMLElement, variant: Variant, colors: string[]): Thr
 export function PageFlow({ children, variant = "line", colors = LOGO }: { children: React.ReactNode; variant?: Variant; colors?: string[] }) {
   const root = useRef<HTMLDivElement>(null);
   const light = useTheme() === "light";
+  const accent = useAccent();
   const palette = colors.join(",");
   const canvas = useRef<HTMLCanvasElement>(null);
   const [thread, setThread] = useState<Thread | null>(null);
@@ -219,7 +220,7 @@ export function PageFlow({ children, variant = "line", colors = LOGO }: { childr
       gsap.ticker.remove(draw);
       window.removeEventListener("resize", onResize);
     };
-  }, [thread, light]);
+  }, [thread, light, accent]);
 
   return (
     <div ref={root} className="flow relative isolate overflow-x-clip">

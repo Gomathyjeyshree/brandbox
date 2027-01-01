@@ -1,4 +1,5 @@
 import { Header } from "@/components/site/Header";
+import { AccentSwitch } from "@/components/site/AccentSwitch";
 import { Footer } from "@/components/site/Footer";
 import { WhatsAppButton } from "@/components/site/WhatsAppButton";
 import { HomeLoader } from "@/components/site/HomeLoader";
@@ -54,6 +55,7 @@ export default async function SiteLayout({ children }: { children: React.ReactNo
       <main id="main">{children}</main>
       <Footer />
       <ProjectDialog />
+      <AccentSwitch />
       {settings?.whatsapp && <WhatsAppButton number={settings.whatsapp} />}
     </div>
   );
