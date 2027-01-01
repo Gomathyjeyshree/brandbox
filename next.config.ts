@@ -11,6 +11,8 @@ const nextConfig: NextConfig = {
   cacheComponents: true,
   partialPrefetching: true,
   poweredByHeader: false,
+  // Bundled, because GoDaddy Node.js hosting cannot load the Prisma client from node_modules at run time
+  transpilePackages: ["@prisma/client", "@prisma/client-runtime-utils", "@prisma/adapter-mariadb", "mariadb"],
   images: {
     remotePatterns: [{ protocol: "https", hostname: "res.cloudinary.com" }],
     qualities: [70, 80],
