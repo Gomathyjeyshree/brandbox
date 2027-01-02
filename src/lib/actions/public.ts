@@ -17,9 +17,21 @@ export async function submitEnquiry(_: ActionState, fd: FormData): Promise<Actio
   if (!rl.ok) return fail("You've sent several enquiries already. Please call or WhatsApp us instead.");
 
   const { website: _w, ...data } = p.data;
-  const enquiry = await db.enquiry.create({
-    data: { ...data, ip, history: { create: { toStatus: "NEW", note: "Enquiry received from the website" } } },
-  });
+  const thanks = { ok: true, message: "Thanks! Your enquiry has reached our team. We'll call you back shortly." };
+  const enquiry = await db.enquiry
+    .create({ data: { ...data, ip, history: { create: { toStatus: "NEW", note: "Enquiry received from the website" } } } })
+    .catch((e: unknown) => {
+      console.error("Enquiry could not be saved:", e instanceof Error ? e.message : e);
+      return null;
+    });
+  // Database down: the email is the only copy, so wait for it and only say thanks when it really went out.
+  if (!enquiry) {
+    const sent = await sendEnquiryMail(data).catch((e: unknown) => {
+      console.error("Enquiry email failed:", e instanceof Error ? e.message : e);
+      return false;
+    });
+    return sent ? thanks : fail("Sorry, we couldn't send your enquiry just now. Please call or WhatsApp us instead.");
+  }
   // The enquiry is already safe in the admin; the email goes out after the visitor has their answer.
   after(async () => {
     try {
@@ -29,5 +41,5 @@ export async function submitEnquiry(_: ActionState, fd: FormData): Promise<Actio
       await db.enquiryHistory.create({ data: { enquiryId: enquiry.id, note: "The email to the team could not be sent. Check the SMTP details." } }).catch(() => {});
     }
   });
-  return { ok: true, message: "Thanks! Your enquiry has reached our team. We'll call you back shortly." };
+  return thanks;
 }

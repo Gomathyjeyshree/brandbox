@@ -1,7 +1,7 @@
 import "server-only";
 import nodemailer from "nodemailer";
 
-type EnquiryMail = { id: string; name: string; phone: string; email?: string | null; service?: string | null; eventDate?: string | null; guests?: string | null; budget?: string | null; message: string };
+type EnquiryMail = { /** Missing when the enquiry could not be saved. */ id?: string; name: string; phone: string; email?: string | null; service?: string | null; eventDate?: string | null; guests?: string | null; budget?: string | null; message: string };
 
 const esc = (s: string) => s.replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
 
@@ -12,7 +12,7 @@ export async function sendEnquiryMail(e: EnquiryMail) {
   const port = Number(process.env.SMTP_PORT) || 465;
   const rows = ([["Name", e.name], ["Phone", e.phone], ["Email", e.email], ["Needs", e.service], ["Event date", e.eventDate], ["Guests", e.guests], ["Budget", e.budget], ["Message", e.message]] as const)
     .filter((r): r is readonly [(typeof r)[0], string] => !!r[1]);
-  const link = `${site.replace(/\/$/, "")}/admin/enquiries/${e.id}`;
+  const link = `${site.replace(/\/$/, "")}/admin/enquiries${e.id ? `/${e.id}` : ""}`;
 
   const mailer = nodemailer.createTransport({ host, port, secure: port === 465, auth: { user, pass }, connectionTimeout: 15_000, greetingTimeout: 15_000, socketTimeout: 30_000 });
   await mailer.sendMail({
