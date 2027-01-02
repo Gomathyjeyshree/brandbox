@@ -2,10 +2,16 @@
 
 import { after } from "next/server";
 import { db } from "@/lib/db";
-import { sendEnquiryMail } from "@/lib/mail";
+import { sendAcknowledgementMail, sendEnquiryMail } from "@/lib/mail";
 import { clientIp, rateLimit } from "@/lib/rate-limit";
 import { enquirySchema, type ActionState } from "@/lib/validation";
 import { fail, parseForm } from "./helpers";
+
+/** The customer's copy. Its failure is only logged: the enquiry itself has already arrived. */
+const acknowledge = (email?: string | null) =>
+  sendAcknowledgementMail(email).catch((e: unknown) => {
+    console.error("Acknowledgement email failed:", e instanceof Error ? e.message : e);
+  });
 
 export async function submitEnquiry(_: ActionState, fd: FormData): Promise<ActionState> {
   const p = parseForm(enquirySchema, fd);
@@ -30,6 +36,7 @@ export async function submitEnquiry(_: ActionState, fd: FormData): Promise<Actio
       console.error("Enquiry email failed:", e instanceof Error ? e.message : e);
       return false;
     });
+    if (sent) after(() => acknowledge(data.email));
     return sent ? thanks : fail("Sorry, we couldn't send your enquiry just now. Please call or WhatsApp us instead.");
   }
   // The enquiry is already safe in the admin; the email goes out after the visitor has their answer.
@@ -38,8 +45,9 @@ export async function submitEnquiry(_: ActionState, fd: FormData): Promise<Actio
       await sendEnquiryMail(enquiry);
     } catch (e) {
       console.error("Enquiry email failed:", e instanceof Error ? e.message : e);
-      await db.enquiryHistory.create({ data: { enquiryId: enquiry.id, note: "The email to the team could not be sent. Check the SMTP details." } }).catch(() => {});
+      await db.enquiryHistory.create({ data: { enquiryId: enquiry.id, note: "The email to the team could not be sent. Check the app logs." } }).catch(() => {});
     }
+    await acknowledge(enquiry.email);
   });
   return thanks;
 }
