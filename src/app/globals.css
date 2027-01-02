@@ -528,12 +528,3 @@ html[data-theme="light"] .site .pattern-hex {
   from { transform: translateZ(calc(420 * var(--u))) rotateY(0); }
   to { transform: translateZ(calc(420 * var(--u))) rotateY(-360deg); }
 }
-
-/* The contact page shows the phone, email and addresses itself, so its footer leaves them out */
-.site:has(.contact-page) .foot-contact { display: none; }
-@media (min-width: 768px) {
-  .site:has(.contact-page) .foot-cols { grid-template-columns: repeat(3, auto); justify-content: space-between; }
-}
-@media (min-width: 768px) and (max-width: 1279px) {
-  .site:has(.contact-page) .foot-cols ul { --h: 84px; }
-}

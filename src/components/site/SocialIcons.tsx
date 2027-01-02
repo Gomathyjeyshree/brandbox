@@ -13,18 +13,26 @@ const NETWORKS = [
   [/wa\.me|whatsapp\.com/, FaWhatsapp, "#25d366"],
 ] as const;
 
-/** Social profiles as hexagons in each network's own colours. Links are edited in Admin → Contact & social. */
+/** Always shown; each becomes a link once its address is filled in. */
+const EXPECTED = [["LinkedIn", "https://www.linkedin.com/"], ["YouTube", "https://www.youtube.com/"]] as const;
+
+const networkOf = (url: string) => NETWORKS.find(([re]) => re.test(url.toLowerCase()));
+
+/** Social profiles as small hexagons in each network's own colours. Links are edited in Admin → Contact & social. */
 export function SocialIcons({ links }: { links: { id: string; platform: string; url: string }[] }) {
-  if (!links.length) return null;
+  const missing = EXPECTED.filter(([, home]) => !links.some((l) => networkOf(l.url) === networkOf(home)));
+  const all = [...links.map((l) => ({ ...l, link: true })), ...missing.map(([platform, url]) => ({ id: platform, platform, url, link: false }))];
   return (
-    <ul className="mt-6 flex flex-wrap gap-2.5" aria-label="Social media">
-      {links.map((l) => {
-        const [, Icon, color] = NETWORKS.find(([re]) => re.test(l.url.toLowerCase())) ?? [null, FaGlobe, "#33a6a2"];
+    <ul className="mt-6 flex flex-wrap justify-center gap-2" aria-label="Social media">
+      {all.map((l) => {
+        const [, Icon, color] = networkOf(l.url) ?? [null, FaGlobe, "#33a6a2"];
+        const look = "hex grid h-[40px] w-[35px] place-items-center text-[#fff]";
+        const icon = <Icon className="size-[15px]" aria-hidden />;
         return (
           <li key={l.id}>
-            <a href={l.url} target="_blank" rel="noopener noreferrer" aria-label={l.platform} title={l.platform} className="hex grid h-[56px] w-[49px] place-items-center text-[#fff] transition-transform duration-300 hover:-translate-y-1 hover:scale-105" style={{ background: color }}>
-              <Icon className="size-[22px]" aria-hidden />
-            </a>
+            {l.link
+              ? <a href={l.url} target="_blank" rel="noopener noreferrer" aria-label={l.platform} title={l.platform} className={`${look} transition-transform duration-300 hover:-translate-y-1 hover:scale-110`} style={{ background: color }}>{icon}</a>
+              : <span role="img" aria-label={l.platform} title={l.platform} className={look} style={{ background: color }}>{icon}</span>}
           </li>
         );
       })}
